@@ -1,6 +1,7 @@
 ---
 layout: post
-title: "How a Master Plan Is Built: the Five Stages in Practice"
+title: "What Is a Master Plan and How Is It Built: the Five Stages"
+description: "What a Master Plan is in Brazil, which cities need one and how it is built in five stages, from governance and territorial reading to passing the law."
 lang: en
 ref: passo-a-passo-plano-diretor
 permalink: /en/2026/06/24/step-by-step-master-plan.html
@@ -8,7 +9,7 @@ category: "Urban Planning"
 image: /assets/images/plano_diretor_cover2.webp
 ---
 
-A Master Plan has to be revised at least every ten years. Yet before a single line of the bill is written, four stages decide whether the future law will have any connection to the real city. There are five stages in total, and this post walks through each one following the methodology of Brazil's *Guide for Drafting and Revising Master Plans*.
+In Brazil, the Master Plan is the municipal law that sets how the city's territory is used and occupied; it is mandatory for cities with more than 20,000 inhabitants, those in metropolitan regions and other cases set by the City Statute, and it has to be revised at least every ten years. Yet before a single line of the bill is written, four stages decide whether the future law will have any connection to the real city. There are five stages in total, and this post walks through each one following the methodology of Brazil's *Guide for Drafting and Revising Master Plans*.
 
 ![Urban zoning map overlaid on a georeferenced territorial grid](/assets/images/plano_diretor_cover2.webp)
 

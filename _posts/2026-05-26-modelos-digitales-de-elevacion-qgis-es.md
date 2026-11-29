@@ -1,6 +1,7 @@
 ---
 layout: post
-title: "Guía práctica: Modelos Digitales de Elevación (DEM) y aplicaciones esenciales en QGIS"
+title: "Modelo Digital de Elevación (MDE): qué es y cómo usarlo en QGIS"
+description: "Qué es un Modelo Digital de Elevación (MDE), la diferencia entre DSM y DTM, dónde descargar datos SRTM y cómo generar mapas de pendiente en QGIS."
 lang: es
 ref: modelos-digitais-de-elevacao-qgis
 category: "Geoprocesamiento"

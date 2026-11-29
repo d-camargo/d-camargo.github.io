@@ -1,6 +1,7 @@
 ---
 layout: post
-title: "Practical Guide: Digital Elevation Models (DEM) and Essential Applications in QGIS"
+title: "Digital Elevation Model (DEM): what it is and how to use it in QGIS"
+description: "What a Digital Elevation Model (DEM) is, how DSM and DTM differ, where to download SRTM data and how to build slope maps in QGIS."
 lang: en
 ref: modelos-digitais-de-elevacao-qgis
 category: "Geoprocessing"

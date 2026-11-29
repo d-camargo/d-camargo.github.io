@@ -1,6 +1,7 @@
 ---
 layout: post
-title: "Cómo se elabora un Plan Director: las cinco etapas en la práctica"
+title: "Qué es un Plan Director y cómo se elabora: las cinco etapas"
+description: "Qué es un Plan Director en Brasil, qué ciudades lo necesitan y cómo se elabora en cinco etapas, de la gobernanza y lectura del territorio a la ley."
 lang: es
 ref: passo-a-passo-plano-diretor
 category: "Planificación Urbana"
@@ -8,7 +9,7 @@ permalink: /es/2026/06/24/passo-a-passo-plano-diretor.html
 image: /assets/images/plano_diretor_cover2.webp
 ---
 
-Un Plan Director debe revisarse por lo menos cada diez años. Sin embargo, antes de redactar una sola línea del proyecto de ley, existen cuatro etapas que deciden si la futura ley tendrá alguna conexión con la ciudad real. Son cinco etapas en total, y este post recorre cada una siguiendo la metodología de la *Guía para la Elaboración y Revisión de Planes Directores* (*Guia para Elaboração e Revisão de Planos Diretores*) de Brasil.
+En Brasil, el Plan Director es la ley municipal que ordena el uso y la ocupación del territorio, obligatoria para ciudades con más de 20 mil habitantes, las que integran regiones metropolitanas y otros casos previstos en el Estatuto de la Ciudad, y debe revisarse por lo menos cada diez años. Sin embargo, antes de redactar una sola línea del proyecto de ley, existen cuatro etapas que deciden si la futura ley tendrá alguna conexión con la ciudad real. Son cinco etapas en total, y este post recorre cada una siguiendo la metodología de la *Guía para la Elaboración y Revisión de Planes Directores* (*Guia para Elaboração e Revisão de Planos Diretores*) de Brasil.
 
 ![Mapa de zonificación urbana superpuesto a una malla territorial georreferenciada](/assets/images/plano_diretor_cover2.webp)
 

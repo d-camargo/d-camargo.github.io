@@ -1,6 +1,7 @@
 ---
 layout: post
-title: "Comment s'élabore un Plan directeur : les cinq étapes en pratique"
+title: "Qu'est-ce qu'un Plan directeur et comment s'élabore-t-il ?"
+description: "Ce qu'est un Plan directeur au Brésil, quelles villes doivent en avoir un et comment il s'élabore en cinq étapes, de la gouvernance au vote de la loi."
 lang: fr
 ref: passo-a-passo-plano-diretor
 category: "Urbanisme"
@@ -8,7 +9,7 @@ permalink: /fr/2026/06/24/passo-a-passo-plano-diretor.html
 image: /assets/images/plano_diretor_cover2.webp
 ---
 
-Un Plan directeur doit être révisé au moins tous les dix ans. Avant de rédiger une seule ligne du projet de loi, pourtant, quatre étapes décident si la future loi aura un lien quelconque avec la ville réelle. Il y a cinq étapes au total, et cet article les parcourt une à une en suivant la méthodologie du *Guide pour l'élaboration et la révision des plans directeurs* (*Guia para Elaboração e Revisão de Planos Diretores*) du Brésil.
+Au Brésil, le Plan directeur est la loi municipale qui organise l'usage et l'occupation du territoire, obligatoire pour les villes de plus de 20 000 habitants, celles des régions métropolitaines et d'autres cas prévus par le Statut de la ville, et il doit être révisé au moins tous les dix ans. Avant de rédiger une seule ligne du projet de loi, pourtant, quatre étapes décident si la future loi aura un lien quelconque avec la ville réelle. Il y a cinq étapes au total, et cet article les parcourt une à une en suivant la méthodologie du *Guide pour l'élaboration et la révision des plans directeurs* (*Guia para Elaboração e Revisão de Planos Diretores*) du Brésil.
 
 ![Carte de zonage urbain superposée à un maillage territorial géoréférencé](/assets/images/plano_diretor_cover2.webp)
 

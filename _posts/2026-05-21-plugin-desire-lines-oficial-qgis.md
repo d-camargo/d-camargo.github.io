@@ -5,6 +5,8 @@ lang: pt
 ref: plugin-desire-lines-oficial-qgis
 category: "Engenharia de Transportes"
 image: /assets/images/desire_lines_flow_map.png
+redirect_from:
+  - "/engenharia de transportes/2026/05/21/plugin-desire-lines-oficial-qgis.html"
 ---
 
 O plugin Desire Lines agora integra o repositório oficial de complementos do QGIS. A aprovação facilita a instalação direta pelo gerenciador do software, dispensando o download de arquivos externos.

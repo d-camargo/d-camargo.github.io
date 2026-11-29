@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Matriz Origem e Destino: como ler a tabela e quando empilhar os dados"
+description: "Matriz origem destino (O/D): como ler linhas, colunas, diagonal e totais marginais, a diferença para a Produção-Atração e quando empilhar os dados."
 lang: pt
 ref: matriz-origem-e-destino-como-ler-a-tabela-e-quando-empilhar
 category: "Engenharia de Transportes"

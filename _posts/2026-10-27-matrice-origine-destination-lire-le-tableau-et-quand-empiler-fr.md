@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Matrice Origine-Destination : lire le tableau et savoir quand empiler les données"
+description: "Matrice origine destination (O/D) : lire les lignes, colonnes, diagonale et totaux marginaux, et quand empiler les données pour Python, R et QGIS."
 lang: fr
 ref: matriz-origem-e-destino-como-ler-a-tabela-e-quando-empilhar
 category: "Ingénierie des transports"

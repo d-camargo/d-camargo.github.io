@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Matriz Origen y Destino: cómo leer la tabla y cuándo apilar los datos"
+description: "Matriz origen destino (O/D): cómo leer filas, columnas, diagonal y totales marginales y cuándo guardar los datos apilados para Python, R y QGIS."
 lang: es
 ref: matriz-origem-e-destino-como-ler-a-tabela-e-quando-empilhar
 category: "Ingeniería de Transporte"

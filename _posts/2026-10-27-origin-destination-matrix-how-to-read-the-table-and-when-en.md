@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Origin-Destination Matrix: how to read the table and when to stack the data"
+description: "Origin destination matrix (O/D): how to read rows, columns, diagonal and marginal totals, and when to store the data stacked for Python, R and QGIS."
 lang: en
 ref: matriz-origem-e-destino-como-ler-a-tabela-e-quando-empilhar
 category: "Transport Engineering"

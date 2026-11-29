@@ -70,6 +70,7 @@ TELLS_IDIOMA = {
 TELLS = TELLS_COMUM + [t for ts in TELLS_IDIOMA.values() for t in ts]
 
 CORTE_BINARIO = "2026-09-27"
+CORTE_DESCRIPTION = "2026-11-29"
 BINARIOS_POR_IDIOMA = {
     "pt": [
         (re.compile(r"(?<!mas )\b(não (é )?(apenas|somente|só)|não é sobre)\b", re.I),
@@ -205,6 +206,18 @@ def checar():
             err(1, f"arquivo com sufixo '-es.md' mas lang={lang!r}")
         if f.name.endswith("-fr.md") and lang and lang != "fr":
             err(1, f"arquivo com sufixo '-fr.md' mas lang={lang!r}")
+
+        # --- description ---
+        desc = fm.get("description", "").strip()
+        if "description" in fm and "—" in fm["description"]:
+            err(1, "travessão em `description:` (proibido)")
+
+        data_post = f.name[:10]
+        if data_post >= CORTE_DESCRIPTION:
+            if not desc:
+                avisos.append((rel, 1, "post sem `description:` no frontmatter"))
+            elif not (50 <= len(desc) <= 160):
+                avisos.append((rel, 1, f"`description:` com {len(desc)} caracteres (esperado entre 50 e 160)"))
 
         # --- imagem declarada existe no disco ---
         img = fm.get("image")

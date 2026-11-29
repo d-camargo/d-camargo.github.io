@@ -24,6 +24,7 @@ Take a deep breath and think step by step about how to best accomplish this goal
     ---
     layout: post
     title: "[A compelling and clear title based on the topic]"
+    description: "[120 to 155 characters answering search intent, in Portuguese, no em dash]"
     lang: pt
     ref: slug-identifier
     category: "[Category in PT: Engenharia de Transportes | Geoprocessamento | Planejamento Urbano | Geral]"
@@ -35,6 +36,7 @@ Take a deep breath and think step by step about how to best accomplish this goal
     ---
     layout: post
     title: "[A compelling and clear title based on the topic]"
+    description: "[120 to 155 characters answering search intent, in English, no em dash]"
     lang: en
     ref: slug-identifier
     category: "[Category in EN: Transport Engineering | Geoprocessing | Urban Planning | General]"
@@ -47,6 +49,7 @@ Take a deep breath and think step by step about how to best accomplish this goal
     ---
     layout: post
     title: "[A compelling and clear title based on the topic]"
+    description: "[120 to 155 characters answering search intent, in Spanish, no em dash]"
     lang: es
     ref: slug-identifier
     category: "[Category in ES: Ingeniería de Transporte | Geoprocesamiento | Planificación Urbana | General]"
@@ -59,6 +62,7 @@ Take a deep breath and think step by step about how to best accomplish this goal
     ---
     layout: post
     title: "[A compelling and clear title based on the topic]"
+    description: "[120 to 155 characters answering search intent, in French, no em dash]"
     lang: fr
     ref: slug-identifier
     category: "[Category in FR: Ingénierie des transports | Géomatique | Urbanisme | Général]"
@@ -66,6 +70,7 @@ Take a deep breath and think step by step about how to best accomplish this goal
     permalink: /fr/YYYY/MM/DD/slug.html
     ---
     ```
+- `description:` must be 120 to 155 characters, written in the language of the post, answering search intent, with no em dashes (`—`), one per language version.
 - Ensure `category` is a single string (singular field) matching the language of the post per the PT/EN/ES/FR table in `CLAUDE.md`.
 - `ref:` links the language versions of a post: PT, EN, ES and FR all declare the exact same `ref:` string, and the nav language switcher and hreflang tags resolve the counterpart through it. Do not use the old `translation:` field. Category never appears in the path: PT posts resolve to `/YYYY/MM/DD/slug.html`; EN, ES and FR posts carry an explicit `permalink:` starting with `/en/`, `/es/` or `/fr/`. ES and FR filenames end in `-es.md` and `-fr.md`.
 - Do not use `H1` (`#`) in the body text (the title already serves as the main heading). Use `H2` (`##`) and `H3` (`###`) for subheadings.

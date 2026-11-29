@@ -1,10 +1,13 @@
 ---
 layout: post
-title: "Guia Prático: Modelos Digitais de Elevação (DEM) e Aplicações Essenciais no QGIS"
+title: "Modelo Digital de Elevação (MDE): o que é e como usar no QGIS"
+description: "O que é um Modelo Digital de Elevação (MDE), a diferença entre DSM e DTM, onde baixar dados SRTM e como gerar mapas de declividade no QGIS."
 lang: pt
 ref: modelos-digitais-de-elevacao-qgis
 category: "Geoprocessamento"
 image: /assets/images/dem_cover.png
+redirect_from:
+  - /2026/05/26/modelos-digitais-elevacao-qgis.html
 ---
 
 O **Modelo Digital de Elevação (MDE ou DEM - *Digital Elevation Model*)** é a representação digital contínua das altitudes da superfície da Terra. Na engenharia civil, ambiental e no planejamento urbano, ele funciona como a base de dados fundamental para análises topográficas e modelagem espacial.

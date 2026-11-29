@@ -40,7 +40,9 @@ bin/add-post-images.py --slug <set> --apply _posts/<post>.md
   and on PT/EN from 2026-09-27 onwards; warning on earlier posts), unproven adjectives
   per language (poderoso/robusto/intuitivo, game-changer/cutting-edge, etc.), advertising
   tone, `#` H1 in the body, incomplete frontmatter (`layout`, `title`, `lang`, `ref`,
-  `category`, `image`; empty `ref:` is an error), invalid `lang` (must be `pt`, `en`, `es`,
+  `category`, `image`; empty `ref:` is an error), missing `description:` or length outside 50
+  to 160 characters (warning on posts from 2026-11-29 onwards), em dashes in `description:`
+  (error on any post), invalid `lang` (must be `pt`, `en`, `es`,
   or `fr`), a category that does not exist for the post's language, a non-PT post without
   `permalink:` or with one not starting with `/<lang>/`, filename convention violations for
   ES (`*-es.md`) and FR (`*-fr.md`), `ref:` grouping rules (at most one post per language in
@@ -113,6 +115,7 @@ Blog listings include `_includes/blog-index.html`, which filters posts by langua
 **Role of `_data/i18n.yml` and `languages:`**:
 - `_data/i18n.yml` is the central dictionary for UI strings, navigation labels, footer texts, blog headings/messages, date formatting patterns (`date_format`), and month names (`months`), as well as language metadata (`html_lang`, `hreflang`, `label`, `name`, `prefix`, `home`, `blog_url`).
 - `languages:` in `_config.yml` (e.g. `languages: [pt, en]`) declares which languages are currently active on the site. The navbar language switcher only displays active languages; `hreflang.html` only outputs links for active languages with existing translations; and `bin/check-content.py` issues a warning when a `ref:` group is missing a translation in any active language. This allows drafting content in new languages (such as ES or FR) before activating them site-wide.
+- **Language fallback meta descriptions (`defaults:` in `_config.yml`)**: `site.description` remains Portuguese (`Engenheiro Civil e Professor`). To prevent non-Portuguese pages without an explicit `description:` in frontmatter from inheriting Portuguese metadata via `jekyll-seo-tag`, `_config.yml` defines `defaults:` scoped by folder path (`en`, `es`, `fr`) with `type: pages`. Posts reside in `_posts/` and fall back to their own localized excerpt instead. This serves as a language-matched safety net for static pages.
 
 **Post frontmatter**:
 ```yaml
@@ -139,7 +142,7 @@ Note that post grouping across languages is checked strictly through `ref:`, **n
 | Planejamento Urbano | Urban Planning | Planificación Urbana | Urbanisme |
 | Geral | General | General | Général |
 
-Note: `category` no longer appears in post URLs. `_config.yml` sets `permalink: /:year/:month/:day/:title.html`, so PT posts resolve to `/2026/06/24/slug.html` (non-PT posts keep their explicit `/<lang>/...` permalink). This replaced the Jekyll default `/:categories/...`, which put the category in the path — a single-word category like `geoprocessamento` was then being rewritten into a subdomain (`geoprocessamento.dcamargo.com.br`) by the domain's URL forwarding, 404ing the page. Links are generated via `post.url`, so listings and nav follow automatically.
+Note: `category` no longer appears in post URLs. `_config.yml` sets `permalink: /:year/:month/:day/:title.html`, so PT posts resolve to `/2026/06/24/slug.html` (non-PT posts keep their explicit `/<lang>/...` permalink). This replaced the Jekyll default `/:categories/...`, which put the category in the path — a single-word category like `geoprocessamento` was then being rewritten into a subdomain (`geoprocessamento.dcamargo.com.br`) by the domain's URL forwarding, 404ing the page. Links are generated via `post.url`, so listings and nav follow automatically. Old URLs indexed under previous permalinks or categories (e.g. `"/engenharia de transportes/2026/05/21/plugin-desire-lines-oficial-qgis.html"`) are redirected using `jekyll-redirect-from` via `redirect_from:` in the target post's frontmatter. The plugin generates redirect stubs pointing to the canonical URL, and `jekyll-sitemap` excludes these redirect pages automatically from `sitemap.xml`.
 
 **File naming and permalinks**:
 - Portuguese: `YYYY-MM-DD-slug.md` (no suffix; resolves via the default date permalink).

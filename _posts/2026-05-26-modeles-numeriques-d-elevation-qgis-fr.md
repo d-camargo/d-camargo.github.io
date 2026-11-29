@@ -1,6 +1,7 @@
 ---
 layout: post
-title: "Guide pratique : Modèles numériques d'élévation (MNE) et applications essentielles dans QGIS"
+title: "Modèle numérique d'élévation (MNE) : définition et usage dans QGIS"
+description: "Ce qu'est un modèle numérique d'élévation (MNE), la différence entre DSM et DTM, où télécharger SRTM et comment produire des cartes de pente dans QGIS."
 lang: fr
 ref: modelos-digitais-de-elevacao-qgis
 category: "Géomatique"

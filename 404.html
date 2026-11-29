@@ -1,0 +1,116 @@
+---
+layout: default
+title: "404"
+permalink: /404.html
+description: "Página não encontrada."
+sitemap: false
+---
+<style>
+    .error-section {
+        min-height: calc(100vh - 160px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 140px 1.5rem 80px;
+    }
+    .error-container {
+        max-width: 960px;
+        width: 100%;
+        margin: 0 auto;
+        text-align: center;
+    }
+    .error-code {
+        font-family: var(--font-display);
+        font-size: clamp(5rem, 12vw, 8rem);
+        font-weight: 600;
+        color: var(--accent);
+        line-height: 1;
+        margin-bottom: 2.5rem;
+        letter-spacing: 0.05em;
+    }
+    .error-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1rem;
+    }
+    .error-lang-block {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        padding: 2rem 1.2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+    .error-lang-block:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+    }
+    .error-message {
+        font-size: 1rem;
+        color: var(--text-main);
+        margin-bottom: 1.2rem;
+        font-weight: 400;
+    }
+    .error-links {
+        display: flex;
+        gap: 0.8rem;
+        align-items: center;
+        font-size: 0.85rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-weight: 600;
+    }
+    .error-link {
+        color: var(--text-muted);
+        transition: color 0.3s ease;
+    }
+    .error-link:hover {
+        color: var(--accent);
+    }
+    .link-sep {
+        color: var(--border-color);
+    }
+</style>
+
+<section class="error-section">
+    <div class="error-container">
+        <h1 class="error-code">404</h1>
+        <div class="error-grid">
+            <div class="error-lang-block">
+                <p class="error-message">Página não encontrada.</p>
+                <div class="error-links">
+                    <a href="{{ '/' | relative_url }}" class="error-link">Início</a>
+                    <span class="link-sep">/</span>
+                    <a href="{{ '/blog/' | relative_url }}" class="error-link">Blog</a>
+                </div>
+            </div>
+            <div class="error-lang-block">
+                <p class="error-message">Page not found.</p>
+                <div class="error-links">
+                    <a href="{{ '/en/' | relative_url }}" class="error-link">Home</a>
+                    <span class="link-sep">/</span>
+                    <a href="{{ '/en/blog/' | relative_url }}" class="error-link">Blog</a>
+                </div>
+            </div>
+            <div class="error-lang-block">
+                <p class="error-message">Página no encontrada.</p>
+                <div class="error-links">
+                    <a href="{{ '/es/' | relative_url }}" class="error-link">Inicio</a>
+                    <span class="link-sep">/</span>
+                    <a href="{{ '/es/blog/' | relative_url }}" class="error-link">Blog</a>
+                </div>
+            </div>
+            <div class="error-lang-block">
+                <p class="error-message">Page introuvable.</p>
+                <div class="error-links">
+                    <a href="{{ '/fr/' | relative_url }}" class="error-link">Accueil</a>
+                    <span class="link-sep">/</span>
+                    <a href="{{ '/fr/blog/' | relative_url }}" class="error-link">Blog</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
