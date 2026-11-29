@@ -15,7 +15,7 @@ Decidi criar este blog para compartilhar conhecimentos, descobertas e insights s
 
 ## Por que agora?
 
-O processo de aprendizado contínuo exige não apenas que consumamos informações, mas também que documentemos e compartilhemos:
+O processo de aprendizado contínuo exige consumir informações e também documentá-las e compartilhá-las:
 
 *   Reflexões sobre os desafios cotidianos de mobilidade enfrentados nos grandes centros urbanos.
 *   Documentações aprofundadas sobre de ferramentas open-source que têm facilitado pesquisas acadêmicas.

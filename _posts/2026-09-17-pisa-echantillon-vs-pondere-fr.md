@@ -14,7 +14,7 @@ Le fichier des écoles de PISA 2025 compte 1 053 lignes pour le Brésil. Étendu
 
 Le Public Use File de PISA est le fichier que l'OCDE publie avec les écoles et les élèves effectivement enquêtés à chaque cycle. Ce n'est le registre des écoles d'aucun pays. Les 1 053 lignes du Brésil dans le fichier de l'école sont des écoles échantillonnées, et les 30 140 lignes du Brésil dans le fichier de l'élève sont des élèves échantillonnés à l'âge cible de PISA.
 
-Compter des lignes, par conséquent, ce n'est pas compter des écoles. Additionner les lignes d'une catégorie et diviser par le total des lignes répond à une question sur l'échantillon (« quelle fraction des écoles enquêtées est publique ? »), et non sur le pays (« quelle fraction des écoles brésiliennes ayant des élèves de 15 ans est publique ? »). Les deux questions ont des réponses différentes, et la seconde exige le poids.
+Compter des lignes, par conséquent, ce n'est pas compter des écoles. Additionner les lignes d'une catégorie et diviser par le total des lignes répond à une question sur l'échantillon (« quelle fraction des écoles enquêtées est publique ? »), plutôt que sur le pays (« quelle fraction des écoles brésiliennes ayant des élèves de 15 ans est publique ? »). Les deux questions ont des réponses différentes, et la seconde exige le poids.
 
 ## Ce que fait le poids
 

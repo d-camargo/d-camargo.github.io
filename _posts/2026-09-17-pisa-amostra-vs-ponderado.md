@@ -13,7 +13,7 @@ O arquivo de escolas do PISA 2025 traz 1.053 linhas para o Brasil. Expandidas pe
 
 O Public Use File do PISA é o arquivo que a OCDE publica com as escolas e os estudantes efetivamente pesquisados em cada ciclo. Ele não é o cadastro de escolas de nenhum país. As 1.053 linhas do Brasil no arquivo da escola são escolas amostradas, e as 30.140 linhas do Brasil no arquivo do estudante são estudantes amostrados na idade-alvo do PISA.
 
-Contagem de linha, portanto, não é contagem de escola. Somar as linhas de uma categoria e dividir pelo total de linhas responde a uma pergunta sobre a amostra ("que fração das escolas pesquisadas é pública?"), não sobre o país ("que fração das escolas brasileiras com alunos de 15 anos é pública?"). As duas perguntas têm respostas diferentes, e a segunda exige o peso.
+Contagem de linha, portanto, não é contagem de escola. Somar as linhas de uma categoria e dividir pelo total de linhas responde a uma pergunta sobre a amostra ("que fração das escolas pesquisadas é pública?"), em vez de uma sobre o país ("que fração das escolas brasileiras com alunos de 15 anos é pública?"). As duas perguntas têm respostas diferentes, e a segunda exige o peso.
 
 ## O que o peso faz
 

@@ -14,7 +14,7 @@ El archivo de escuelas de PISA 2025 trae 1.053 filas para Brasil. Expandidas por
 
 El Public Use File de PISA es el archivo que la OCDE publica con las escuelas y los estudiantes efectivamente encuestados en cada ciclo. No es el registro de escuelas de ningún país. Las 1.053 filas de Brasil en el archivo de la escuela son escuelas muestreadas, y las 30.140 filas de Brasil en el archivo del estudiante son estudiantes muestreados en la edad objetivo de PISA.
 
-Contar filas, por lo tanto, no es contar escuelas. Sumar las filas de una categoría y dividir por el total de filas responde a una pregunta sobre la muestra ("¿qué fracción de las escuelas encuestadas es pública?"), y no sobre el país ("¿qué fracción de las escuelas brasileñas con alumnos de 15 años es pública?"). Las dos preguntas tienen respuestas diferentes, y la segunda exige el peso.
+Contar filas, por lo tanto, no es contar escuelas. Sumar las filas de una categoría y dividir por el total de filas responde a una pregunta sobre la muestra ("¿qué fracción de las escuelas encuestadas es pública?"), en lugar de una sobre el país ("¿qué fracción de las escuelas brasileñas con alumnos de 15 años es pública?"). Las dos preguntas tienen respuestas diferentes, y la segunda exige el peso.
 
 ## Lo que hace el peso
 

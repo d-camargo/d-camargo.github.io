@@ -14,7 +14,7 @@ The PISA 2025 school file holds 1,053 rows for Brazil. Expanded by the sampling 
 
 The PISA Public Use File is what the OECD publishes with the schools and students actually surveyed in each cycle. It is no country's school register. Brazil's 1,053 rows in the school file are sampled schools, and its 30,140 rows in the student file are students sampled at the PISA target age.
 
-Counting rows is therefore not counting schools. Adding up the rows of one category and dividing by the total number of rows answers a question about the sample ("what fraction of the surveyed schools is public?"), not about the country ("what fraction of Brazilian schools with 15-year-old students is public?"). The two questions have different answers, and the second one requires the weight.
+Counting rows is therefore not counting schools. Adding up the rows of one category and dividing by the total number of rows answers a question about the sample ("what fraction of the surveyed schools is public?"), rather than one about the country ("what fraction of Brazilian schools with 15-year-old students is public?"). The two questions have different answers, and the second one requires the weight.
 
 ## What the weight does
 

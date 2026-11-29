@@ -24,7 +24,7 @@ For surveying, the Master Plan matters for three reasons:
 *   **It requires reading the territory:** its creation starts from characterizing the municipality's main problems, conflicts, and potential.
 *   **It adopts georeferencing as a foundation:** information is expected to be georeferenced and made available in open, accessible formats.
 
-> For a surveying specialist, the Master Plan is not just a law: it is the main client for mapping and geoprocessing work.
+> For a surveying specialist, the Master Plan is the main client for mapping and geoprocessing work.
 
 ## Essential Mapping in the Reading of the Territory
 
