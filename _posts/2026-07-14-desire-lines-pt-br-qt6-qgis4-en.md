@@ -2,7 +2,7 @@
 layout: post
 title: "Desire Lines 0.3.2: Portuguese interface and QGIS 4.x (Qt6) compatibility"
 lang: en
-translation: "/2026/07/14/desire-lines-pt-br-qt6-qgis4.html"
+ref: desire-lines-pt-br-qt6-qgis4
 permalink: /en/2026/07/14/desire-lines-pt-br-qt6-qgis4.html
 category: "Transport Engineering"
 image: /assets/images/desire_lines_flow_map.png

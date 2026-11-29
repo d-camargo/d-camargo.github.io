@@ -1,0 +1,172 @@
+---
+layout: default
+title: "GisBR: Plugin de QGIS para los Datos Espaciales Oficiales de Brasil"
+lang: es
+---
+<style>
+    .project-header {
+        padding-top: 120px;
+        padding-bottom: 40px;
+        text-align: center;
+    }
+    .project-content {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+    .project-content h2 {
+        margin-top: 30px;
+        margin-bottom: 15px;
+        color: var(--accent);
+        font-family: 'Cinzel', serif;
+    }
+    .project-content p {
+        margin-bottom: 15px;
+        line-height: 1.6;
+        text-align: justify;
+    }
+    .project-content ul {
+        margin-bottom: 20px;
+        padding-left: 20px;
+    }
+    .project-content li {
+        margin-bottom: 8px;
+    }
+    .project-links {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 3rem;
+        flex-wrap: wrap;
+    }
+    .tech-badge {
+        display: inline-block;
+        background: rgba(var(--accent-rgb, 200,160,100), 0.15);
+        color: var(--accent);
+        border: 1px solid var(--accent);
+        border-radius: 6px;
+        padding: 3px 10px;
+        font-size: 0.85rem;
+        margin: 3px 3px 3px 0;
+    }
+    .timeline-item {
+        border-left: 2px solid var(--accent);
+        padding-left: 1.2rem;
+        margin-bottom: 1.2rem;
+        position: relative;
+    }
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -6px;
+        top: 5px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+    }
+    .timeline-year {
+        font-size: 0.85rem;
+        color: var(--accent);
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+</style>
+
+<section class="project-header">
+    <div class="container">
+        <h1 class="section-title">GisBR</h1>
+        <p style="color: var(--text-muted); margin-top: 10px; font-size: 1.1rem;">Un plugin de QGIS que lleva los conjuntos de datos espaciales oficiales de Brasil directamente a la Caja de herramientas de Procesos.</p>
+    </div>
+</section>
+
+<section class="project-details">
+    <div class="container">
+
+        <div class="project-image" style="text-align:center; margin-bottom: 2rem;">
+            <img src="{{ '/assets/images/posts/gisbr-cover.webp' | relative_url }}" alt="Icono del plugin GisBR" style="max-width:400px; width:100%; border-radius:12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        </div>
+
+        <div class="project-content">
+
+            <h2>El Problema</h2>
+            <p>Quien hace análisis espacial en Brasil conoce la rutina: para armar un mapa municipal hay que navegar por el servidor FTP del IBGE, encontrar los archivos de límites del año correcto, descargar el paquete, descomprimirlo y solo entonces cargarlo en QGIS. El paquete <strong>geobr</strong>, del IPEA, resolvió esto con elegancia para quienes usan R y Python (una sola llamada de función devuelve una capa lista para usar), pero dejó fuera a la mayoría de los profesionales de SIG, que trabajan directamente en QGIS y no escriben código.</p>
+            <p>Lo mismo ocurre al diagnosticar un municipio para un Plan Director: reunir conjuntos de datos oficiales de transporte, saneamiento, demografía y medio ambiente implica consultar manualmente decenas de servidores WFS, endpoints ArcGIS REST y portales de descarga, cada uno con su propio formato y sistema de referencia.</p>
+
+            <h2>La Solución: Evolución del Proyecto</h2>
+            <div class="timeline-item">
+                <div class="timeline-year">v0.2.0: Versión experimental</div>
+                <p style="margin-bottom:0">Aprobada en el repositorio oficial de plugins de QGIS. Cada geografía de geobr se convierte en un algoritmo de Procesos: 55 en total, que cubren límites administrativos, datos censales, áreas urbanas y metropolitanas, temas ambientales y datos sectoriales como salud y educación, además del algoritmo <code>join_censo</code>, que une los sectores censales con las tablas demográficas de censobr. Decisión de diseño: cero dependencias externas, solo la API nativa de QGIS/Qt y la biblioteca estándar de Python.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">v0.3.2: Redes viales de OSM</div>
+                <p style="margin-bottom:0">Descarga la red vial de cualquier municipio directamente desde OpenStreetMap mediante la Overpass API, estructurada en enlaces y nodos con topología mínima, la misma lógica de <a href="https://github.com/jiawlu/OSM2GMNS" target="_blank" style="color: var(--accent);">osm2gmns</a>, del profesor Xuesong Zhou (Arizona State University), aplicada dentro de QGIS. También corrige un valor de tiempo de espera que nunca se aplicaba a las solicitudes a Overpass. Primera versión publicada sin la etiqueta "experimental".</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">v0.4.0 / v0.4.1: Compatibilidad con QGIS 4.x</div>
+                <p style="margin-bottom:0">Soporte explícito para QGIS 4.x, además de la corrección de un error de alcance de enumeraciones en PyQt6 que dejaba fuera de servicio el catálogo de municipios y la verificación de errores de la red de Overpass.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">v0.4.3: Certificados SSL consolidados</div>
+                <p style="margin-bottom:0">El soporte de certificados SSL, hasta entonces limitado al descargador del IPEA, pasó a un único módulo (<code>core/ssl_support.py</code>) y se extendió a todos los conectores del plugin (WFS, ArcGIS REST, Overpass y el mapa base satelital), lo que corrige fallos de cadena de certificados en instalaciones nuevas de Windows/OSGeo4W al consultar fuentes como SICAR, ANA/SNIRH, INDE, SGB e IBAMA.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">v0.5.0 / v0.6.0: Nuevas fuentes federales</div>
+                <p style="margin-bottom:0">El catálogo de fuentes del diagnóstico incorporó seis nuevos conjuntos de datos públicos: sectores de riesgo geológico (SGB/CPRM), derechos mineros (SIGMINE), pozos de agua subterránea (SIAGAS), las capas BC250 y de áreas urbanizadas del IBGE, y el conjunto BDIA de suelos, geología y vegetación (v0.5.0). La versión siguiente añadió un conector SIGEF que lee parcelas rurales certificadas a partir de un archivo descargado manualmente, ya que el servicio de exportación del INCRA exige inicio de sesión en gov.br (v0.6.0).</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">v0.7.0 / v0.8.0: POIs de OSM y datos del Censo</div>
+                <p style="margin-bottom:0">v0.7.0 añadió un motor de POIs de OpenStreetMap que descarga edificaciones, comercios y puntos tipo estación para el eje urbano, además de un algoritmo de exportación GMNS para modelos de demanda. v0.8.0 permitió que el diagnóstico anexara tablas del Censo mediante censobr directamente a la capa de sectores censales.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">v0.10.0: Agricultura y Ganadería</div>
+                <p style="margin-bottom:0">Noveno eje del diagnóstico, "Agricultura y Ganadería", con datos de cobertura y uso del suelo de MapBiomas y datos agropecuarios del IBGE (PAM y el Censo Agropecuario 2017).</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">v0.11.0 / v0.12.0: Red vial con topología real</div>
+                <p style="margin-bottom:0">La red vial fue reconstruida a partir de la topología real de OpenStreetMap: las vías se dividen en arcos en los nodos compartidos, y las redes vehicular y peatonal ahora se generan por separado. Una nueva capa reúne los problemas de conectividad (islas, extremos sin salida, trampas de sentido único) clasificados por gravedad, en sustitución de la topología mínima de la v0.3.2, que perdía cruces en medio de una vía.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">v1.0.0: Región Metropolitana</div>
+                <p style="margin-bottom:0">Primera versión 1.0: el diagnóstico ganó un modo Región Metropolitana, que se ejecuta sobre todos los municipios de un área metropolitana en lugar de uno solo, y cubre las 84 regiones metropolitanas del catálogo del IBGE.</p>
+            </div>
+
+            <h2>Características Principales</h2>
+
+            <p><strong>57 algoritmos de Procesos:</strong> cada geografía oficial (país, estados, municipios, sectores censales, biomas, unidades de conservación, tierras indígenas, favelas, locales de votación y más) se convierte en un algoritmo con año, filtro por estado/código IBGE y geometría simplificada opcional.</p>
+
+            <p><strong>Diagnóstico del Plan Director:</strong> reúne 54 fuentes oficiales organizadas en 9 ejes, ya recortadas al límite del municipio, en un único GeoPackage.</p>
+
+            <p><strong>Modo Región Metropolitana:</strong> ejecuta el mismo diagnóstico sobre todos los municipios de una región metropolitana, y cubre las 84 RM del catálogo del IBGE.</p>
+
+            <p><strong>Redes viales de OpenStreetMap:</strong> descarga las vías de cualquier municipio mediante Overpass, construidas a partir de la topología real de OSM, con las vías divididas en arcos en los nodos compartidos. Las redes vehicular y peatonal se generan por separado, y una capa específica reúne los problemas de conectividad (islas, extremos sin salida, trampas de sentido único) con su gravedad, en SIRGAS 2000 (EPSG:4674).</p>
+
+            <p><strong>Caché local con espejo en GitHub:</strong> las descargas se guardan en disco; si el servidor del IPEA está caído, el plugin obtiene los mismos archivos desde un espejo en GitHub sin interrumpir el flujo de trabajo.</p>
+
+            <p><strong>Certificados SSL integrados:</strong> reconoce las cadenas de confianza de IPEA, SICAR, ANA/SNIRH, INDE, SGB, IBAMA, Overpass y el mapa base satelital, y corrige fallos en instalaciones nuevas de Windows sin relajar ninguna verificación de seguridad.</p>
+
+            <p><strong>Cero dependencias externas:</strong> funciona solo con la API nativa de QGIS/Qt y la biblioteca estándar de Python, sin geopandas, pandas ni requests, lo que evita conflictos con otros plugins y barreras de instalación para usuarios menos técnicos.</p>
+
+            <h2>Stack Tecnológico</h2>
+            <p>
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">PyQGIS</span>
+                <span class="tech-badge">QGIS Processing Framework</span>
+                <span class="tech-badge">Overpass API</span>
+                <span class="tech-badge">GeoPackage / SQLite</span>
+                <span class="tech-badge">Parquet / GDAL</span>
+            </p>
+
+            <h2>Impacto</h2>
+            <p>GisBR elimina los pasos manuales de búsqueda, descarga y conversión para quien trabaja en QGIS, y cubre decenas de geografías administrativas, censales, ambientales y sectoriales, además de redes viales de OpenStreetMap, todo sin exigir conocimientos de programación. El plugin también ejecuta el diagnóstico municipal para elaborar y revisar Planes Directores, para un único municipio o toda una región metropolitana, y reúne los conjuntos de datos oficiales ya recortados al límite del área en un único GeoPackage.</p>
+
+            <div class="project-links">
+                <a href="https://plugins.qgis.org/plugins/gisbr/" target="_blank" class="btn primary-btn"><i class="fas fa-external-link-alt"></i> Repositorio Oficial de QGIS</a>
+                <a href="https://github.com/d-camargo/gisbr" target="_blank" class="btn secondary-btn"><i class="fab fa-github"></i> Código Fuente (GitHub)</a>
+                <a href="https://gisbr.dcamargo.com.br/" target="_blank" class="btn secondary-btn"><i class="fas fa-book"></i> Documentación</a>
+            </div>
+
+        </div>
+    </div>
+</section>

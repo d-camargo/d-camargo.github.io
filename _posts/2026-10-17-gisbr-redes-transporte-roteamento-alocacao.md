@@ -2,9 +2,9 @@
 layout: post
 title: "GisBR: redes de transporte prontas para roteamento e alocação no QGIS"
 lang: pt
+ref: gisbr-redes-transporte-roteamento-alocacao
 category: "Engenharia de Transportes"
 image: /assets/images/posts/gisbr-redes-transporte.webp
-translation: /en/2026/10/17/gisbr-transport-networks-routing-assignment.html
 ---
 
 Para começar um modelo de rede de transporte, o roteiro de sempre é baixar o SNV do DNIT, o shapefile do DER e um extrato do OSM, cada um num formato, num sistema de coordenadas e sem nenhum nó em comum. Só depois de reprojetar e emendar tudo é que dá para rotear, e ainda sobra um risco: em Minas Gerais, 414 dos 945 trechos do DNIT estão marcados como `PLA`, rodovia planejada que daria rota falsa.

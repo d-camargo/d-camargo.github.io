@@ -2,7 +2,7 @@
 layout: post
 title: "The Master Plan: Why It Relies on Surveying and Mapping"
 lang: en
-translation: "/2026/05/28/plano-diretor-topografia.html"
+ref: plano-diretor-topografia
 permalink: /en/2026/05/28/plano-diretor-topografia.html
 category: "Urban Planning"
 image: /assets/images/plano_diretor_cover.png

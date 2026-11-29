@@ -2,10 +2,10 @@
 layout: post
 title: "Origin-Destination Matrix: how to read the table and when to stack the data"
 lang: en
+ref: matriz-origem-e-destino-como-ler-a-tabela-e-quando-empilhar
 category: "Transport Engineering"
 image: /assets/images/posts/matriz-origem-e-destino-como-ler-a-tabela-e-quando-empilhar.webp
 permalink: /en/2026/10/27/origin-destination-matrix-how-to-read-the-table-and-when.html
-translation: "/2026/10/27/matriz-origem-e-destino-como-ler-a-tabela-e-quando-empilhar.html"
 ---
 
 Every travel demand study starts with a simple question: how many people leave each place, and where do they go? The **Origin-Destination (O/D) matrix** is the table that holds the answer. In this post I explain how it is built and how to read its rows, columns and diagonal. I also show why the same data is now usually stored in a different format, the stacked one.

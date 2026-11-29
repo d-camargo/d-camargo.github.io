@@ -2,9 +2,9 @@
 layout: post
 title: "Aprender com IA sem piloto automático: o que as pesquisas já mostram"
 lang: pt
+ref: aprender-com-ia-sem-piloto-automatico
 category: "Geral"
 image: /assets/images/posts/aprender-com-ia.webp
-translation: /en/2026/09/27/learning-with-ai-without-autopilot.html
 ---
 
 Alunos de ensino médio que resolveram exercícios de matemática com o GPT-4 ao lado foram 48% melhores nos exercícios. Quando a ferramenta saiu, na prova, foram 17% piores do que colegas que nunca a usaram.

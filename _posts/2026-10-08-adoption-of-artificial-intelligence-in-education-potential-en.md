@@ -2,10 +2,10 @@
 layout: post
 title: "Adoption of Artificial Intelligence in Education: Potential and Challenges"
 lang: en
+ref: adocao-da-inteligencia-artificial-na-educacao-potencial
 category: "General"
 image: /assets/images/posts/adocao-da-inteligencia-artificial-na-educacao-potencial.webp
 permalink: /en/2026/10/08/adoption-of-artificial-intelligence-in-education-potential.html
-translation: "/2026/10/08/adocao-da-inteligencia-artificial-na-educacao-potencial.html"
 ---
 
 The integration of artificial intelligence in education promises to support teachers, but its effectiveness faces hurdles in the lack of infrastructure and in assessment biases.

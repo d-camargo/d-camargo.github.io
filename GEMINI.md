@@ -34,16 +34,22 @@ bin/add-post-images.py --slug <set> --apply _posts/<post>.md
 `make test` is the project's verification gate, and it runs two independent checks:
 
 - **`bin/check-content.py`** turns the mechanical half of the `site-content` skill into a
-  real check: em dashes in body text (the rule is zero), the banned "Não é apenas X"
-  structure, the "não é X, é Y" / "is not X, it is Y" family (error from 2026-09-27
-  onwards, warning in earlier posts), unproven adjectives (poderoso/robusto/intuitivo),
-  advertising tone, `#` H1 in the body, incomplete frontmatter (`layout`, `title`, `lang`,
-  `category`, `image`), a category that does not exist for the post's language, an EN post
-  without `permalink`, a `translation:` pointing nowhere, images referenced but absent
-  from disk, an unresolved `[[print N: ...]]` marker, and a numbered screenshot set used
-  out of sequence. Note that the PT/EN pairing is checked through `translation:`, **not**
-  the filename — several pairs use translated slugs (`oficial`/`official`,
-  `demanda`/`demand`), so the `slug` + `-en` convention is not reliable.
+  real check: em dashes in body text (the rule is zero), forbidden binary structures
+  ("Não é apenas X", "não se trata de X", "not just/about", "no es solo/no se trata de",
+  "ce n'est pas seulement / pas seulement ... mais / il ne s'agit pas de" — error on ES and FR,
+  and on PT/EN from 2026-09-27 onwards; warning on earlier posts), unproven adjectives
+  per language (poderoso/robusto/intuitivo, game-changer/cutting-edge, etc.), advertising
+  tone, `#` H1 in the body, incomplete frontmatter (`layout`, `title`, `lang`, `ref`,
+  `category`, `image`; empty `ref:` is an error), invalid `lang` (must be `pt`, `en`, `es`,
+  or `fr`), a category that does not exist for the post's language, a non-PT post without
+  `permalink:` or with one not starting with `/<lang>/`, filename convention violations for
+  ES (`*-es.md`) and FR (`*-fr.md`), `ref:` grouping rules (at most one post per language in
+  a group, every group must contain a PT post, and warning if a group lacks a version for any
+  language active in `languages:` in `_config.yml`), images referenced but absent from disk,
+  an unresolved `[[print N: ...]]` marker, and a numbered screenshot set used out of
+  sequence. Note that post grouping across languages is checked strictly through `ref:`,
+  **not** filename or slug — several pairs use translated slugs (`oficial`/`official`,
+  `demanda`/`demand`), so slug identity across languages is not reliable.
 - **`jekyll build`**, which exits non-zero on a Liquid error, invalid frontmatter or a
   missing include.
 
@@ -90,40 +96,58 @@ page changes keep using the plan → run → review → push flow above.
 Jekyll 4.4 static site. No collections — content is either `_posts/` (Markdown) or plain HTML pages with YAML frontmatter.
 
 **Layouts** (`_layouts/`):
-- `default.html` — shared shell: navbar, ambient glow effects, footer, GTM/GA scripts. Nav is bilingual: detects `page.lang == 'en'` to switch link targets and show the language toggle.
-- `post.html` — wraps `default`, adds post header with localized date formatting and a back-to-blog button.
+- `default.html` — shared shell: navbar, ambient glow effects, footer, GTM/GA scripts. Localized via `_data/i18n.yml`: navigation links, footer texts, and the language switcher (which loops over `site.languages` and links to counterparts via `_includes/lang-urls.html`). Includes `_includes/hreflang.html` for SEO alternate tags.
+- `post.html` — wraps `default`, adds post header with localized date formatting and a back-to-blog button via `_data/i18n.yml`.
 
-**Bilingual structure**: Every page exists in two versions.
-- Portuguese: root paths (`/`, `/blog/`, `/portfolio/`, `/curriculo/`)
-- English: mirrored under `/en/` (`/en/`, `/en/blog/`, `/en/portfolio/`, `/en/curriculo/`)
+**Multilingual structure**: The site supports four languages: Portuguese (`pt`), English (`en`), Spanish (`es`), and French (`fr`).
 
-Blog listings filter posts by language: `where_exp: "item", "item.lang != 'en'"` for PT, the inverse for EN.
+| Page / Section | PT (root) | EN (`/en/`) | ES (`/es/`) | FR (`/fr/`) |
+|---|---|---|---|---|
+| Home | `/` | `/en/` | `/es/` | `/fr/` |
+| Blog index | `/blog/` (`/blog/index.html`) | `/en/blog/` (`/en/blog/index.html`) | `/es/blog/` (`/es/blog/index.html`) | `/fr/blog/` (`/fr/blog/index.html`) |
+| Portfolio | `/portfolio/` | `/en/portfolio/` | `/es/portfolio/` | `/fr/portfolio/` |
+| Currículo / Resume / CV | `/curriculo/curriculo.html` | `/en/curriculo/curriculo.html` | `/es/curriculo/curriculo.html` | `/fr/curriculo/curriculo.html` |
+
+Blog listings include `_includes/blog-index.html`, which filters posts by language (`site.posts | where: "lang", lang`).
+
+**Role of `_data/i18n.yml` and `languages:`**:
+- `_data/i18n.yml` is the central dictionary for UI strings, navigation labels, footer texts, blog headings/messages, date formatting patterns (`date_format`), and month names (`months`), as well as language metadata (`html_lang`, `hreflang`, `label`, `name`, `prefix`, `home`, `blog_url`).
+- `languages:` in `_config.yml` (e.g. `languages: [pt, en]`) declares which languages are currently active on the site. The navbar language switcher only displays active languages; `hreflang.html` only outputs links for active languages with existing translations; and `bin/check-content.py` issues a warning when a `ref:` group is missing a translation in any active language. This allows drafting content in new languages (such as ES or FR) before activating them site-wide.
 
 **Post frontmatter**:
 ```yaml
 ---
 layout: post
 title: "Post Title"
-lang: pt                    # 'pt' or 'en'
+lang: pt                    # 'pt', 'en', 'es', or 'fr'
+ref: slug-identifier        # shared identifier linking all translations of this post
 category: "Geoprocessamento"  # singular field, one category per post
-permalink: /en/YYYY/MM/DD/slug.html   # required for English posts only
-translation: /en/YYYY/MM/DD/slug.html # URL of the counterpart post in the other language; the nav language toggle uses it. On EN posts this is the PT post's date-based URL, e.g. "/2026/06/24/slug.html" (quote it) — no category in the path, see the note below. Omit if there is no counterpart — the toggle then falls back to the other language's blog index.
+permalink: /en/YYYY/MM/DD/slug.html   # required for non-PT posts (must start with /<lang>/)
 math: true                  # opcional; carrega MathJax naquela pagina. Sintaxe kramdown: $$...$$ (inline e display), nunca $...$
 ---
 ```
 
-**Categories**: Each post declares a single `category` (singular field — the blog listings read `post.category`; do not use a plural `categories` list). The blog index (`blog/index.html` and `en/blog/index.html`) builds an interactive filter bar from the distinct categories and shows a gold badge on each card. Posts with no `category` fall back to `Geral`. Categories must be language-matched to the post — use the PT name on PT posts and the EN name on EN posts. Existing pairs:
+Translations across languages are grouped by `ref:` (which replaces the old `translation:` field). All language versions of an article declare the exact same `ref:` string. The language switcher and hreflang include (`_includes/lang-urls.html`) dynamically resolve the translation in each target language using `site.posts | where: "ref", page.ref | where: "lang", target`, falling back to that language's blog index if an article has not yet been translated.
+Note that post grouping across languages is checked strictly through `ref:`, **not** filename or slug — several pairs use translated slugs (`oficial`/`official`, `demanda`/`demand`), so slug identity across languages is not reliable.
 
-| PT | EN |
-|---|---|
-| Engenharia de Transportes | Transport Engineering |
-| Geoprocessamento | Geoprocessing |
-| Planejamento Urbano | Urban Planning |
-| Geral | General |
+**Categories**: Each post declares a single `category` (singular field — the blog listings read `post.category`; do not use a plural `categories` list). The blog index builds an interactive filter bar from the distinct categories and shows a gold badge on each card. Posts with no `category` fall back to the language's default category in `_data/i18n.yml` (`Geral` / `General` / `Général`). Categories must be language-matched to the post:
 
-Note: `category` no longer appears in post URLs. `_config.yml` sets `permalink: /:year/:month/:day/:title.html`, so PT posts resolve to `/2026/06/24/slug.html` (EN posts keep their explicit `/en/...` permalink). This replaced the Jekyll default `/:categories/...`, which put the category in the path — a single-word category like `geoprocessamento` was then being rewritten into a subdomain (`geoprocessamento.dcamargo.com.br`) by the domain's URL forwarding, 404ing the page. Links are generated via `post.url`, so listings and nav follow automatically; only hardcoded cross-links between posts and EN `translation:` fields must use the date-based path.
+| PT | EN | ES | FR |
+|---|---|---|---|
+| Engenharia de Transportes | Transport Engineering | Ingeniería de Transporte | Ingénierie des transports |
+| Geoprocessamento | Geoprocessing | Geoprocesamiento | Géomatique |
+| Planejamento Urbano | Urban Planning | Planificación Urbana | Urbanisme |
+| Geral | General | General | Général |
 
-Portuguese posts are named `YYYY-MM-DD-slug.md`; English counterparts use the same date and a matching slug with `-en` suffix, e.g. `2026-06-03-desire-lines-aon-delaunay-qgis-en.md`.
+Note: `category` no longer appears in post URLs. `_config.yml` sets `permalink: /:year/:month/:day/:title.html`, so PT posts resolve to `/2026/06/24/slug.html` (non-PT posts keep their explicit `/<lang>/...` permalink). This replaced the Jekyll default `/:categories/...`, which put the category in the path — a single-word category like `geoprocessamento` was then being rewritten into a subdomain (`geoprocessamento.dcamargo.com.br`) by the domain's URL forwarding, 404ing the page. Links are generated via `post.url`, so listings and nav follow automatically.
+
+**File naming and permalinks**:
+- Portuguese: `YYYY-MM-DD-slug.md` (no suffix; resolves via the default date permalink).
+- English: `YYYY-MM-DD-slug-en.md` with explicit `permalink: /en/YYYY/MM/DD/slug.html`.
+- Spanish: `YYYY-MM-DD-slug-es.md` with explicit `permalink: /es/YYYY/MM/DD/slug.html`.
+- French: `YYYY-MM-DD-slug-fr.md` with explicit `permalink: /fr/YYYY/MM/DD/slug.html`.
+
+Every version of a post shares the same date and the same `ref:` in frontmatter. The gate enforces the `-es.md` and `-fr.md` filename suffixes, the matching `lang:`, and the `/<lang>/` prefix in permalinks.
 
 **Design system** (all in `assets/css/style.css`):
 - Dark theme: `--bg-main: #0a0a0c`, `--accent: #d4af37` (metallic gold)
@@ -140,11 +164,11 @@ The API key lives in `~/.config/dcamargo/gemini.env` (mode 600, outside the repo
 
 Without billing there is a manual route that stays within the subscription: `--print-prompt` emits the full house-style prompt to paste into the Gemini app, AI Studio or Antigravity, and `--from-file <path>` imports the downloaded image through the same WebP normalisation. Do not attempt to reuse the Antigravity OAuth token in `~/.gemini/` as an API credential — it is not one.
 
-Posts should carry an `image:` frontmatter field pointing at the cover; `jekyll-seo-tag` turns it into `og:image`. A PT post and its EN counterpart share one image file.
+Posts should carry an `image:` frontmatter field pointing at the cover; `jekyll-seo-tag` turns it into `og:image`. All language versions of a post share one image file.
 
 **Screenshots in the body** (posts about the QGIS plugins, mostly) are a separate thing from the cover and follow their own convention, enforced by `bin/check-content.py`:
 
-- They live in a **subfolder per post**, named after the post's subject and a sequence number: `assets/images/posts/sigbus01/`. The PT post and its EN counterpart share the same folder.
+- They live in a **subfolder per post**, named after the post's subject and a sequence number: `assets/images/posts/sigbus01/`. All language versions of the post share the same folder.
 - Inside the folder they are **numbered `1.webp`, `2.webp`, `3.webp`…**, and the post's body references them **in that order, starting at 1, with no gaps**. Image 3 in the folder is the third image the reader meets. Older sets are `.png`; new ones are WebP.
 - Diego sends the screenshots as **Discord attachments**, which the Hermes agent caches under `~/.hermes/cache/images/` with hash names (`img_<hash>.png`) that carry no order. The number therefore comes from him, not from the filename.
 

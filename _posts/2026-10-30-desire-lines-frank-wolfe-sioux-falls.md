@@ -2,9 +2,9 @@
 layout: post
 title: "Sioux Falls e o Frank-Wolfe: alocação de equilíbrio no Desire Lines"
 lang: pt
+ref: desire-lines-frank-wolfe-sioux-falls
 category: "Engenharia de Transportes"
 image: /assets/images/posts/desire-lines-frank-wolfe-sioux-falls.webp
-translation: "/en/2026/10/30/desire-lines-frank-wolfe-sioux-falls.html"
 ---
 
 Alocação de equilíbrio é o problema que as ferramentas de planejamento de transporte resolvem quando levam o congestionamento em conta. O artigo de LeBlanc, Morlok e Pierskalla, de 1975, mostrou como calculá-la em uma rede viária, e a rede que ele usa, Sioux Falls, virou o teste em que as implementações se medem. A versão 0.7.1 do **Desire Lines** passou a alocar por equilíbrio com o algoritmo de Frank-Wolfe, e validei o resultado nessa mesma rede.

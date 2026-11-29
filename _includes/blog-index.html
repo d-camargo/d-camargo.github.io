@@ -1,0 +1,195 @@
+{%- assign lang = include.lang | default: page.lang | default: 'pt' -%}
+{%- assign i18n = site.data.i18n[lang] -%}
+{%- if lang == 'pt' -%}
+  {%- assign card_date_fmt = "%d/%m/%Y" -%}
+{%- else -%}
+  {%- assign card_date_fmt = "%Y-%m-%d" -%}
+{%- endif -%}
+<style>
+    .page-header {
+        padding-top: 120px;
+        padding-bottom: 40px;
+        text-align: center;
+    }
+    
+    .blog-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 2rem;
+        margin-bottom: 4rem;
+    }
+
+    .blog-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        padding: 2rem;
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .blog-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.05);
+        border-color: var(--accent);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .blog-date {
+        font-size: 0.85rem;
+        color: var(--accent);
+        font-family: 'Cinzel', serif;
+        letter-spacing: 1px;
+    }
+
+    .blog-card h3 {
+        font-size: 1.25rem;
+        line-height: 1.4;
+    }
+
+    .blog-card h3 a {
+        color: var(--text-main);
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .blog-card:hover h3 a {
+        color: var(--accent);
+    }
+
+    .blog-card p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        flex-grow: 1;
+    }
+
+    .read-more {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--text-main);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-top: auto;
+        transition: color 0.3s ease;
+    }
+
+    .blog-card:hover .read-more {
+        color: var(--accent);
+    }
+
+    /* Filtros por categoria */
+    .blog-filters {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+        margin-bottom: 3rem;
+    }
+
+    .filter-btn {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: var(--text-muted);
+        font-family: 'Cinzel', serif;
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+        padding: 0.55rem 1.25rem;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .filter-btn:hover {
+        border-color: var(--accent);
+        color: var(--text-main);
+    }
+
+    .filter-btn.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--bg-main);
+    }
+
+    .blog-category {
+        align-self: flex-start;
+        font-size: 0.7rem;
+        font-family: 'Cinzel', serif;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--accent);
+        border: 1px solid rgba(212, 175, 55, 0.4);
+        padding: 0.25rem 0.7rem;
+        border-radius: 999px;
+    }
+
+    .blog-card.hidden {
+        display: none;
+    }
+</style>
+
+<section class="page-header">
+    <div class="container">
+        <h1 class="section-title">{{ i18n.blog.title }}</h1>
+        <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">
+            {{ i18n.blog.subtitle }}
+        </p>
+    </div>
+</section>
+
+<section class="blog-content-section">
+    <div class="container">
+        {% assign posts = site.posts | where: "lang", lang %}
+        {% assign categories = posts | map: "category" | compact | uniq | sort %}
+        {% if categories.size > 1 %}
+        <div class="blog-filters">
+            <button class="filter-btn active" data-filter="all">{{ i18n.blog.all }}</button>
+            {% for category in categories %}
+            <button class="filter-btn" data-filter="{{ category | slugify }}">{{ category }}</button>
+            {% endfor %}
+        </div>
+        {% endif %}
+        <div class="blog-grid">
+            {% for post in posts %}
+            <article class="blog-card" data-category="{{ post.category | default: i18n.blog.default_cat | slugify }}">
+                <span class="blog-date">{{ post.date | date: card_date_fmt }}</span>
+                {% if post.category %}<span class="blog-category">{{ post.category }}</span>{% endif %}
+                <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+                <p>{{ post.excerpt | strip_html | truncatewords: 20 }}</p>
+                <a href="{{ post.url | relative_url }}" class="read-more">{{ i18n.blog.read }} <i class="fas fa-arrow-right"></i></a>
+            </article>
+            {% else %}
+            <p style="text-align: center; color: var(--text-muted); padding: 3rem;">{{ i18n.blog.none }}</p>
+            {% endfor %}
+        </div>
+        <p class="blog-empty-msg" style="display: none; text-align: center; color: var(--text-muted); padding: 3rem;">{{ i18n.blog.none_cat }}</p>
+    </div>
+</section>
+
+<script>
+    (function () {
+        const buttons = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.blog-card');
+        const emptyMsg = document.querySelector('.blog-empty-msg');
+
+        buttons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const filter = btn.getAttribute('data-filter');
+                buttons.forEach(function (b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+
+                let visible = 0;
+                cards.forEach(function (card) {
+                    const match = filter === 'all' || card.getAttribute('data-category') === filter;
+                    card.classList.toggle('hidden', !match);
+                    if (match) visible++;
+                });
+                if (emptyMsg) emptyMsg.style.display = visible === 0 ? 'block' : 'none';
+            });
+        });
+    })();
+</script>

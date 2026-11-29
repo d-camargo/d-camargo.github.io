@@ -2,6 +2,7 @@
 layout: post
 title: "Bem-vindo ao novo Blog!"
 lang: pt
+ref: bem-vindo-ao-blog
 category: "Geral"
 image: /assets/images/posts/bem-vindo-ao-blog.webp
 ---

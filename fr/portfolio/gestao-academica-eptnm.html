@@ -1,0 +1,163 @@
+---
+layout: default
+title: "Gestion académique EPTNM : CEFET-MG"
+lang: fr
+---
+<style>
+    .project-header {
+        padding-top: 120px;
+        padding-bottom: 40px;
+        text-align: center;
+    }
+    .project-image img {
+        width: 100%;
+        max-width: 800px;
+        border-radius: 12px;
+        margin: 0 auto;
+        display: block;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .project-content {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+    .project-content h2 {
+        margin-top: 30px;
+        margin-bottom: 15px;
+        color: var(--accent);
+        font-family: 'Cinzel', serif;
+    }
+    .project-content p {
+        margin-bottom: 15px;
+        line-height: 1.6;
+        text-align: justify;
+    }
+    .project-content ul {
+        margin-bottom: 20px;
+        padding-left: 20px;
+    }
+    .project-content li {
+        margin-bottom: 8px;
+    }
+    .project-links {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 3rem;
+        flex-wrap: wrap;
+    }
+    .tech-badge {
+        display: inline-block;
+        background: rgba(var(--accent-rgb, 200,160,100), 0.15);
+        color: var(--accent);
+        border: 1px solid var(--accent);
+        border-radius: 6px;
+        padding: 3px 10px;
+        font-size: 0.85rem;
+        margin: 3px 3px 3px 0;
+    }
+    .timeline-item {
+        border-left: 2px solid var(--accent);
+        padding-left: 1.2rem;
+        margin-bottom: 1.2rem;
+        position: relative;
+    }
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -6px;
+        top: 5px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+    }
+    .timeline-year {
+        font-size: 0.85rem;
+        color: var(--accent);
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+</style>
+
+<section class="project-header">
+    <div class="container">
+        <h1 class="section-title">Gestion académique EPTNM</h1>
+        <p style="color: var(--text-muted); margin-top: 10px; font-size: 1.1rem;">Automatisation du suivi des classes des formations techniques du CEFET-MG avec Python et Streamlit.</p>
+    </div>
+</section>
+
+<section class="project-details">
+    <div class="container">
+        <div class="project-image" style="text-align:center; margin-bottom: 2rem;">
+            <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?q=80&w=800&auto=format&fit=crop" alt="Gestion académique EPTNM" style="max-width:800px; width:100%; border-radius:12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        </div>
+
+        <div class="project-content">
+
+            <h2>Le Problème</h2>
+            <p>Le SIGAA (système académique de l'établissement, le CEFET-MG) n'émet pas de rapports de gestion consolidés pour les classes des formations techniques de niveau secondaire (EPTNM). Pour qu'un coordinateur suive les résultats des élèves, il fallait télécharger le tableau de classe, qui contient toutes les matières, et croiser les données à la main, un processus répétitif et sujet aux erreurs qui prenait des heures à chaque bimestre.</p>
+            <p>Le cas des formations en Exploitation de la circulation et en Construction routière est encore plus complexe. À partir de la 2<sup>e</sup> année, les matières techniques diffèrent entre les deux formations, alors que les matières de l'enseignement secondaire restent les mêmes. Ainsi, pour les élèves de 2<sup>e</sup> et de 3<sup>e</sup> année, il existe des fichiers XLS distincts pour les matières techniques de chaque formation, tandis que le tronc commun de l'enseignement secondaire reste dans le même fichier partagé.</p>
+
+            <h2>La Solution : Évolution du Projet</h2>
+            <div class="timeline-item">
+                <div class="timeline-year">2022</div>
+                <p style="margin-bottom:0">Première version développée sur <strong>Google Colab</strong>. Le script lisait déjà le fichier <code>MapaTurma.xls</code> exporté du SIGAA et générait les rapports de façon automatisée, ce qui supprimait le travail manuel de compilation des données.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2025 : Réactivation</div>
+                <p style="margin-bottom:0">Au retour à la coordination de la formation, le code a été réactivé et étendu : il génère désormais automatiquement le <strong>rapport en PDF</strong> avec une mise en page professionnelle (graphiques, boîtes à moustaches, sommaire dynamique) et intègre l'<strong>API d'OpenAI</strong> comme fonctionnalité optionnelle, qui produit des paragraphes d'analyse à partir des données traitées.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2026 : Généralisation et Streamlit</div>
+                <p style="margin-bottom:0">Avec l'appui de l'Intelligence Artificielle pour accélérer le développement, le code a été généralisé pour servir n'importe quelle formation de l'EPTNM, et pas seulement celle d'Exploitation de la circulation. Les scripts ont ensuite été regroupés dans une <strong>application web Streamlit</strong>, qui permet à tout coordinateur d'envoyer son fichier et de recevoir le rapport PDF directement sur sa messagerie institutionnelle, sans rien installer.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2026 : Version 2.0, plusieurs bimestres</div>
+                <p style="margin-bottom:0">En juillet, l'application a commencé à accepter jusqu'à quatre tableaux de classe à la fois, un par bimestre, et a reçu une <strong>analyse multibimestre</strong>. En août, le rapport a été restructuré : section dédiée aux Mathématiques, à la Physique et à la Chimie, graphique en quadrants notes × absences et modèle auditable de <strong>probabilité d'échec</strong> en remplacement de l'ancienne estimation heuristique du risque. La version actuelle est la 2.0.1.</p>
+            </div>
+
+            <h2>Fonctionnalités Principales</h2>
+
+            <p><strong>Traitement des tableaux de classe :</strong> Le système extrait automatiquement le nom de la formation, la classe et le bimestre à partir de l'en-tête du fichier XLS exporté du SIGAA. Le coordinateur peut envoyer jusqu'à quatre fichiers à la fois, un par bimestre. Chaque fichier doit correspondre à un seul bimestre : un tableau qui mélange des bimestres est rejeté avec un avertissement à l'utilisateur, afin de garantir la précision statistique.</p>
+
+            <p><strong>Seuil d'approbation dynamique :</strong> Le CEFET-MG répartit les points de façon variable : les 1<sup>er</sup> et 3<sup>e</sup> bimestres valent 20 points ; les 2<sup>e</sup> et 4<sup>e</sup> valent 30. Le système identifie le bimestre et ajuste automatiquement le seuil d'approbation (60 %), ce qui rend les taux calculés précis sans aucune configuration manuelle.</p>
+
+            <p><strong>Analyse statistique des absences :</strong> L'assiduité est analysée par des indicateurs statistiques (moyenne, médiane, P90, écart type) plutôt que par un calcul fixe de volume horaire. Cela permet de repérer les anomalies (élèves au-dessus du P90 ou au-delà de <em>moyenne + 2σ</em>) et d'établir un classement des dix élèves les plus absents du bimestre.</p>
+
+            <p><strong>Matières STEM :</strong> Les Mathématiques, la Physique et la Chimie, les matières qui comptent le plus d'échecs à l'EPTNM, ont leur propre section dans le rapport, avec un tableau récapitulatif et quatre graphiques : boîte à moustaches des notes, tranches de résultats, nombre d'élèves sous le seuil dans une, deux ou les trois matières à la fois, et comparaison avec la moyenne générale de la classe.</p>
+
+            <p><strong>Quadrants notes × absences :</strong> Un nuage de points place chaque élève selon sa moyenne et son total d'absences, divisé par le seuil d'approbation et par la moyenne d'absences de la classe en quatre quadrants : à jour, risque d'assiduité, risque de performance et double risque. Les élèves en double risque sont numérotés par ordre de gravité.</p>
+
+            <p><strong>Analyse multibimestre :</strong> Avec deux bimestres ou plus envoyés, le rapport ajoute une section qui estime la moyenne annuelle de chaque élève, calcule l'IDA (Indice de Performance de l'Élève, qui combine notes et absences cumulées sur les bimestres), signale les plus fortes baisses de performance et estime la probabilité d'échec. Avec un seul bimestre, la section n'apparaît pas.</p>
+
+            <p><strong>Probabilité d'échec auditable :</strong> Une partie déterministe sépare ceux qui sont déjà admis sur les notes de ceux qui ne peuvent plus atteindre les 60 points dans les notes régulières. Pour les autres, un modèle normal avec rétrécissement statistique estime, à partir des résultats de l'élève lui-même, la probabilité de ne pas atteindre les points manquants, toujours entre 1 % et 99 %. Le rapport montre le calcul de chaque élève. L'assiduité minimale de 75 % et le rattrapage sont exclus du modèle.</p>
+
+            <p><strong>Rapport PDF professionnel :</strong> Généré avec ReportLab, le document comprend un sommaire dynamique (TOC), un histogramme des absences, des boîtes à moustaches par matière, des graphiques de performance, la liste des élèves et des matières critiques, et un paragraphe d'analyse optionnel généré par IA.</p>
+
+            <p><strong>Cas particulier Exploitation de la circulation + Construction routière (2<sup>e</sup> et 3<sup>e</sup> années) :</strong> À partir de la 2<sup>e</sup> année, chaque formation a ses propres matières techniques dans des fichiers XLS séparés, mais le tronc commun de l'enseignement secondaire reste dans un fichier partagé. En activant ce mode, le coordinateur envoie les deux fichiers de matières techniques ; le système extrait les notes de l'enseignement secondaire du fichier de Construction routière, les intègre aux données d'Exploitation de la circulation, puis génère <strong>deux PDF distincts</strong> (un par formation) envoyés ensemble dans le même message.</p>
+
+            <p><strong>Confidentialité dès la conception :</strong> L'accès pour l'envoi est restreint au domaine <code>@cefetmg.br</code>. Les fichiers et les PDF sont traités exclusivement en mémoire vive (<code>BytesIO</code>) ; aucune donnée d'élève n'est enregistrée sur disque ni proposée en téléchargement sur le site. L'application peut enregistrer, de façon optionnelle, des métadonnées d'usage (date et heure, formation, bimestre et adresse électronique du coordinateur) dans un tableur, sans aucune note ni aucun nom d'élève.</p>
+
+            <h2>Stack Technologique</h2>
+            <p>
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">Streamlit</span>
+                <span class="tech-badge">Pandas</span>
+                <span class="tech-badge">ReportLab</span>
+                <span class="tech-badge">smtplib</span>
+                <span class="tech-badge">OpenAI API</span>
+            </p>
+
+            <h2>Impact</h2>
+            <p>Le système a remplacé un processus entièrement manuel, qui exigeait auparavant des heures de compilation de données à chaque bimestre, par une interface web accessible et centralisée. Aujourd'hui, tout coordinateur de l'EPTNM du CEFET-MG peut obtenir en quelques minutes un rapport de gestion complet sur sa messagerie institutionnelle, avec des données et des graphiques prêts à appuyer des interventions pédagogiques plus rapides et plus précises.</p>
+
+            <div class="project-links">
+                <a href="https://gestaotec.streamlit.app/" target="_blank" class="btn primary-btn"><i class="fas fa-external-link-alt"></i> Accéder à l'Application</a>
+            </div>
+
+        </div>
+    </div>
+</section>

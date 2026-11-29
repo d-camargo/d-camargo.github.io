@@ -1,0 +1,163 @@
+---
+layout: default
+title: "Gestión Académica EPTNM: CEFET-MG"
+lang: es
+---
+<style>
+    .project-header {
+        padding-top: 120px;
+        padding-bottom: 40px;
+        text-align: center;
+    }
+    .project-image img {
+        width: 100%;
+        max-width: 800px;
+        border-radius: 12px;
+        margin: 0 auto;
+        display: block;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .project-content {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+    .project-content h2 {
+        margin-top: 30px;
+        margin-bottom: 15px;
+        color: var(--accent);
+        font-family: 'Cinzel', serif;
+    }
+    .project-content p {
+        margin-bottom: 15px;
+        line-height: 1.6;
+        text-align: justify;
+    }
+    .project-content ul {
+        margin-bottom: 20px;
+        padding-left: 20px;
+    }
+    .project-content li {
+        margin-bottom: 8px;
+    }
+    .project-links {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 3rem;
+        flex-wrap: wrap;
+    }
+    .tech-badge {
+        display: inline-block;
+        background: rgba(var(--accent-rgb, 200,160,100), 0.15);
+        color: var(--accent);
+        border: 1px solid var(--accent);
+        border-radius: 6px;
+        padding: 3px 10px;
+        font-size: 0.85rem;
+        margin: 3px 3px 3px 0;
+    }
+    .timeline-item {
+        border-left: 2px solid var(--accent);
+        padding-left: 1.2rem;
+        margin-bottom: 1.2rem;
+        position: relative;
+    }
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -6px;
+        top: 5px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+    }
+    .timeline-year {
+        font-size: 0.85rem;
+        color: var(--accent);
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+</style>
+
+<section class="project-header">
+    <div class="container">
+        <h1 class="section-title">Gestión Académica EPTNM</h1>
+        <p style="color: var(--text-muted); margin-top: 10px; font-size: 1.1rem;">Automatización del seguimiento de grupos de los cursos técnicos del CEFET-MG con Python y Streamlit.</p>
+    </div>
+</section>
+
+<section class="project-details">
+    <div class="container">
+        <div class="project-image" style="text-align:center; margin-bottom: 2rem;">
+            <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?q=80&w=800&auto=format&fit=crop" alt="Gestión Académica EPTNM" style="max-width:800px; width:100%; border-radius:12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        </div>
+
+        <div class="project-content">
+
+            <h2>El Problema</h2>
+            <p>El SIGAA (sistema académico institucional del CEFET-MG) no emite informes de gestión consolidados para los grupos de los cursos técnicos de nivel medio (EPTNM). Para que un coordinador siguiera el desempeño de los estudiantes, era necesario descargar la planilla de clase, que contiene todas las asignaturas, y cruzar los datos manualmente, un proceso repetitivo y propenso a errores que consumía horas en cada bimestre.</p>
+            <p>El escenario es aún más complejo en los cursos de Tránsito y Carreteras. A partir del 2.º año, las asignaturas técnicas se diferencian entre los dos cursos, aunque las asignaturas de Educación media siguen siendo las mismas. Esto significa que, para los estudiantes del 2.º y 3.er año, existen planillas XLS distintas para las asignaturas técnicas de cada curso, mientras que el núcleo de Educación media permanece en la misma planilla compartida.</p>
+
+            <h2>La Solución: Evolución del Proyecto</h2>
+            <div class="timeline-item">
+                <div class="timeline-year">2022</div>
+                <p style="margin-bottom:0">Primera versión desarrollada en <strong>Google Colab</strong>. El script ya leía el archivo <code>MapaTurma.xls</code> exportado del SIGAA y generaba los informes de forma automatizada, eliminando el trabajo manual de compilación de datos.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2025: Reactivación</div>
+                <p style="margin-bottom:0">Al volver a la coordinación del curso, el código fue reactivado y ampliado: pasó a generar automáticamente el <strong>informe en PDF</strong> con un diseño profesional (gráficos, boxplots, índice dinámico) e incorporó la <strong>API de OpenAI</strong> como funcionalidad opcional, que genera párrafos analíticos sobre los datos procesados.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2026: Generalización y Streamlit</div>
+                <p style="margin-bottom:0">Con el apoyo de Inteligencia Artificial para acelerar el desarrollo, el código fue generalizado para atender cualquier curso de la EPTNM, no solo el de Tránsito. Después, los scripts se empaquetaron en una <strong>aplicación web con Streamlit</strong>, que permite a cualquier coordinador enviar su planilla y recibir el informe PDF directamente en su correo institucional, sin instalar nada.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2026: Versión 2.0, varios bimestres</div>
+                <p style="margin-bottom:0">En julio, la aplicación pasó a aceptar hasta cuatro planillas de clase a la vez, una por bimestre, y ganó un <strong>análisis multibimestral</strong>. En agosto, el informe fue reestructurado: sección propia para Matemática, Física y Química, gráfico de cuadrantes notas × faltas y un modelo auditable de <strong>probabilidad de reprobación</strong> que sustituye la antigua estimación heurística de riesgo. La versión actual es la 2.0.1.</p>
+            </div>
+
+            <h2>Funcionalidades Principales</h2>
+
+            <p><strong>Procesamiento de planillas de clase:</strong> El sistema extrae automáticamente el nombre del curso, el grupo y el bimestre a partir del encabezado de la planilla XLS exportada del SIGAA. El coordinador puede enviar hasta cuatro planillas a la vez, una por bimestre. Cada archivo debe corresponder a un único bimestre: una planilla que mezcle bimestres es rechazada con un aviso al usuario, para garantizar la precisión estadística.</p>
+
+            <p><strong>Umbral de aprobación dinámico:</strong> El CEFET-MG distribuye los puntos de forma variable: los bimestres 1.º y 3.º valen 20 puntos; el 2.º y el 4.º valen 30. El sistema identifica el bimestre y ajusta automáticamente el umbral de aprobación (60 %), de modo que las tasas calculadas sean precisas sin ninguna configuración manual.</p>
+
+            <p><strong>Análisis estadístico de faltas:</strong> La asistencia se analiza con métricas estadísticas (media, mediana, P90, desviación estándar) en lugar de un cálculo fijo de carga horaria. Esto permite identificar anomalías (estudiantes por encima del P90 o más allá de <em>media + 2σ</em>) y elaborar un ranking de los diez estudiantes con más faltas del bimestre.</p>
+
+            <p><strong>Asignaturas STEM:</strong> Matemática, Física y Química, las asignaturas con más reprobaciones en la EPTNM, tienen sección propia en el informe, con una tabla resumen y cuatro gráficos: boxplot de las notas, franjas de rendimiento, conteo de estudiantes por debajo del umbral en una, dos o las tres asignaturas al mismo tiempo, y comparación con el promedio general del grupo.</p>
+
+            <p><strong>Cuadrantes notas × faltas:</strong> Un gráfico de dispersión ubica a cada estudiante según su promedio y su total de faltas, dividido por el umbral de aprobación y por el promedio de faltas del grupo en cuatro cuadrantes: al día, riesgo de asistencia, riesgo de desempeño y riesgo doble. Los estudiantes en riesgo doble se numeran por gravedad.</p>
+
+            <p><strong>Análisis multibimestral:</strong> Con dos o más bimestres enviados, el informe incorpora una sección que estima el promedio anual de cada estudiante, calcula el IDA (Índice de Desempeño del Alumno, que combina notas y faltas acumuladas en los bimestres), señala las mayores caídas de desempeño y estima la probabilidad de reprobación. Con un solo bimestre, la sección no aparece.</p>
+
+            <p><strong>Probabilidad de reprobación auditable:</strong> Una parte determinista separa a quienes ya están aprobados por nota de quienes ya no alcanzan los 60 puntos en las notas regulares. Para los demás, un modelo normal con contracción estadística estima, a partir del rendimiento del propio estudiante, la probabilidad de no completar los puntos que faltan, siempre entre 1 % y 99 %. El informe muestra el cálculo de cada estudiante. La asistencia mínima de 75 % y la recuperación quedan fuera del modelo.</p>
+
+            <p><strong>Informe PDF profesional:</strong> Generado con ReportLab, el documento incluye índice dinámico (TOC), histograma de faltas, boxplots por asignatura, gráficos de desempeño, listado de estudiantes y asignaturas críticas, y un párrafo analítico opcional generado por IA.</p>
+
+            <p><strong>Caso especial Tránsito + Carreteras (2.º y 3.er año):</strong> A partir del 2.º año, cada curso tiene sus propias asignaturas técnicas en planillas XLS separadas, pero el núcleo de Educación media permanece en una planilla compartida. Al activar este modo, el coordinador sube las dos planillas de asignaturas técnicas; el sistema extrae las notas de Educación media de la planilla de Carreteras, las incorpora a los datos de Tránsito y luego genera <strong>dos PDF distintos</strong> (uno por curso) que se envían juntos en el mismo correo.</p>
+
+            <p><strong>Privacidad por diseño:</strong> El acceso para enviar planillas está restringido al dominio <code>@cefetmg.br</code>. Las planillas y los PDF se procesan exclusivamente en memoria RAM (<code>BytesIO</code>); ningún dato de estudiantes se guarda en disco ni se ofrece para descarga en el sitio. La aplicación puede registrar, de forma opcional, metadatos de uso (fecha y hora, curso, bimestre y correo del coordinador) en una planilla, sin ninguna nota ni nombre de estudiante.</p>
+
+            <h2>Stack Tecnológico</h2>
+            <p>
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">Streamlit</span>
+                <span class="tech-badge">Pandas</span>
+                <span class="tech-badge">ReportLab</span>
+                <span class="tech-badge">smtplib</span>
+                <span class="tech-badge">OpenAI API</span>
+            </p>
+
+            <h2>Impacto</h2>
+            <p>El sistema sustituyó un proceso totalmente manual, que antes exigía horas de compilación de datos en cada bimestre, por una interfaz web accesible y centralizada. Hoy, cualquier coordinador de la EPTNM del CEFET-MG puede obtener en minutos un informe de gestión completo en su correo institucional, con datos y gráficos listos para respaldar intervenciones pedagógicas más ágiles y precisas.</p>
+
+            <div class="project-links">
+                <a href="https://gestaotec.streamlit.app/" target="_blank" class="btn primary-btn"><i class="fas fa-external-link-alt"></i> Acceder a la Aplicación</a>
+            </div>
+
+        </div>
+    </div>
+</section>

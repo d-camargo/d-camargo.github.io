@@ -2,7 +2,7 @@
 layout: post
 title: "Como apurar o Ideb da rede federal quando o INEP não publica essa série"
 lang: pt
-translation: /en/2026/08/22/ideb-ensino-medio-rede-federal-painel.html
+ref: ideb-ensino-medio-rede-federal-painel
 category: "Geral"
 image: /assets/images/posts/ideb-ensino-medio-rede-federal-painel.webp
 math: true

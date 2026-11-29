@@ -92,32 +92,16 @@ layout: default
     }
 </style>
 
+{% assign lang = page.lang | default: 'pt' -%}
+{%- assign i18n = site.data.i18n[lang] -%}
 <article>
     <header class="post-header">
         <div class="container">
             <h1 class="section-title">{{ page.title }}</h1>
             <p style="color: var(--accent); font-family: 'Cinzel', serif; letter-spacing: 1px; margin-top: 1rem; font-size: 1.1rem;">
-                {% if page.lang == 'en' %}
-                    {{ page.date | date: "%B %d, %Y" }}
-                {% else %}
-                    {{ page.date | date: "%d" }} de 
-                    {% assign m = page.date | date: "%-m" %}
-                    {% case m %}
-                      {% when '1' %}janeiro
-                      {% when '2' %}fevereiro
-                      {% when '3' %}março
-                      {% when '4' %}abril
-                      {% when '5' %}maio
-                      {% when '6' %}junho
-                      {% when '7' %}julho
-                      {% when '8' %}agosto
-                      {% when '9' %}setembro
-                      {% when '10' %}outubro
-                      {% when '11' %}novembro
-                      {% when '12' %}dezembro
-                    {% endcase %}
-                    de {{ page.date | date: "%Y" }}
-                {% endif %}
+                {%- assign m_idx = page.date | date: "%-m" | minus: 1 -%}
+                {%- assign d_fmt = i18n.post.date_format | replace: "%B", i18n.months[m_idx] %}
+                {{ page.date | date: d_fmt }}
             </p>
         </div>
     </header>
@@ -127,10 +111,6 @@ layout: default
     </div>
     
     <div style="text-align: center; margin-bottom: 5rem;">
-        {% if page.lang == 'en' %}
-            <a href="{{ '/en/blog/index.html' | relative_url }}" class="btn secondary-btn"><i class="fas fa-arrow-left"></i> Back to Blog</a>
-        {% else %}
-            <a href="{{ '/blog/index.html' | relative_url }}" class="btn secondary-btn"><i class="fas fa-arrow-left"></i> Voltar para o Blog</a>
-        {% endif %}
+        <a href="{{ i18n.blog_url | relative_url }}" class="btn secondary-btn"><i class="fas fa-arrow-left"></i> {{ i18n.post.back }}</a>
     </div>
 </article>

@@ -1,0 +1,141 @@
+---
+layout: default
+title: Portafolio
+lang: es
+---
+<style>
+    .page-header {
+        padding-top: 120px;
+        padding-bottom: 40px;
+        text-align: center;
+    }
+    
+    .portfolio-extended-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-bottom: 4rem;
+    }
+    
+    .portfolio-item {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        aspect-ratio: 4/3;
+        cursor: pointer;
+    }
+
+    .portfolio-bg {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background-size: cover;
+        background-position: center;
+        transition: transform 0.6s ease;
+    }
+
+    .portfolio-item:hover .portfolio-bg {
+        transform: scale(1.1);
+    }
+
+    .portfolio-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: 1.5rem;
+        background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+        z-index: 2;
+    }
+
+    .portfolio-content h3 {
+        font-family: 'Cinzel', serif;
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .portfolio-category {
+        font-size: 0.9rem;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+</style>
+
+<section class="page-header">
+    <div class="container">
+        <h1 class="section-title">Portafolio de Proyectos</h1>
+        <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">
+            Consulte a continuación algunos de los proyectos, investigaciones y trabajos desarrollados en las áreas de Ingeniería Civil, Tecnología y Movilidad.
+        </p>
+    </div>
+</section>
+
+<section class="portfolio-content-section">
+    <div class="container">
+        <div class="portfolio-extended-grid">
+            <a href="{{ '/es/portfolio/hermes.html' | relative_url }}" style="text-decoration: none; color: inherit; display: block;">
+                <div class="portfolio-item">
+                    <div class="portfolio-bg" style="background-image: url('{{ '/assets/images/portfolio/hermes.webp' | relative_url }}');"></div>
+                    <div class="portfolio-content">
+                        <h3>Hermes</h3>
+                        <span class="portfolio-category">IA / Arquitectura de Sistemas</span>
+                    </div>
+                </div>
+            </a>
+            <a href="{{ '/es/portfolio/desire-lines.html' | relative_url }}" style="text-decoration: none; color: inherit; display: block;">
+                <div class="portfolio-item">
+                    <div class="portfolio-bg" style="background-image: url('{{ '/assets/images/portfolio/desire_lines.webp' | relative_url }}');"></div>
+                    <div class="portfolio-content">
+                        <h3>Plugin QGIS: Desire Lines</h3>
+                        <span class="portfolio-category">SIG / Desarrollo</span>
+                    </div>
+                </div>
+            </a>
+            <a href="{{ '/es/portfolio/sig-bus.html' | relative_url }}" style="text-decoration: none; color: inherit; display: block;">
+                <div class="portfolio-item">
+                    <div class="portfolio-bg" style="background-image: url('{{ '/assets/images/portfolio/sig_bus.png' | relative_url }}');"></div>
+                    <div class="portfolio-content">
+                        <h3>SIG-Bus</h3>
+                        <span class="portfolio-category">SIG / Transporte</span>
+                    </div>
+                </div>
+            </a>
+            <a href="{{ '/es/portfolio/gisbr.html' | relative_url }}" style="text-decoration: none; color: inherit; display: block;">
+                <div class="portfolio-item">
+                    <div class="portfolio-bg" style="background-image: url('{{ '/assets/images/posts/gisbr-cover.webp' | relative_url }}');"></div>
+                    <div class="portfolio-content">
+                        <h3>Plugin QGIS: GisBR</h3>
+                        <span class="portfolio-category">SIG / Geoprocesamiento</span>
+                    </div>
+                </div>
+            </a>
+            <a href="{{ '/es/portfolio/logis.html' | relative_url }}" style="text-decoration: none; color: inherit; display: block;">
+                <div class="portfolio-item">
+                    <div class="portfolio-bg" style="background-image: url('{{ '/assets/images/portfolio/logis.webp' | relative_url }}');"></div>
+                    <div class="portfolio-content">
+                        <h3>Plugin QGIS: Logis</h3>
+                        <span class="portfolio-category">SIG / Logística</span>
+                    </div>
+                </div>
+            </a>
+            <a href="{{ '/es/portfolio/qgc4qgis.html' | relative_url }}" style="text-decoration: none; color: inherit; display: block;">
+                <div class="portfolio-item">
+                    <div class="portfolio-bg" style="background-image: url('{{ '/assets/images/portfolio/qgc4qgis.webp' | relative_url }}');"></div>
+                    <div class="portfolio-content">
+                        <h3>Plugin QGIS: QGC4QGIS</h3>
+                        <span class="portfolio-category">SIG / Fotogrametría</span>
+                    </div>
+                </div>
+            </a>
+            <a href="{{ '/es/portfolio/gestao-academica-eptnm.html' | relative_url }}" style="text-decoration: none; color: inherit; display: block;">
+                <div class="portfolio-item">
+                    <div class="portfolio-bg" style="background-image: url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?q=80&w=800&auto=format&fit=crop');"></div>
+                    <div class="portfolio-content">
+                        <h3>Gestión Académica EPTNM</h3>
+                        <span class="portfolio-category">Educación / Desarrollo</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>

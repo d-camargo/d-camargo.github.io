@@ -1,0 +1,347 @@
+---
+layout: default
+title: Currículum
+lang: es
+---
+<style>
+    /* Estilos específicos del currículum que reutilizan las variables principales */
+    .cv-header {
+        padding-top: 150px;
+        padding-bottom: 50px;
+        text-align: center;
+    }
+
+    .timeline-section {
+        position: relative;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .timeline-section::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: var(--border-color);
+    }
+
+    .timeline-item {
+        position: relative;
+        width: 50%;
+        padding: 2rem 3rem;
+    }
+    
+    .timeline-item:nth-child(odd) {
+        left: 0;
+        text-align: right;
+    }
+    
+    .timeline-item:nth-child(even) {
+        left: 50%;
+        text-align: left;
+    }
+
+    .timeline-dot {
+        position: absolute;
+        top: 2.5rem;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    }
+
+    .timeline-item:nth-child(odd) .timeline-dot { right: -6px; }
+    .timeline-item:nth-child(even) .timeline-dot { left: -6px; }
+
+    .timeline-date {
+        font-family: var(--font-display);
+        color: var(--accent);
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .timeline-title {
+        font-size: 1.5rem;
+        margin-bottom: 0.2rem;
+    }
+
+    .timeline-location {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+    }
+
+    /* Skills specific */
+    .skills-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+    }
+    
+    .skill-group h3 {
+        margin-bottom: 2rem;
+        color: var(--accent);
+        font-size: 1.2rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 1rem;
+    }
+
+    .skill-bar-container {
+        margin-bottom: 1.5rem;
+    }
+
+    .skill-info {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+    }
+
+    .skill-bar-bg {
+        width: 100%;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.05);
+        position: relative;
+    }
+
+    .skill-bar-fill {
+        height: 100%;
+        background: var(--text-main);
+        position: absolute;
+        top: 0; left: 0;
+        transition: width 1.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    @media (max-width: 768px) {
+        .timeline-section::before {
+            left: 20px;
+        }
+        .timeline-item {
+            width: 100%;
+            padding-left: 50px;
+            padding-right: 0;
+            text-align: left !important;
+            left: 0 !important;
+        }
+        .timeline-item:nth-child(odd) .timeline-dot,
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: 14px;
+        }
+        .skills-container {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<section class="cv-header">
+    <div class="container">
+        <p class="section-subtitle reveal">Trayectoria profesional</p>
+        <h1 class="section-title reveal">Currículum</h1>
+        <p class="reveal" style="max-width: 600px; margin: 2rem auto; color: var(--text-muted);">
+            Un resumen de mi formación académica, mi experiencia profesional y mis habilidades técnicas.
+        </p>
+        <div class="reveal" style="margin-top:2rem">
+            <a href="{{ '/assets/download/Diego_Camargo_Currículo.pdf' | relative_url }}" class="btn secondary-btn" download>Descargar PDF completo <i class="fas fa-download"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- Formación académica -->
+<section id="education">
+    <div class="container">
+        <h2 class="section-title text-center reveal">Formación académica</h2>
+        <div class="timeline-section reveal">
+            
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">2013 - 2015</div>
+                <h3 class="timeline-title">Maestría en Transporte y Gestión de la Movilidad</h3>
+                <div class="timeline-location">Universidade de São Paulo</div>
+                <p>Maestría enfocada en sistemas de transporte, planificación y gestión de la movilidad.</p>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">2014 - 2015</div>
+                <h3 class="timeline-title">Especialización en Georreferenciación de Inmuebles Urbanos y Rurales</h3>
+                <div class="timeline-location">Faculdade de Tecnologia de Piracicaba - FATEP</div>
+                <p>Especialización enfocada en la demarcación, el levantamiento y la certificación de inmuebles urbanos y rurales.</p>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">2007 - 2012</div>
+                <h3 class="timeline-title">Grado en Ingeniería Civil</h3>
+                <div class="timeline-location">Escola de Engenharia de Piracicaba - EEP</div>
+                <p>Formación completa en Ingeniería Civil.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Experiencia profesional -->
+<section id="experience">
+    <div class="container">
+        <h2 class="section-title text-center reveal">Experiencia profesional</h2>
+        <div class="timeline-section reveal">
+            
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">Jul 2018 - Actualidad</div>
+                <h3 class="timeline-title">Profesor EBTT</h3>
+                <div class="timeline-location">Centro Federal de Educação Tecnológica de Minas Gerais - Belo Horizonte, MG</div>
+                <p>Docencia en Ingeniería de Transporte, Geoprocesamiento y Análisis de Datos. Orientador de investigación (desarrollo del plugin "Desire Lines" para QGIS en Python) y coordinador de proyecto de extensión (canal de YouTube Mobiliza CEFET-MG).</p>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">Feb 2017 - Jul 2018</div>
+                <h3 class="timeline-title">Profesor Asistente</h3>
+                <div class="timeline-location">Universidade Federal de Goiás - Catalão y región, BR</div>
+                <p>Docencia en Planificación de Transporte, Ingeniería de Tránsito, Diseño Geométrico de Carreteras y Dibujo Técnico para el grado en Ingeniería Civil.</p>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">Ago 2017 - Dic 2017</div>
+                <h3 class="timeline-title">Autor de Material Didáctico</h3>
+                <div class="timeline-location">Kroton Educational SA</div>
+                <p>Producción de material didáctico (libros de texto y guías de estudio) sobre Puertos y Vías Navegables.</p>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">Mar 2015 - Feb 2017</div>
+                <h3 class="timeline-title">Ingeniero Civil (Autónomo)</h3>
+                <div class="timeline-location">Bofete, SP</div>
+                <p>Desarrollo de proyectos residenciales, regularización de edificaciones, levantamientos topográficos con GNSS RTK y rectificaciones administrativas de linderos.</p>
+            </div>
+            
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">Feb 2015 - Ene 2016</div>
+                <h3 class="timeline-title">Ingeniero de Transporte</h3>
+                <div class="timeline-location">IPK Projetos LTDA - Piracicaba y región, BR</div>
+                <p>Consultoría en Transporte Público Urbano. Análisis operativo, estudios de reestructuración de sistemas y desarrollo de herramientas de gestión de demanda y operación con MySQL y VBA.</p>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">Ene 2013 - Mar 2013</div>
+                <h3 class="timeline-title">Ingeniero Civil</h3>
+                <div class="timeline-location">Prefeitura Municipal de Bofete - Bofete, SP</div>
+                <p>Seguimiento, gestión y revisión de proyectos contratados por el municipio. Participación en la estimación de presupuestos para procesos de licitación pública.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Habilidades -->
+<section id="skills" style="border-bottom:none">
+    <div class="container">
+        <h2 class="section-title text-center reveal">Habilidades</h2>
+        
+        <div class="skills-container" style="margin-top: 4rem;">
+            <!-- Habilidades técnicas -->
+            <div class="skill-group reveal">
+                <h3>Habilidades técnicas y herramientas</h3>
+                
+                <div class="skill-bar-container">
+                    <div class="skill-info"><span>Python (PyQGIS y Ciencia de Datos)</span><span>90%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 0" data-width="90%"></div></div>
+                </div>
+                
+                <div class="skill-bar-container">
+                    <div class="skill-info"><span>QGIS y Geoprocesamiento</span><span>95%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 0" data-width="95%"></div></div>
+                </div>
+                
+                <div class="skill-bar-container">
+                    <div class="skill-info"><span>SQL y Análisis de Datos</span><span>85%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 0" data-width="85%"></div></div>
+                </div>
+                
+                <div class="skill-bar-container">
+                    <div class="skill-info"><span>Ingeniería de Obras y Topografía</span><span>80%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 0" data-width="80%"></div></div>
+                </div>
+                
+                <div class="skill-bar-container">
+                    <div class="skill-info"><span>Presupuestos y Gestión de Proyectos</span><span>85%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 0" data-width="85%"></div></div>
+                </div>
+                
+                <div class="skill-bar-container">
+                    <div class="skill-info"><span>AutoCAD y Dibujo Técnico</span><span>75%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 0" data-width="75%"></div></div>
+                </div>
+            </div>
+
+            <!-- Idiomas y habilidades blandas -->
+            <div class="skill-group reveal">
+                <h3>Idiomas y habilidades blandas</h3>
+                
+                <div class="skill-bar-container">
+                    <div class="skill-info"><span>Inglés (Competencia profesional)</span><span>90%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 0" data-width="90%"></div></div>
+                </div>
+                
+                <div class="skill-bar-container">
+                    <div class="skill-info"><span>Español (Competencia laboral limitada)</span><span>50%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 0" data-width="50%"></div></div>
+                </div>
+                
+                <div class="skill-bar-container">
+                    <div class="skill-info"><span>Desarrollo de Plugins y Herramientas</span><span>90%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 0" data-width="90%"></div></div>
+                </div>
+                
+                <div class="skill-bar-container">
+                    <div class="skill-info"><span>Docencia y Planificación de Clases</span><span>95%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 0" data-width="95%"></div></div>
+                </div>
+                
+                <div class="skill-bar-container">
+                    <div class="skill-info"><span>Análisis Espacial de Patrones de Transporte</span><span>85%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 0" data-width="85%"></div></div>
+                </div>
+                
+                <div class="skill-bar-container">
+                    <div class="skill-info"><span>Planificación y Gestión Urbana</span><span>80%</span></div>
+                    <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 0" data-width="80%"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const skillFills = document.querySelectorAll('.skill-bar-fill');
+        
+        const animateSkills = () => {
+            const windowHeight = window.innerHeight;
+            skillFills.forEach(fill => {
+                const elementTop = fill.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 50) {
+                    fill.style.width = fill.getAttribute('data-width');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', animateSkills);
+        setTimeout(animateSkills, 500); // Verificar al cargar
+    });
+</script>

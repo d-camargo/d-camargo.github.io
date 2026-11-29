@@ -2,10 +2,10 @@
 layout: post
 title: "GisBR: transport networks ready for routing and traffic assignment in QGIS"
 lang: en
+ref: gisbr-redes-transporte-roteamento-alocacao
 category: "Transport Engineering"
 image: /assets/images/posts/gisbr-redes-transporte.webp
 permalink: /en/2026/10/17/gisbr-transport-networks-routing-assignment.html
-translation: "/2026/10/17/gisbr-redes-transporte-roteamento-alocacao.html"
 ---
 
 The usual way to start a transport network model is to download the SNV from DNIT (Brazil's federal highway agency; SNV is the national highway system), a shapefile from the DER (the state highway departments) and an OSM extract, each in its own format and coordinate system, with no node in common. Only after reprojecting and stitching everything together can you route, and one risk remains: in Minas Gerais, 414 of the 945 DNIT segments are flagged `PLA`, a planned highway that would produce a false route.

@@ -2,9 +2,9 @@
 layout: post
 title: "O que o peso amostral do PISA faz com a fatia de escola pública do Brasil"
 lang: pt
+ref: pisa-amostra-vs-ponderado
 category: "Geral"
 image: /assets/images/posts/pisa-amostra-vs-ponderado.webp
-translation: /en/2026/09/17/pisa-amostra-vs-ponderado.html
 ---
 
 O arquivo de escolas do PISA 2025 traz 1.053 linhas para o Brasil. Expandidas pelo peso amostral, essas 1.053 escolas representam uma estimativa de 51.846,5 escolas. Contando linha a linha, a rede pública é 83,57% da amostra brasileira; expandindo pelo peso, ela é 76,67%. O dado é o mesmo, a coluna é a mesma, e o deslocamento de -6,90 pontos percentuais entre os dois números não vem de nenhuma correção: vem de qual dos dois objetos se está medindo.

@@ -1,0 +1,14 @@
+{%- comment -%}
+  Um <link rel="alternate" hreflang> por idioma ligado (site.languages) que
+  tenha a versao desta pagina, incluindo a propria, mais x-default para a PT.
+  Sem fallback: a regra de destino vem de lang-urls.html.
+{%- endcomment -%}
+{%- assign hl_default = false -%}
+{%- for hl_l in site.languages -%}
+  {%- include lang-urls.html target=hl_l -%}
+  {%- if lang_found -%}
+    {%- if hl_l == 'pt' -%}{%- assign hl_default = lang_url -%}{%- endif %}    <link rel="alternate" hreflang="{{ site.data.i18n[hl_l].hreflang }}" href="{{ lang_url | absolute_url }}">
+{% endif -%}
+{%- endfor -%}
+{%- if hl_default %}    <link rel="alternate" hreflang="x-default" href="{{ hl_default | absolute_url }}">
+{% endif -%}

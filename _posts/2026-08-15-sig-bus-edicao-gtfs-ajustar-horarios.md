@@ -2,7 +2,7 @@
 layout: post
 title: "SIG-Bus: editar os horários de uma linha de GTFS sem abrir o .zip"
 lang: pt
-translation: /en/2026/08/15/sig-bus-gtfs-editing-adjust-timetables.html
+ref: sig-bus-edicao-gtfs-ajustar-horarios
 category: "Engenharia de Transportes"
 image: /assets/images/posts/sig-bus-edicao-gtfs.webp
 ---

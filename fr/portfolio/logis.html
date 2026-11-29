@@ -1,0 +1,150 @@
+---
+layout: default
+title: "Logis : Plugin QGIS pour la Logistique au Brésil"
+lang: fr
+---
+<style>
+    .project-header {
+        padding-top: 120px;
+        padding-bottom: 40px;
+        text-align: center;
+    }
+    .project-content {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+    .project-content h2 {
+        margin-top: 30px;
+        margin-bottom: 15px;
+        color: var(--accent);
+        font-family: 'Cinzel', serif;
+    }
+    .project-content p {
+        margin-bottom: 15px;
+        line-height: 1.6;
+        text-align: justify;
+    }
+    .project-content ul {
+        margin-bottom: 20px;
+        padding-left: 20px;
+    }
+    .project-content li {
+        margin-bottom: 8px;
+    }
+    .project-links {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 3rem;
+        flex-wrap: wrap;
+    }
+    .tech-badge {
+        display: inline-block;
+        background: rgba(var(--accent-rgb, 200,160,100), 0.15);
+        color: var(--accent);
+        border: 1px solid var(--accent);
+        border-radius: 6px;
+        padding: 3px 10px;
+        font-size: 0.85rem;
+        margin: 3px 3px 3px 0;
+    }
+    .timeline-item {
+        border-left: 2px solid var(--accent);
+        padding-left: 1.2rem;
+        margin-bottom: 1.2rem;
+        position: relative;
+    }
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -6px;
+        top: 5px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+    }
+    .timeline-year {
+        font-size: 0.85rem;
+        color: var(--accent);
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+</style>
+
+<section class="project-header">
+    <div class="container">
+        <h1 class="section-title">Logis</h1>
+        <p style="color: var(--text-muted); margin-top: 10px; font-size: 1.1rem;">Plugin QGIS qui apporte le routage, la conception de secteurs et la localisation d'installations aux projets de logistique au Brésil.</p>
+        <p style="color: var(--accent); margin-top: 6px; font-size: 0.95rem;">Version 0.7.0 (expérimentale)</p>
+    </div>
+</section>
+
+<section class="project-details">
+    <div class="container">
+
+        <div class="project-image" style="text-align:center; margin-bottom: 2rem;">
+            <img src="{{ '/assets/images/portfolio/logis.webp' | relative_url }}" alt="Réseau de rues urbaines avec les itinéraires de collecte et de distribution mis en évidence sur la grille" style="max-width:800px; width:100%; border-radius:12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        </div>
+
+        <div class="project-content">
+
+            <h2>Le Problème</h2>
+            <p>Quelles rues le camion de collecte doit couvrir, de combien de camions l'opération a réellement besoin et où implanter un centre de distribution sont des questions quotidiennes de la gestion urbaine, et elles ne sont presque jamais calculées. Les méthodes figurent dans la littérature de recherche opérationnelle depuis des décennies, mais elles n'atteignent le praticien que par deux portes : le logiciel de routage propriétaire, à un prix hors de portée du budget d'une petite commune, ou le script d'un chercheur, qui suppose un environnement Python fonctionnel et des compétences en programmation. Pour qui travaille dans QGIS, l'outil installé dans la plupart des mairies et des bureaux d'études, il n'y a nulle part où commencer.</p>
+            <p>La collecte des déchets solides est le cas le plus clair. Définir les secteurs de collecte et l'ordre dans lequel le camion parcourt les rues est un problème de <strong>routage par arcs</strong> : ce qu'il faut couvrir, c'est la longueur de la rue, et non un ensemble de points d'arrêt. Cela change la formulation et la place hors de portée des outils de routage les plus courants, qui optimisent des visites à des points. Le résultat est connu : des secteurs tracés à l'œil, des itinéraires qui se chevauchent et un kilométrage improductif que personne ne mesure.</p>
+
+            <h2>La Solution</h2>
+            <p><strong>Logis</strong> est un plugin QGIS qui place ces calculs dans le logiciel que le praticien utilise déjà. Il est organisé en trois modules, chacun construit sur son propre réseau de base, et tous trois offrent les mêmes trois couches de capacité : indicateurs, routage et localisation d'installations.</p>
+            <p><strong>Logistique Urbaine :</strong> travaille sur le réseau routier communal d'OpenStreetMap, traité par un pipeline dérivé de GisBR. Elle couvre les indicateurs de réseau et de demande à l'échelle de la ville, y compris l'accessibilité gravitaire aux attracteurs et la distance moyenne de livraison jusqu'au dépôt le plus proche.</p>
+            <p><strong>Logistique Régionale :</strong> travaille sur les bases routières nationales (DNIT/SNV et geobr) et sur des bases d'État comme IDE-Sisema au Minas Gerais. C'est l'échelle de l'État et du pays : densité du réseau, part de routes revêtues et identification des liens critiques, ceux dont le retrait coupe le réseau en deux.</p>
+            <p><strong>Logistique Spécialisée :</strong> regroupe les services urbains dont le routage repose sur les arcs, en commençant par la collecte des déchets solides. Elle contient la conception de secteurs, les trois formulations classiques de parcours (CPP, RPP et CARP), le dimensionnement de la flotte et les indicateurs qui disent si la conception obtenue tient la route.</p>
+
+            <h2>Fonctionnalités Principales</h2>
+
+            <p><strong>29 algorithmes dans la Boîte à outils de traitements :</strong> le plugin s'enregistre comme Processing Provider (<code>logis</code>), ce qui signifie que chaque analyse devient un algorithme QGIS ordinaire, enchaînable dans le modeleur graphique ou appelable depuis un script, sans interface spécifique à apprendre.</p>
+
+            <p><strong>Routage par arcs :</strong> les trois formulations qu'exige la collecte des déchets, implémentées sur le réseau de rues : parcours eulérien de coût minimal couvrant toutes les rues (CPP), parcours restreint au sous-ensemble en collecte active (RPP) et routage par arcs avec capacité pour une flotte de véhicules (CARP).</p>
+
+            <p><strong>Conception de secteurs et dimensionnement de la flotte :</strong> le réseau est partitionné en secteurs de collecte contigus et à charge équilibrée par un ensemencement <em>farthest-first</em>, une croissance de régions et un échange de segments de frontière. À partir du volume estimé, des tournées et de la capacité nominale, l'algorithme de flotte renvoie le nombre de camions nécessaires.</p>
+
+            <p><strong>Indicateurs qui auditent l'itinéraire :</strong> ratio de <em>deadhead</em> (kilométrage improductif sur kilométrage productif, par itinéraire et au total), équilibre de la charge et de la longueur entre secteurs, couverture de la collecte par secteur et distance jusqu'à la décharge ou au point de destination. Ce sont eux qui font d'un itinéraire quelque chose de vérifiable.</p>
+
+            <p><strong>Localisation d'installations :</strong> p-médiane par l'heuristique de Teitz-Bart, qui minimise le coût total de déplacement pondéré par la demande, localisation à couverture maximale (MCLP) avec un nombre fixe d'installations et couverture d'ensemble (LSCP), qui cherche le plus petit nombre d'installations capable de servir toute la demande.</p>
+
+            <p><strong>Indicateurs de réseau urbain et régional :</strong> densité de rues, connectivité par les indices α, β et γ, circuité moyenne, centralité d'intermédiarité des arêtes par échantillonnage avec graine optionnelle pour des résultats reproductibles, un indice de restriction à la circulation des marchandises et, à l'échelle régionale, densité, revêtement et liens critiques sur le SNV.</p>
+
+            <p><strong>Panneaux à onglets :</strong> les modules urbain, régional et de collecte ont chacun leur propre panneau ancrable, organisé par thème avec un volet de résultats fixé en bas, et le panneau <strong>Réseau Routier</strong> télécharge le réseau communal d'OpenStreetMap ou le réseau d'État du SNV/DNIT à partir d'une liste État → commune, sans code IBGE à mémoriser. Les téléchargements sont mis en cache localement et, avec GisBR 0.11 ou ultérieur installé, le réseau communal provient de lui. C'est la porte d'entrée pour qui n'ouvre pas la Boîte à outils de traitements au quotidien.</p>
+
+            <p><strong>Voyageur de commerce et CVRP multi-dépôts :</strong> le panneau Routage comporte des onglets pour le TSP et le CVRP. La distance peut être à vol d'oiseau ou le long du réseau routier, le calcul s'exécute en arrière-plan via le gestionnaire de tâches de QGIS, avec une progression par étape et un bouton Annuler, et les couches de résultat sont écrites dans le GeoPackage du réseau. Dans le CVRP, la couche des dépôts peut contenir plus d'un point : chaque demande va au dépôt indiqué dans un champ ou, à défaut, au plus proche, et les itinéraires ressortent étiquetés avec <code>depot_id</code>.</p>
+
+            <p><strong>Secteurs de recensement liés aux rues :</strong> lors de l'estimation de la production de déchets, si la couche de rues ne porte pas encore le champ du secteur de recensement, le plugin exécute lui-même la jointure spatiale avec les secteurs de recensement, en conservant pour chaque segment le secteur présentant le plus grand recouvrement.</p>
+
+            <p><strong>Aucune dépendance externe obligatoire :</strong> tout le calcul de graphes et de plus courts chemins utilise des classes natives de QGIS (<code>QgsGraph</code>, <code>QgsGraphBuilder</code>, <code>QgsGraphAnalyzer</code>) et des heuristiques classiques écrites en Python pur (économies de Clarke-Wright, balayage, 2-opt, Teitz-Bart, appariement eulérien). OR-Tools intervient comme backend optionnel, importé à la demande et avec repli sur les heuristiques lorsqu'il n'est pas installé, ce qui évite les conflits avec d'autres plugins et supprime la barrière d'installation pour qui n'administre pas sa propre machine. Pour qui souhaite OR-Tools, le Gestionnaire de dépendances installe la bibliothèque dans le Python propre de QGIS en un clic, sans terminal et sans processus externe.</p>
+
+            <h2>Stack Technologique</h2>
+            <p>
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">PyQGIS</span>
+                <span class="tech-badge">QGIS Processing Framework</span>
+                <span class="tech-badge">QgsGraph / QgsGraphAnalyzer</span>
+                <span class="tech-badge">OR-Tools (optionnel)</span>
+                <span class="tech-badge">OpenStreetMap / Overpass API</span>
+                <span class="tech-badge">DNIT SNV</span>
+                <span class="tech-badge">GeoPackage / SQLite</span>
+            </p>
+
+            <h2>Impact</h2>
+            <p>Les analyses qui dépendaient auparavant d'un logiciel de routage propriétaire tiennent désormais dans le QGIS que le praticien a déjà installé, avec entrée et sortie en SIRGAS 2000 (EPSG:4674) et un SCR métrique uniquement pour les calculs intermédiaires de distance et de temps. Pour une mairie, cela signifie pouvoir tester une conception de secteurs et mesurer le kilométrage improductif qu'elle génère avant de contracter l'opération, et non après.</p>
+            <p>Le plugin est en version 0.7.0, signalé comme expérimental, sous licence GPL-3.0. Il a été approuvé dans le dépôt officiel de plugins de QGIS, de sorte qu'il s'installe directement depuis le Gestionnaire d'extensions, et il a été validé par l'auteur sur QGIS 4.2 sous Ubuntu. Le code est ouvert sur GitHub, et la même décision de ne pas exiger de dépendance externe, qui rend l'installation possible sur une machine verrouillée, garde aussi le résultat auditable : les heuristiques sont à la vue, en Python lisible, et non dans une boîte noire.</p>
+
+            <div class="project-links">
+                <a href="https://plugins.qgis.org/plugins/logis/" target="_blank" class="btn primary-btn"><i class="fas fa-external-link-alt"></i> Dépôt Officiel de QGIS</a>
+                <a href="https://github.com/d-camargo/logis" target="_blank" class="btn secondary-btn"><i class="fab fa-github"></i> Code Source (GitHub)</a>
+                <a href="https://logis.dcamargo.com.br/" target="_blank" class="btn secondary-btn"><i class="fas fa-book"></i> Documentation</a>
+            </div>
+
+        </div>
+    </div>
+</section>

@@ -1,6 +1,6 @@
 ---
 name: site-content
-description: Use this skill when writing or editing any content for the dcamargo Jekyll site — including blog posts, portfolio pages, and any other page on the site. Covers both Portuguese (primary) and English (secondary) versions. Use it whenever writing text for a new post, portfolio entry, section description, or page body, even if the user doesn't explicitly mention the skill.
+description: Use this skill when writing or editing any content for the dcamargo Jekyll site — including blog posts, portfolio pages, and any other page on the site. Covers Portuguese (primary) plus English, Spanish and French versions. Use it whenever writing text for a new post, portfolio entry, section description, or page body, even if the user doesn't explicitly mention the skill.
 ---
 
 # Site Content Writing — dcamargo.com.br
@@ -15,7 +15,7 @@ Diego Camargo's personal site for a Civil/Transportation Engineer and educator a
 - **First-person implied.** The site belongs to Diego — writing reflects his perspective and experience.
 - **Show the "why".** Always explain the motivation behind a project or post, not just the what.
 - **Avoid marketing fluff.** No "revolutionary", "cutting-edge", "game-changing". Describe impact concretely.
-- **Portuguese is primary.** Write PT first, then EN. Both versions must be equivalent in quality — not just translated.
+- **Portuguese is primary.** Write PT first, then EN, ES and FR. All versions must be equivalent in quality, adapted rather than translated literally.
 
 ## Writing Style — What to Strictly Avoid
 
@@ -31,6 +31,12 @@ These rules apply to ALL content on the site (blog posts, portfolio pages, secti
 - **No clichéd adjectives** for tech things: avoid "poderoso", "robusto", "intuitivo" unless you can prove it concretely.
 
 The test: read the text aloud. If it sounds like a radio ad, a LinkedIn post, or something an AI would generate unprompted — rewrite it.
+
+## Variante e registro
+
+- **Espanhol neutro latino-americano** (o público é a comunidade de QGIS e planejamento da América Latina): `tú`, sem voseo, sem `vosotros`; vocabulário sem regionalismo (`computadora`, não `ordenador`; `archivo`, `capa`, `complemento` para plugin QGIS, seguindo a tradução oficial do QGIS em espanhol).
+- **Francês padrão**, `vous`; termos QGIS da tradução oficial francesa (`couche`, `extension`, `table attributaire`).
+- **Fonte da tradução é o PT** (primário); o EN serve de conferência de sentido. As regras de voz acima valem igual em ES e FR: zero em dash, nada de "não é X, é Y" e seus equivalentes (`no es solo X`, `no se trata de`, `ce n'est pas seulement`, `il ne s'agit pas de`), nada de adjetivo vazio, tom sem propaganda. Adaptar, não traduzir literalmente.
 
 ## Text Formatting Rules
 
@@ -91,7 +97,7 @@ PT post (`_posts/YYYY-MM-DD-slug.md`):
 layout: post
 title: "Título do Post"
 lang: pt
-translation: /en/YYYY/MM/DD/slug.html   # URL of the EN counterpart (its permalink); omit if none
+ref: slug-identifier                    # shared by every language version of this post
 category: "Geoprocessamento"            # singular field, one category, PT name
 ---
 ```
@@ -103,16 +109,43 @@ EN post (`_posts/YYYY-MM-DD-slug-en.md`, same date, slug + `-en`):
 layout: post
 title: "Post Title"
 lang: en
-translation: "/YYYY/MM/DD/slug.html"    # PT post's URL (date-based, no category segment)
-permalink: /en/YYYY/MM/DD/slug.html     # required for EN posts
+ref: slug-identifier                    # same ref as the PT post
+permalink: /en/YYYY/MM/DD/slug.html     # required for non-PT posts
 category: "Geoprocessing"               # EN name of the same category
+---
+```
+
+ES post (`_posts/YYYY-MM-DD-slug-es.md`):
+
+```yaml
+---
+layout: post
+title: "Título del post"
+lang: es
+ref: slug-identifier
+permalink: /es/YYYY/MM/DD/slug.html
+category: "Geoprocesamiento"
+---
+```
+
+FR post (`_posts/YYYY-MM-DD-slug-fr.md`):
+
+```yaml
+---
+layout: post
+title: "Titre de l'article"
+lang: fr
+ref: slug-identifier
+permalink: /fr/YYYY/MM/DD/slug.html
+category: "Géomatique"
 ---
 ```
 
 Rules:
 - Never use plural `categories` — listings read `post.category`.
-- Category names must match the language of the post. Existing pairs: Engenharia de Transportes / Transport Engineering, Geoprocessamento / Geoprocessing, Planejamento Urbano / Urban Planning, Geral / General.
-- The `translation` field feeds the nav language toggle; without it the toggle falls back to the other language's blog index.
+- Category names must match the language of the post. Existing sets: Engenharia de Transportes / Transport Engineering / Ingeniería de Transporte / Ingénierie des transports, Geoprocessamento / Geoprocessing / Geoprocesamiento / Géomatique, Planejamento Urbano / Urban Planning / Planificación Urbana / Urbanisme, Geral / General / General / Général.
+- `ref:` groups the language versions of a post: every version declares the exact same `ref:` string, and the language switcher and hreflang tags find the counterpart through it (falling back to that language's blog index when it does not exist yet). The old `translation:` field is no longer used. Grouping is by `ref:` only, never by filename or slug.
+- Non-PT posts need `permalink:` starting with `/<lang>/`, and ES/FR filenames end in `-es.md` / `-fr.md` (the `make test` gate checks this).
 - Date comes from the filename; no `date:` field is used.
 - Post URLs are date-based (`/:year/:month/:day/:title.html`, set in `_config.yml`); the category never appears in the path. Any cross-link between posts must use this date-based URL, never `/category/...`.
 
@@ -122,33 +155,39 @@ Rules:
 - Cover image goes **after the first paragraph**, not before it: `![Alt text](/assets/images/posts/FILE.webp)` on its own line, then a blank line before the next paragraph.
 - Use `## H2` headings to break up sections. Keep them descriptive, not generic ("Como instalar" not "Instalação").
 - End with a **call to action** or takeaway — what should the reader do or think next?
-- For EN posts: keep the same structure as PT but adapt idioms; don't translate literally.
+- For EN, ES and FR posts: keep the same structure as PT but adapt idioms; don't translate literally.
 
-## Bilingual Files
+## Language Versions
 
-Every PT portfolio page at `portfolio/NAME.html` must have a matching EN version at `en/portfolio/NAME.html` with:
-- `lang: en` in front matter
+Every piece of PT content gets an EN, an ES and a FR version.
+
+Every PT portfolio page at `portfolio/NAME.html` must have matching versions at `en/portfolio/NAME.html`, `es/portfolio/NAME.html` and `fr/portfolio/NAME.html` with:
+- `lang: en` / `lang: es` / `lang: fr` in front matter
 - Equivalent content, not word-for-word translation
-- Correct English terminology (see "Terminology" below)
+- Internal links carrying the language prefix (`/es/portfolio/...`)
+- Correct terminology for the language (see "Terminology" below)
 
-Every PT blog post at `_posts/DATE-NAME.md` must have an EN version at `_posts/DATE-NAME-en.md`.
+Every PT blog post at `_posts/DATE-NAME.md` must have versions at `_posts/DATE-NAME-en.md`, `_posts/DATE-NAME-es.md` and `_posts/DATE-NAME-fr.md`, all sharing the same `ref:`.
 
 ## Terminology
 
-| PT | EN (correct) |
-|---|---|
-| Curso Técnico em Trânsito | Traffic Operations Technical Program |
-| Curso Técnico em Estradas | Road Building Technical Program |
-| EPTNM | Secondary-Level Technical Education (EPTNM) |
-| Ensino Médio | Secondary education |
-| Bimestre | Quarter (academic quarter) |
-| Mapa de Turma | Class map (grade/attendance spreadsheet) |
-| SIGAA | SIGAA (institutional academic system) |
-| CEFET-MG | CEFET-MG (Federal Center for Technological Education of Minas Gerais) |
+| PT | EN (correct) | ES | FR |
+|---|---|---|---|
+| Curso Técnico em Trânsito | Traffic Operations Technical Program | Curso Técnico en Tránsito | Formation technique en exploitation de la circulation |
+| Curso Técnico em Estradas | Road Building Technical Program | Curso Técnico en Carreteras | Formation technique en construction routière |
+| EPTNM | Secondary-Level Technical Education (EPTNM) | Educación Técnica de Nivel Medio (EPTNM) | Enseignement technique de niveau secondaire (EPTNM) |
+| Ensino Médio | Secondary education | Educación media | Enseignement secondaire (lycée) |
+| Bimestre | Quarter (academic quarter) | Bimestre (período académico) | Bimestre (période scolaire) |
+| Mapa de Turma | Class map (grade/attendance spreadsheet) | Planilla de clase (calificaciones/asistencia) | Tableau de classe (notes/assiduité) |
+| SIGAA | SIGAA (institutional academic system) | SIGAA (sistema académico institucional) | SIGAA (système académique de l'établissement) |
+| CEFET-MG | CEFET-MG (Federal Center for Technological Education of Minas Gerais) | CEFET-MG (Centro Federal de Educación Tecnológica de Minas Gerais) | CEFET-MG (Centre fédéral d'éducation technologique du Minas Gerais) |
+| Plugin (QGIS) | Plugin | Complemento | Extension |
+| Camada | Layer | Capa | Couche |
+| Tabela de atributos | Attribute table | Tabla de atributos | Table attributaire |
 
 ## Portfolio Index Cards
 
-When adding a project to `portfolio/index.html` and `en/portfolio/index.html`, always wrap in an `<a>` tag so the card is clickable. Use the same cover image in both the card and the project page.
+When adding a project to `portfolio/index.html` and its `en/`, `es/` and `fr/` counterparts, always wrap in an `<a>` tag so the card is clickable. Use the same cover image in both the card and the project page.
 
 ```html
 <a href="{{ '/portfolio/NAME.html' | relative_url }}" style="text-decoration: none; color: inherit; display: block;">
@@ -162,4 +201,4 @@ When adding a project to `portfolio/index.html` and `en/portfolio/index.html`, a
 </a>
 ```
 
-Also add to `index.html` (PT) and `en/index.html` (EN) main page portfolio grid — replace a placeholder card, keeping the grid at 3 items.
+Also add to `index.html` (PT) and `en/index.html`, `es/index.html`, `fr/index.html` main page portfolio grid — replace a placeholder card, keeping the grid at 3 items.

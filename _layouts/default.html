@@ -1,5 +1,7 @@
+{%- assign lang = page.lang | default: 'pt' -%}
+{%- assign i18n = site.data.i18n[lang] -%}
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="{{ i18n.html_lang }}">
 <head>
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -22,6 +24,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {% seo %}
+    {%- include hreflang.html %}
 
     <!-- Preconnect & Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,29 +60,26 @@
     {% endif %}
 
     <nav class="navbar">
-        <a href="{% if page.lang == 'en' %}{{ '/en/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}" class="logo">
+        <a href="{{ i18n.home | relative_url }}" class="logo">
             <img src="{{ '/assets/images/logo-dc.png' | relative_url }}" alt="D.C." style="height: 4rem; width: auto; display: block; mix-blend-mode: screen;">
         </a>
         <div class="nav-links">
-            {% if page.lang == 'en' %}
-            <a href="{{ '/en/#about' | relative_url }}" class="nav-link">About</a>
-            <a href="{{ '/en/curriculo/curriculo.html' | relative_url }}" class="nav-link {% if page.url contains '/curriculo/' %}active{% endif %}">Resume</a>
-            <a href="{{ '/en/portfolio/index.html' | relative_url }}" class="nav-link {% if page.url contains '/portfolio/' %}active{% endif %}">Portfolio</a>
-            <a href="{{ '/en/blog/index.html' | relative_url }}" class="nav-link {% if page.url contains '/blog/' %}active{% endif %}">Blog</a>
-            {% assign pt_url = page.url | replace_first: '/en/', '/' %}
-            {% if page.translation %}{% assign pt_url = page.translation %}{% elsif page.layout == 'post' %}{% assign pt_url = '/blog/index.html' %}{% endif %}
-            <a href="{{ pt_url | relative_url }}" class="nav-link lang-switcher" title="Mudar para Português">🇧🇷 PT</a>
-            {% else %}
-            <a href="{{ '/index.html#about' | relative_url }}" class="nav-link">Sobre</a>
-            <a href="{{ '/curriculo/curriculo.html' | relative_url }}" class="nav-link {% if page.url contains '/curriculo/' %}active{% endif %}">Currículo</a>
-            <a href="{{ '/portfolio/index.html' | relative_url }}" class="nav-link {% if page.url contains '/portfolio/' %}active{% endif %}">Portfólio</a>
-            <a href="{{ '/blog/index.html' | relative_url }}" class="nav-link {% if page.url contains '/blog/' %}active{% endif %}">Blog</a>
-            {% assign en_url = page.url %}
-            {% if en_url == '/' %}{% assign en_url = '/index.html' %}{% endif %}
-            {% assign en_url = '/en' | append: en_url %}
-            {% if page.translation %}{% assign en_url = page.translation %}{% elsif page.layout == 'post' %}{% assign en_url = '/en/blog/index.html' %}{% endif %}
-            <a href="{{ en_url | relative_url }}" class="nav-link lang-switcher" title="Switch to English">🇺🇸 EN</a>
-            {% endif %}
+            <a href="{{ i18n.home | append: '#about' | relative_url }}" class="nav-link">{{ i18n.nav.about }}</a>
+            <a href="{{ i18n.prefix | append: '/curriculo/curriculo.html' | relative_url }}" class="nav-link {% if page.url contains '/curriculo/' %}active{% endif %}">{{ i18n.nav.resume }}</a>
+            <a href="{{ i18n.prefix | append: '/portfolio/index.html' | relative_url }}" class="nav-link {% if page.url contains '/portfolio/' %}active{% endif %}">{{ i18n.nav.portfolio }}</a>
+            <a href="{{ i18n.blog_url | relative_url }}" class="nav-link {% if page.url contains '/blog/' %}active{% endif %}">{{ i18n.nav.blog }}</a>
+            <span class="lang-switcher">
+            {%- for sw_l in site.languages -%}
+                {%- assign sw_i = site.data.i18n[sw_l] -%}
+                {%- unless forloop.first %}<span class="lang-sep" aria-hidden="true">·</span>{% endunless -%}
+                {%- if sw_l == lang %}
+                <span class="lang-current" lang="{{ sw_i.html_lang }}" title="{{ sw_i.name }}" aria-current="true">{{ sw_i.label }}</span>
+                {%- else -%}
+                {%- include lang-urls.html target=sw_l %}
+                <a href="{{ lang_url | relative_url }}" class="nav-link lang-link" hreflang="{{ sw_i.hreflang }}" lang="{{ sw_i.html_lang }}" title="{{ sw_i.name }}">{{ sw_i.label }}</a>
+                {%- endif -%}
+            {%- endfor %}
+            </span>
         </div>
         <button class="mobile-toggle"><i class="fas fa-bars"></i></button>
     </nav>
@@ -90,8 +90,8 @@
 
     <footer>
         <div class="container flex-footer">
-            <p>&copy; 2024 Diego Camargo. Todos os direitos reservados.</p>
-            <a href="#" class="back-to-top">Voltar ao topo <i class="fas fa-level-up-alt"></i></a>
+            <p>&copy; 2024 Diego Camargo. {{ i18n.footer.rights }}</p>
+            <a href="#" class="back-to-top">{{ i18n.footer.top }} <i class="fas fa-level-up-alt"></i></a>
         </div>
     </footer>
 

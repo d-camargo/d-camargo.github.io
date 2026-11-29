@@ -2,6 +2,7 @@
 layout: post
 title: "Georreferenciamento: por que ele é importante?"
 lang: pt
+ref: georreferenciamento
 category: "Geoprocessamento"
 image: /assets/images/posts/georreferenciamento.webp
 ---

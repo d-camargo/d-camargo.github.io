@@ -2,6 +2,7 @@
 layout: post
 title: "Guia Prático: Modelos Digitais de Elevação (DEM) e Aplicações Essenciais no QGIS"
 lang: pt
+ref: modelos-digitais-de-elevacao-qgis
 category: "Geoprocessamento"
 image: /assets/images/dem_cover.png
 ---

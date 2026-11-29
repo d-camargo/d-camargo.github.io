@@ -1,0 +1,103 @@
+---
+layout: default
+title: "Extension QGIS : Desire Lines"
+lang: fr
+---
+<style>
+    .project-header {
+        padding-top: 120px;
+        padding-bottom: 40px;
+        text-align: center;
+    }
+    .project-image img {
+        width: 100%;
+        max-width: 800px;
+        border-radius: 12px;
+        margin: 0 auto;
+        display: block;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .project-content {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+    .project-content h2 {
+        margin-top: 30px;
+        margin-bottom: 15px;
+        color: var(--accent);
+        font-family: 'Cinzel', serif;
+    }
+    .project-content p {
+        margin-bottom: 15px;
+        line-height: 1.6;
+    }
+    .project-content ul {
+        margin-bottom: 20px;
+        padding-left: 20px;
+    }
+    .project-content li {
+        margin-bottom: 8px;
+    }
+    .project-links {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 3rem;
+        flex-wrap: wrap;
+    }
+</style>
+
+<section class="project-header">
+    <div class="container">
+        <h1 class="section-title">Extension QGIS : Desire Lines</h1>
+        <p style="color: var(--text-muted); margin-top: 10px; font-size: 1.1rem;">Faciliter la création de cartes de flux pour l'ingénierie des transports.</p>
+    </div>
+</section>
+
+<section class="project-details">
+    <div class="container">
+        <div class="project-image">
+            <img src="{{ '/assets/images/portfolio/desire_lines.webp' | relative_url }}" alt="Carte de flux - Desire Lines">
+        </div>
+
+        <div class="project-content">
+            <h2>Le problème</h2>
+            <p>Dans les cours de géotraitement de la filière d'ingénierie des transports, l'utilisation d'un logiciel SIG posait une grande difficulté, car QGIS n'est pas propre au secteur des transports. Certains outils de flux existants ne fonctionnaient tout simplement pas ou exigeaient d'anciennes versions du logiciel.</p>
+            <p>Pendant un temps, j'ai enseigné la création de cartes de flux en programmant en SQL directement dans QGIS. Mais comme il s'agissait d'une matière du 3<sup>e</sup> semestre, les étudiants se heurtaient à une forte barrière technique. Tout le monde ne maîtrise pas le code : même des collègues et des professionnels du domaine finissaient par demander de l'aide pour résoudre ce problème analytique courant (il existe d'ailleurs des vidéos sur l'approche SQL sur la chaîne de mon projet académique, <a href="https://www.youtube.com/@MobilizaCEFETMG" target="_blank" style="color: var(--accent);">Mobiliza CEFETMG</a>).</p>
+
+            <h2>La solution</h2>
+            <p>Face aux difficultés pour appliquer le concept de carte de flux dans QGIS de façon native et accessible, j'ai décidé de développer un outil dédié. Le développement a été accompagné de publications sur Medium pour documenter le processus et aider la communauté :</p>
+            <ul>
+                <li><strong>16 septembre 2024 :</strong> Publication du premier article, qui introduit le sujet : <a href="https://medium.com/@eng.diegocamargo/voc%C3%AA-sabe-o-que-%C3%A9-uma-matriz-o-d-7b66a922018d" target="_blank" style="color: var(--accent);">Savez-vous ce qu'est une matrice O-D ?</a> (en portugais)</li>
+                <li><strong>26 septembre 2024 :</strong> Le projet est devenu pleinement fonctionnel, ce que marque la publication détaillant son utilisation : <a href="https://medium.com/@eng.diegocamargo/mapa-de-fluxo-no-qgis-com-desirelines-49591953c173" target="_blank" style="color: var(--accent);">Carte de flux dans QGIS avec DesireLines</a> (en portugais). Au départ, la distribution se faisait manuellement par un fichier .ZIP.</li>
+                <li><strong>21 mai 2026 :</strong> L'extension a été officiellement approuvée et intégrée au dépôt officiel de QGIS, ce qui permet de l'installer directement depuis le logiciel.</li>
+                <li><strong>Juin 2026 :</strong> Version 0.2.0, avec une affectation des flux de type Tout ou Rien (AoN) sur un réseau construit par triangulation de Delaunay entre les centroïdes des zones. Détails dans l'article <a href="{{ '/fr/2026/06/03/desire-lines-aon-delaunay-qgis.html' | relative_url }}" style="color: var(--accent);">Desire Lines 0.2.0 : affectation AoN sur des réseaux de Delaunay</a>.</li>
+                <li><strong>Juillet 2026 :</strong> Version 0.3.2, avec l'interface traduite en portugais et la compatibilité avec QGIS 4.x (Qt6), tout en conservant la prise en charge de QGIS 3.x dans le même paquet.</li>
+                <li><strong>Septembre 2026 :</strong> Versions 0.4.0 et 0.5.0, avec l'affectation du trafic routier sur le réseau officiel (DNIT/SNV et DER des États) téléchargé par l'extension <a href="{{ '/fr/portfolio/gisbr.html' | relative_url }}" style="color: var(--accent);">GisBR</a>. La capacité de chaque sens est calculée selon les procédures du HCM (6<sup>e</sup> édition), et l'affectation peut être de type Tout ou Rien ou à l'équilibre (MSA avec fonction BPR). Dans la 0.5.0, l'outil est passé dans un panneau ancrable.</li>
+            </ul>
+            <p>L'extension <strong>Desire Lines</strong> a été créée pour automatiser et démocratiser la production de cartes de désir (lignes droites reliant des origines à des destinations). Ce type de visualisation est une étape essentielle pour l'ingénierie du trafic, l'analyse de la mobilité urbaine et la planification stratégique des réseaux de transport public.</p>
+
+            <h2>Technologies utilisées</h2>
+            <ul>
+                <li><strong>Python</strong> pour le développement de la logique centrale.</li>
+                <li><strong>PyQGIS (API de QGIS)</strong> pour l'intégration de l'interface graphique et le traitement des entités spatiales.</li>
+                <li><strong>Méthodologie analytique</strong> fondée sur des concepts de l'ingénierie des transports (matrices origine-destination).</li>
+                <li><strong>Méthodologie HCM (Highway Capacity Manual, 6<sup>e</sup> édition)</strong> pour calculer la capacité par sens sur les routes à deux voies (chap. 15) et à voies multiples (chap. 12), base de l'affectation sur les routes.</li>
+            </ul>
+
+            <h2>Prochaines étapes</h2>
+            <p>Le développement de l'extension se poursuit. Les prochaines améliorations prévues sont :</p>
+            <ul>
+                <li><strong>1. Créer un style visuel intégré :</strong> permettre à l'utilisateur d'appliquer et de configurer le style des lignes (couleurs, épaisseur selon la demande) directement depuis l'interface de l'extension.</li>
+                <li><strong>2. Filtre de chargement :</strong> développer une fonction pour filtrer et mettre en évidence automatiquement les itinéraires aux plus forts volumes de trafic, afin de faciliter la lecture des cartes denses.</li>
+            </ul>
+
+            <div class="project-links">
+                <a href="https://plugins.qgis.org/plugins/desire_lines/#plugin-details" target="_blank" class="btn primary-btn"><i class="fas fa-external-link-alt"></i> Dépôt officiel QGIS</a>
+                <a href="https://github.com/d-camargo/desire_lines" target="_blank" class="btn secondary-btn"><i class="fab fa-github"></i> Code source (GitHub)</a>
+                <a href="https://desirelines.dcamargo.com.br/" target="_blank" class="btn secondary-btn"><i class="fas fa-book"></i> Documentation</a>
+            </div>
+        </div>
+    </div>
+</section>

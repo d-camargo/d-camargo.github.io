@@ -2,9 +2,9 @@
 layout: post
 title: "Logis: roteirização de coleta de resíduos no QGIS"
 lang: pt
+ref: logis-plugin-qgis-coleta-residuos
 category: "Engenharia de Transportes"
 image: /assets/images/posts/logis-coleta-residuos.webp
-translation: /en/2026/08/26/logis-plugin-qgis-coleta-residuos.html
 ---
 
 O Logis, meu novo plugin para QGIS, foi aprovado no repositório oficial de complementos na versão **0.1.8**, marcada como experimental. Ele agrupa ferramentas de logística em três módulos, e o que motivou este post é o de coleta de resíduos urbanos: setorizar o município, traçar o percurso do caminhão rua por rua e medir quanto do trajeto é produtivo.

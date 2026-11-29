@@ -1,0 +1,42 @@
+{%- comment -%}
+  Destino da pagina atual no idioma `include.target`. Unica fonte da regra,
+  usada pelo seletor de idioma (default.html) e pelo hreflang.html, para os
+  dois nunca divergirem. Define:
+    lang_url    destino (com fallback quando a versao nao existe)
+    lang_found  true se a versao existe; false quando lang_url e o fallback
+  Post: o irmao com a mesma `ref` naquele idioma; senao, o blog do idioma.
+  Pagina: prefixo do idioma + caminho atual sem o prefixo dela, se existir
+  em site.pages; senao, a home do idioma.
+{%- endcomment -%}
+{%- assign lu_cur = page.lang | default: 'pt' -%}
+{%- assign lu_t = site.data.i18n[include.target] -%}
+{%- assign lang_found = false -%}
+{%- if page.collection == 'posts' -%}
+  {%- assign lu_hit = false -%}
+  {%- if page.ref -%}
+    {%- assign lu_hit = site.posts | where: "ref", page.ref | where: "lang", include.target | first -%}
+  {%- endif -%}
+  {%- if lu_hit -%}
+    {%- assign lang_url = lu_hit.url -%}
+    {%- assign lang_found = true -%}
+  {%- else -%}
+    {%- assign lang_url = lu_t.blog_url -%}
+  {%- endif -%}
+{%- else -%}
+  {%- assign lu_prefix = site.data.i18n[lu_cur].prefix -%}
+  {%- assign lu_path = page.url -%}
+  {%- if lu_prefix != "" -%}
+    {%- assign lu_head = page.url | slice: 0, lu_prefix.size -%}
+    {%- if lu_head == lu_prefix -%}
+      {%- assign lu_path = page.url | remove_first: lu_prefix -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- assign lu_cand = lu_t.prefix | append: lu_path -%}
+  {%- assign lu_hit = site.pages | where: "url", lu_cand | first -%}
+  {%- if lu_hit -%}
+    {%- assign lang_url = lu_cand -%}
+    {%- assign lang_found = true -%}
+  {%- else -%}
+    {%- assign lang_url = lu_t.home -%}
+  {%- endif -%}
+{%- endif -%}

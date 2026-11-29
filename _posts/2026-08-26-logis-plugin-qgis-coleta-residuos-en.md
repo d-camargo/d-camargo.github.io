@@ -2,7 +2,7 @@
 layout: post
 title: "Logis: waste collection routing in QGIS"
 lang: en
-translation: "/2026/08/26/logis-plugin-qgis-coleta-residuos.html"
+ref: logis-plugin-qgis-coleta-residuos
 permalink: /en/2026/08/26/logis-plugin-qgis-coleta-residuos.html
 category: "Transport Engineering"
 image: /assets/images/posts/logis-coleta-residuos.webp

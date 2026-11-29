@@ -2,7 +2,7 @@
 layout: post
 title: "SIG-Bus: editing a route's GTFS timetable without opening the .zip"
 lang: en
-translation: "/2026/08/15/sig-bus-edicao-gtfs-ajustar-horarios.html"
+ref: sig-bus-edicao-gtfs-ajustar-horarios
 permalink: /en/2026/08/15/sig-bus-gtfs-editing-adjust-timetables.html
 category: "Transport Engineering"
 image: /assets/images/posts/sig-bus-edicao-gtfs.webp

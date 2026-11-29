@@ -2,7 +2,7 @@
 layout: post
 title: "How a Master Plan Is Built: the Five Stages in Practice"
 lang: en
-translation: "/2026/06/24/passo-a-passo-plano-diretor.html"
+ref: passo-a-passo-plano-diretor
 permalink: /en/2026/06/24/step-by-step-master-plan.html
 category: "Urban Planning"
 image: /assets/images/plano_diretor_cover2.webp

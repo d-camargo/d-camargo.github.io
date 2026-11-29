@@ -25,9 +25,9 @@ Take a deep breath and think step by step about how to best accomplish this goal
     layout: post
     title: "[A compelling and clear title based on the topic]"
     lang: pt
+    ref: slug-identifier
     category: "[Category in PT: Engenharia de Transportes | Geoprocessamento | Planejamento Urbano | Geral]"
     image: /assets/images/posts/slug.webp
-    translation: /en/YYYY/MM/DD/slug.html
     ---
     ```
   - For English posts (`lang: en`):
@@ -36,14 +36,38 @@ Take a deep breath and think step by step about how to best accomplish this goal
     layout: post
     title: "[A compelling and clear title based on the topic]"
     lang: en
+    ref: slug-identifier
     category: "[Category in EN: Transport Engineering | Geoprocessing | Urban Planning | General]"
     image: /assets/images/posts/slug.webp
     permalink: /en/YYYY/MM/DD/slug.html
-    translation: "/YYYY/MM/DD/slug.html"
     ---
     ```
-- Ensure `category` is a single string (singular field) matching the language of the post per the PT/EN table in `CLAUDE.md`.
-- `translation` is the URL of the counterpart post in the other language (the nav language toggle uses it). Category never appears in the path: PT posts resolve to `/YYYY/MM/DD/slug.html`, EN posts to `/en/YYYY/MM/DD/slug.html`. Omit the field when there is no counterpart.
+  - For Spanish posts (`lang: es`):
+    ```yaml
+    ---
+    layout: post
+    title: "[A compelling and clear title based on the topic]"
+    lang: es
+    ref: slug-identifier
+    category: "[Category in ES: Ingeniería de Transporte | Geoprocesamiento | Planificación Urbana | General]"
+    image: /assets/images/posts/slug.webp
+    permalink: /es/YYYY/MM/DD/slug.html
+    ---
+    ```
+  - For French posts (`lang: fr`):
+    ```yaml
+    ---
+    layout: post
+    title: "[A compelling and clear title based on the topic]"
+    lang: fr
+    ref: slug-identifier
+    category: "[Category in FR: Ingénierie des transports | Géomatique | Urbanisme | Général]"
+    image: /assets/images/posts/slug.webp
+    permalink: /fr/YYYY/MM/DD/slug.html
+    ---
+    ```
+- Ensure `category` is a single string (singular field) matching the language of the post per the PT/EN/ES/FR table in `CLAUDE.md`.
+- `ref:` links the language versions of a post: PT, EN, ES and FR all declare the exact same `ref:` string, and the nav language switcher and hreflang tags resolve the counterpart through it. Do not use the old `translation:` field. Category never appears in the path: PT posts resolve to `/YYYY/MM/DD/slug.html`; EN, ES and FR posts carry an explicit `permalink:` starting with `/en/`, `/es/` or `/fr/`. ES and FR filenames end in `-es.md` and `-fr.md`.
 - Do not use `H1` (`#`) in the body text (the title already serves as the main heading). Use `H2` (`##`) and `H3` (`###`) for subheadings.
 - Keep paragraphs relatively short to ensure readability on the web.
 - **Cover image**: generate one with `bin/gen-post-image.py`, which calls the Gemini image API and writes an optimised WebP to `assets/images/posts/`:
@@ -75,7 +99,7 @@ Take a deep breath and think step by step about how to best accomplish this goal
   [[print 2: alt text describing the screen]]
   ```
 
-  Numbering runs 1, 2, 3… in reading order, with no gaps and no repeats, and the same number means the same screenshot in the PT and the EN post. Write the alt text in the language of the post.
+  Numbering runs 1, 2, 3… in reading order, with no gaps and no repeats, and the same number means the same screenshot in every language version of the post. Write the alt text in the language of the post.
 
   Then import the files and resolve the markers:
 

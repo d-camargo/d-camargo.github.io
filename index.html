@@ -139,7 +139,7 @@ title: Início
         </div>
 
         <div class="blog-list">
-            {% assign posts = site.posts | where_exp: "item", "item.lang != 'en'" %}
+            {% assign posts = site.posts | where: "lang", "pt" %}
             {% for post in posts limit:2 %}
             <article class="blog-preview">
                 <span class="blog-date">{{ post.date | date: "%d/%m/%Y" }}</span>

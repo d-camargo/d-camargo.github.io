@@ -2,7 +2,7 @@
 layout: post
 title: "SIG-Bus: GTFS Reader and Passenger Demand Integration for QGIS"
 lang: en
-translation: "/2026/06/16/sig-bus-gtfs-demanda-qgis.html"
+ref: sig-bus-gtfs-demanda-qgis
 permalink: /en/2026/06/16/sig-bus-gtfs-demand-qgis.html
 category: "Transport Engineering"
 image: /assets/images/posts/sig_bus_mapa_carga.png

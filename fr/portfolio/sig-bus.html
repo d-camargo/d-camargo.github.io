@@ -1,0 +1,171 @@
+---
+layout: default
+title: "SIG-Bus : Plugin QGIS pour l'Analyse du Transport Public"
+lang: fr
+---
+<style>
+    .project-header {
+        padding-top: 120px;
+        padding-bottom: 40px;
+        text-align: center;
+    }
+    .project-content {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+    .project-content h2 {
+        margin-top: 30px;
+        margin-bottom: 15px;
+        color: var(--accent);
+        font-family: 'Cinzel', serif;
+    }
+    .project-content p {
+        margin-bottom: 15px;
+        line-height: 1.6;
+        text-align: justify;
+    }
+    .project-content ul {
+        margin-bottom: 20px;
+        padding-left: 20px;
+    }
+    .project-content li {
+        margin-bottom: 8px;
+    }
+    .project-links {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 3rem;
+        flex-wrap: wrap;
+    }
+    .tech-badge {
+        display: inline-block;
+        background: rgba(var(--accent-rgb, 200,160,100), 0.15);
+        color: var(--accent);
+        border: 1px solid var(--accent);
+        border-radius: 6px;
+        padding: 3px 10px;
+        font-size: 0.85rem;
+        margin: 3px 3px 3px 0;
+    }
+    .timeline-item {
+        border-left: 2px solid var(--accent);
+        padding-left: 1.2rem;
+        margin-bottom: 1.2rem;
+        position: relative;
+    }
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -6px;
+        top: 5px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+    }
+    .timeline-year {
+        font-size: 0.85rem;
+        color: var(--accent);
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+</style>
+
+<section class="project-header">
+    <div class="container">
+        <h1 class="section-title">SIG-Bus</h1>
+        <p style="color: var(--text-muted); margin-top: 10px; font-size: 1.1rem;">Plugin QGIS pour la lecture de GTFS, l'intégration de la demande de passagers et la génération de rapports par ligne.</p>
+        <p style="color: var(--accent); margin-top: 6px; font-size: 0.95rem;">Version 0.8.4 (expérimentale)</p>
+    </div>
+</section>
+
+<section class="project-details">
+    <div class="container">
+
+        <div class="project-image" style="text-align:center; margin-bottom: 2rem;">
+            <img src="{{ '/assets/images/portfolio/sig_bus.png' | relative_url }}" alt="SIG-Bus : carte de charge de passagers par tronçon dans QGIS" style="max-width:800px; width:100%; border-radius:12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        </div>
+
+        <div class="project-content">
+
+            <h2>Le Problème</h2>
+            <p>QGIS n'offre pas de prise en charge native de GTFS au-delà du chargement de base des géométries. Pour un ingénieur en transport qui analyse le réseau de bus de Belo Horizonte, en croisant la géométrie des itinéraires, les horaires et la demande de passagers, le flux de travail était entièrement manuel : importer des fichiers séparés, construire des jointures et réconcilier les incohérences entre les identifiants de ligne du système de billettique et ceux du flux GTFS.</p>
+            <p>Les données de demande, publiées par la Ville de BH sur le <a href="https://dados.pbh.gov.br/dataset/estimativa-de-embarque-nos-pontos-de-parada" target="_blank" style="color: var(--accent);">portail de données ouvertes</a>, arrivent sous forme de fichiers CSV avec leur propre système de coordonnées et leurs propres codes de ligne. Sans outil dédié, combiner ces données avec GTFS exigeait de solides compétences en SIG et en programmation, un seuil élevé pour qui avait simplement besoin d'analyses opérationnelles de lignes.</p>
+
+            <h2>La Solution : Évolution du Projet</h2>
+            <div class="timeline-item">
+                <div class="timeline-year">2020 : Début du PIBIC</div>
+                <p style="margin-bottom:0">La recherche a débuté comme initiation scientifique (PIBIC) au CEFET-MG (candidature déposée en 2019), centrée sur la construction d'outils d'analyse du transport public à partir de données ouvertes.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2022 : Développement du Plugin</div>
+                <p style="margin-bottom:0">Le code a été structuré comme un plugin PyQGIS avec une interface Qt Designer. Un lecteur GTFS natif a été implémenté (adapté du CTU GeoForAll Lab sous GPL v2+), sans dépendance externe en dehors de QGIS lui-même.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2025 : Semaine des Sciences et Technologies du CEFET-MG</div>
+                <p style="margin-bottom:0">Présentation du projet à la Semaine des Sciences et Technologies du CEFET-MG, avec une démonstration de l'intégration GTFS + demande et de la génération des cartes de charge par ligne.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">v0.2 : Rapport PDF et clustering</div>
+                <p style="margin-bottom:0">La v0.2 a consolidé la base du plugin (lecture du GTFS vers GeoPackage, import de la demande, affectation par tronçon) et ajouté le rapport PDF, une page A4 par sens, avec deux cartes superposées à la géométrie de l'itinéraire : charge graduée et clustering des tronçons par K-means.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">v0.3 / v0.4 : Diagramme de Blocs</div>
+                <p style="margin-bottom:0">Un graphique temps par voie où chaque barre est un voyage, avec un Mode Voyages (une voie par ligne et par sens) et un Mode Blocs, qui déduit l'affectation de la flotte en enchaînant les voyages d'un même véhicule par une heuristique gloutonne de flotte minimale, en respectant le temps de battement (layover). Nécessaire parce que le GTFS de BHTrans ne contient pas de `block_id`. L'intervalle (headway) entre les voyages est aussi affiché. La v0.4 a affiné le diagramme et réorganisé l'interface en onglets.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">v0.5 : Construire un GTFS et géocodage</div>
+                <p style="margin-bottom:0">Un assistant « Construire GTFS » pour créer une ligne de zéro (arrêts, grille horaire par fréquence) et l'ajuster voyage par voyage dans le Diagramme de Blocs avant l'enregistrement. Le géocodage des adresses des arrêts fonctionne en cascade : Google (facultatif, clé stockée dans les paramètres utilisateur de QGIS, pas dans le projet), Nominatim et Photon, avec un correcteur de noms de rues via Overpass (OSM) pour les rues mal orthographiées.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">v0.7 / v0.8 : Édition de GTFS</div>
+                <p style="margin-bottom:0">Ajustement de la grille horaire d'une ligne directement sur le flux chargé, avec un éditeur unique qui combine le diagramme de blocs et la matrice des horaires, la validation et l'export vers un flux GTFS. Voir l'<a href="{{ '/fr/2026/08/15/sig-bus-edicao-gtfs-ajustar-horarios.html' | relative_url }}" style="color: var(--accent);">article sur l'édition des horaires</a>.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">v0.8.4 : Documentation</div>
+                <p style="margin-bottom:0">Aucun changement fonctionnel : la documentation est devenue un site web, sigbus.dcamargo.com.br, vers lequel le Gestionnaire d'extensions de QGIS pointe désormais.</p>
+            </div>
+
+            <h2>Fonctionnalités Principales</h2>
+
+            <p><strong>Import et validation de GTFS :</strong> Le plugin lit les flux GTFS directement depuis des fichiers ZIP, valide l'intégrité des données et génère des calendriers synthétiques lorsque le flux ne contient pas de fichier `calendar.txt`. Les données sont converties en GeoPackage avec des couches spatiales indexées pour des requêtes efficaces.</p>
+
+            <p><strong>Intégration de la demande par arrêt :</strong> Charge le CSV d'embarquements de BHTrans et relie spatialement les points de demande aux arrêts GTFS, en se limitant au motif de service dominant de chaque ligne afin d'éviter les faux appariements avec des itinéraires parallèles voisins.</p>
+
+            <p><strong>Horaires de départ par arrêt (horarios_paradas) :</strong> Lors du filtrage d'une ligne, le plugin génère automatiquement une couche de points avec les horaires de tous les voyages de l'itinéraire sélectionné : `arrival_time`, `departure_time`, `stop_sequence`, `trip_id`, `shape_id` et `direction_id` pour chaque arrêt. Construite par une jointure directe dans la base GeoPackage, cette couche permet de visualiser la répartition du service au cours de la journée.</p>
+
+            <p><strong>Affectation de la demande par tronçon (tramos_demanda) :</strong> Génère une couche de lignes avec la charge cumulée de passagers et le nombre de voyages par tronçon pour la période sélectionnée. La charge est calculée par conservation des flux, ce qui donne une borne supérieure de l'occupation réelle, adaptée à la comparaison relative entre tronçons et entre périodes.</p>
+
+            <p><strong>Analyse horaire :</strong> L'analyse peut être restreinte à une heure précise (de 0 h à 23 h) ou exécutée pour la journée entière, avec sélection automatique de la forme d'itinéraire dominante lorsqu'une ligne comporte plusieurs variantes géométriques.</p>
+
+            <p><strong>Rapport PDF avec clustering :</strong> Depuis la v0.2, le plugin génère un rapport avec deux cartes (charge cumulée et regroupement des tronçons par clusters), avec des styles gradués appliqués automatiquement à la fin du traitement.</p>
+
+            <p><strong>Diagramme de Blocs :</strong> Un graphique temps par voie où chaque barre est un voyage, avec un Mode Voyages (une voie par ligne et par sens) et un Mode Blocs, qui déduit l'affectation de la flotte en enchaînant les voyages d'un même véhicule par une heuristique gloutonne de flotte minimale, en respectant le layover. L'intervalle (headway) entre les voyages est affiché sur le diagramme, qui prend en charge le zoom, le déplacement et l'export en PNG ou SVG.</p>
+
+            <p><strong>Édition de GTFS :</strong> Ajuste les voyages d'une ligne sélectionnée directement dans le flux, sans décompresser le .zip ni modifier `stop_times.txt` à la main. Le décalage peut s'appliquer au voyage entier ou seulement à l'heure de départ ou d'arrivée, les arrêts intermédiaires étant redistribués proportionnellement. Le flux est validé avant l'export. Voir l'<a href="{{ '/fr/2026/08/15/sig-bus-edicao-gtfs-ajustar-horarios.html' | relative_url }}" style="color: var(--accent);">article sur l'édition des horaires</a>.</p>
+
+            <p><strong>Construire un GTFS et géocodage :</strong> Un assistant pour créer une ligne de zéro (arrêts, grille horaire par fréquence) et l'ajuster voyage par voyage dans le Diagramme de Blocs avant l'enregistrement. Le géocodage des adresses des arrêts fonctionne en cascade : Google (facultatif, clé stockée dans les paramètres utilisateur de QGIS, pas dans le projet), Nominatim et Photon, avec un correcteur de noms de rues via Overpass (OSM). Nominatim et Photon sont limités à 1 requête par seconde, si bien que géocoder une ligne entière prend plusieurs minutes.</p>
+
+            <h2>Stack Technologique</h2>
+            <p>
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">PyQGIS</span>
+                <span class="tech-badge">GDAL</span>
+                <span class="tech-badge">GeoPackage / SQLite</span>
+                <span class="tech-badge">Qt Designer</span>
+            </p>
+
+            <h2>Impact</h2>
+            <p>Le plugin supprime l'étape manuelle d'intégration entre les données de réseau (GTFS) et les données de demande (billettique), ce qui permet aux ingénieurs en transport et aux chercheurs de passer directement à l'analyse opérationnelle. Appliqué au réseau de bus de Belo Horizonte, SIG-Bus permet d'étudier la charge par ligne, d'identifier les tronçons critiques et d'analyser la répartition horaire des passagers, le tout dans QGIS et sans dépendance externe.</p>
+
+            <div class="project-links">
+                <a href="https://github.com/d-camargo/sig-bus" target="_blank" class="btn secondary-btn"><i class="fab fa-github"></i> Code Source (GitHub)</a>
+                <a href="https://sigbus.dcamargo.com.br/" target="_blank" class="btn secondary-btn"><i class="fas fa-book"></i> Documentation</a>
+            </div>
+
+        </div>
+    </div>
+</section>

@@ -2,7 +2,7 @@
 layout: post
 title: "Two Years on Linux with AI: Emancipation or a Swapped Dependency?"
 lang: en
-translation: "/2026/08/03/linux-ia-autonomia-dependencia.html"
+ref: linux-ia-autonomia-dependencia
 permalink: /en/2026/08/03/linux-ai-autonomy-dependency.html
 category: "General"
 image: /assets/images/posts/linux-ia-autonomia-dependencia.webp

@@ -2,7 +2,7 @@
 layout: post
 title: "Desire Lines 0.2.0: Alocação AoN sobre redes Delaunay e melhorias de usabilidade no QGIS"
 lang: pt
-translation: /en/2026/06/03/desire-lines-aon-delaunay-qgis.html
+ref: desire-lines-aon-delaunay-qgis
 category: "Engenharia de Transportes"
 image: /assets/images/posts/desire_lines_v020.png
 ---

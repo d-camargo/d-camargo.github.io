@@ -2,10 +2,10 @@
 layout: post
 title: "Learning with AI without the autopilot: what the research already shows"
 lang: en
+ref: aprender-com-ia-sem-piloto-automatico
 category: "General"
 image: /assets/images/posts/aprender-com-ia.webp
 permalink: /en/2026/09/27/learning-with-ai-without-autopilot.html
-translation: "/2026/09/27/aprender-com-ia-sem-piloto-automatico.html"
 ---
 
 High school students who solved math exercises with GPT-4 by their side did 48% better on those exercises. When the tool was taken away for the test, they did 17% worse than classmates who had never used it.

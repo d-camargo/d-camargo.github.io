@@ -2,7 +2,7 @@
 layout: post
 title: "GisBR: dados espaciais oficiais do Brasil direto no QGIS"
 lang: pt
-translation: /en/2026/07/01/gisbr-plugin-qgis-experimental.html
+ref: gisbr-plugin-qgis-experimental
 category: "Geoprocessamento"
 image: /assets/images/posts/gisbr-cover.webp
 ---

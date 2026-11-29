@@ -2,7 +2,7 @@
 layout: post
 title: "Plugin Desire Lines disponível no repositório oficial do QGIS"
 lang: pt
-translation: /en/2026/05/21/plugin-desire-lines-oficial-qgis.html
+ref: plugin-desire-lines-oficial-qgis
 category: "Engenharia de Transportes"
 image: /assets/images/desire_lines_flow_map.png
 ---

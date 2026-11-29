@@ -2,6 +2,7 @@
 layout: post
 title: "Matriz PA e matriz OD: a mesma viagem contada de dois jeitos"
 lang: pt
+ref: matriz-pa-e-matriz-od-a-mesma-viagem-contada-de-dois-jeitos
 category: "Engenharia de Transportes"
 image: /assets/images/posts/matriz-pa-e-matriz-od-a-mesma-viagem-contada-de-dois-jeitos.webp
 ---

@@ -2,10 +2,10 @@
 layout: post
 title: "AI Is Good at What Already Exists: Why Reading and Extending Beats Building from Scratch"
 lang: en
+ref: ia-codigo-aberto-o-que-ja-existe
 category: "General"
 image: /assets/images/posts/ia-codigo-aberto-o-que-ja-existe.webp
 permalink: /en/2026/09/28/ai-open-source-what-already-exists.html
-translation: "/2026/09/28/ia-codigo-aberto-o-que-ja-existe.html"
 ---
 
 Fabio Akita spent almost four months on a project of his own, nes-to-sms, a static recompiler for NES games meant to run on the Master System, before giving up on it. That was 349 commits across 31 active days over those nearly four months, and 668 tests. Super Mario Bros. came out playable, backed by a complete, public disassembly the community has used for more than a decade. The other games in the same batch, without that map, died a few frames after boot.

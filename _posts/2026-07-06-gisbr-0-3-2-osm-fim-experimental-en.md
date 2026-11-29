@@ -2,7 +2,7 @@
 layout: post
 title: "GisBR 0.3.2: OSM Road Networks and the End of the Experimental Label"
 lang: en
-translation: "/2026/07/06/gisbr-0-3-2-osm-fim-experimental.html"
+ref: gisbr-0-3-2-osm-fim-experimental
 permalink: /en/2026/07/06/gisbr-0-3-2-osm-fim-experimental.html
 category: "Geoprocessing"
 image: /assets/images/posts/gisbr-osm-belem.webp

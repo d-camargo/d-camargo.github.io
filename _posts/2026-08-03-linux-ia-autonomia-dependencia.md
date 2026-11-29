@@ -2,7 +2,7 @@
 layout: post
 title: "Dois anos de Linux com IA: emancipação ou troca de dependência?"
 lang: pt
-translation: /en/2026/08/03/linux-ai-autonomy-dependency.html
+ref: linux-ia-autonomia-dependencia
 category: "Geral"
 image: /assets/images/posts/linux-ia-autonomia-dependencia.webp
 ---

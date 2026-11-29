@@ -2,7 +2,7 @@
 layout: post
 title: "How to Compute the Federal Network's Ideb When INEP Does Not Publish That Series"
 lang: en
-translation: "/2026/08/22/ideb-ensino-medio-rede-federal-painel.html"
+ref: ideb-ensino-medio-rede-federal-painel
 permalink: /en/2026/08/22/ideb-ensino-medio-rede-federal-painel.html
 category: "General"
 image: /assets/images/posts/ideb-ensino-medio-rede-federal-painel.webp

@@ -2,9 +2,9 @@
 layout: post
 title: "Matriz Origem e Destino: como ler a tabela e quando empilhar os dados"
 lang: pt
+ref: matriz-origem-e-destino-como-ler-a-tabela-e-quando-empilhar
 category: "Engenharia de Transportes"
 image: /assets/images/posts/matriz-origem-e-destino-como-ler-a-tabela-e-quando-empilhar.webp
-translation: "/en/2026/10/27/origin-destination-matrix-how-to-read-the-table-and-when.html"
 ---
 
 Todo estudo de demanda por transporte começa com uma pergunta simples: quantas pessoas saem de cada lugar e para onde elas vão. A **matriz Origem e Destino (O/D)** é a tabela que guarda essa resposta. Neste post explico como ela é montada e como ler suas linhas, colunas e diagonal. Também mostro por que hoje os mesmos dados costumam ser guardados em outro formato, o empilhado.

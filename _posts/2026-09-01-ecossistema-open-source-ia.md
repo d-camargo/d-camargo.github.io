@@ -2,9 +2,9 @@
 layout: post
 title: "Ninguém tem tempo de aprender mais um software: a IA e o código aberto"
 lang: pt
+ref: ecossistema-open-source-ia
 category: "Geral"
 image: /assets/images/posts/ecossistema-open-source-ia.webp
-translation: /en/2026/09/01/open-source-ecosystem-ai.html
 ---
 
 Mês passado eu precisava de uma grade de voo fotogramétrico sobre uma área que já estava aberta no QGIS, com o limite do terreno e o relevo ao lado. Havia três saídas: aprender o QGroundControl e redesenhar o polígono lá dentro, sobre uma imagem de satélite sem nenhuma daquelas camadas; calcular os transectos na mão, numa planilha; ou ler o código do QGroundControl e trazer esse cálculo para dentro do QGIS.

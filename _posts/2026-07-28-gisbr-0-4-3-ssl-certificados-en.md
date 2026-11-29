@@ -2,7 +2,7 @@
 layout: post
 title: "GisBR 0.4.3: SSL Certificates for Fresh Windows/OSGeo4W Installs"
 lang: en
-translation: "/2026/07/28/gisbr-0-4-3-ssl-certificados.html"
+ref: gisbr-0-4-3-ssl-certificados
 permalink: /en/2026/07/28/gisbr-0-4-3-ssl-certificados.html
 category: "Geoprocessing"
 image: /assets/images/posts/gisbr-ssl-certificados.webp

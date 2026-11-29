@@ -1,0 +1,147 @@
+---
+layout: default
+title: "QGC4QGIS: Planificación de Vuelo de QGroundControl dentro de QGIS"
+lang: es
+---
+<style>
+    .project-header {
+        padding-top: 120px;
+        padding-bottom: 40px;
+        text-align: center;
+    }
+    .project-content {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+    .project-content h2 {
+        margin-top: 30px;
+        margin-bottom: 15px;
+        color: var(--accent);
+        font-family: 'Cinzel', serif;
+    }
+    .project-content p {
+        margin-bottom: 15px;
+        line-height: 1.6;
+        text-align: justify;
+    }
+    .project-content ul {
+        margin-bottom: 20px;
+        padding-left: 20px;
+    }
+    .project-content li {
+        margin-bottom: 8px;
+    }
+    .project-links {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 3rem;
+        flex-wrap: wrap;
+    }
+    .tech-badge {
+        display: inline-block;
+        background: rgba(var(--accent-rgb, 200,160,100), 0.15);
+        color: var(--accent);
+        border: 1px solid var(--accent);
+        border-radius: 6px;
+        padding: 3px 10px;
+        font-size: 0.85rem;
+        margin: 3px 3px 3px 0;
+    }
+    .timeline-item {
+        border-left: 2px solid var(--accent);
+        padding-left: 1.2rem;
+        margin-bottom: 1.2rem;
+        position: relative;
+    }
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -6px;
+        top: 5px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+    }
+    .timeline-year {
+        font-size: 0.85rem;
+        color: var(--accent);
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+</style>
+
+<section class="project-header">
+    <div class="container">
+        <h1 class="section-title">QGC4QGIS</h1>
+        <p style="color: var(--text-muted); margin-top: 10px; font-size: 1.1rem;">Un plugin de QGIS que lleva la planificación de levantamientos fotogramétricos de QGroundControl al entorno SIG.</p>
+    </div>
+</section>
+
+<section class="project-details">
+    <div class="container">
+
+        <div class="project-image" style="text-align:center; margin-bottom: 2rem;">
+            <img src="{{ '/assets/images/portfolio/qgc4qgis.webp' | relative_url }}" alt="Icono de capas apiladas en verde sobre fondo oscuro, la marca del plugin QGC4QGIS" style="max-width:800px; width:100%; border-radius:12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        </div>
+
+        <div class="project-content">
+
+            <h2>El Problema</h2>
+            <p>Planificar un levantamiento con dron significa trabajar en dos lugares a la vez. El área de interés, el límite catastral, la red vial y el terreno viven en QGIS, mientras que la malla de levantamiento se dibuja en QGroundControl sobre un mapa base satelital genérico, sin ninguna de esas capas a la vista. El polígono termina redibujado a mano dentro de la aplicación de vuelo, y la diferencia entre lo diseñado y lo que se va a volar solo aparece durante el procesamiento de las imágenes, cuando el vuelo ya costó batería y tiempo de desplazamiento.</p>
+            <p>La segunda fricción es el formato de archivo. QGroundControl escribe <code>.plan</code>, Litchi lee <code>.csv</code> y <code>.kml</code> en el hub clásico y <code>.kmz</code> en el Hub 2, y DJI Fly usa WPML dentro de un <code>.kmz</code> renombrado con el GUID de la misión. Cada destino tiene su propio límite de waypoints y su propia forma de tratar la altitud, y ninguno avisa cuando la misión los excede: el hub clásico de Litchi convierte una altitud de 0 m en 30 m y trunca en silencio todo lo que quede fuera del rango de -200 a 500 m.</p>
+
+            <h2>La Solución</h2>
+            <p><strong>QGC4QGIS</strong> reimplementa el generador de mallas de levantamiento de QGroundControl (la clase <code>SurveyComplexItem</code>) dentro de QGIS, con una vista previa en vivo dibujada sobre las capas del proyecto y exportación a los formatos que las aplicaciones de vuelo realmente aceptan. El polígono que ya está en el proyecto se convierte en una malla de vuelo sin salir del programa.</p>
+            <p>El panel acoplable divide la planificación en cinco pasos: elegir el polígono de cobertura, elegir la cámara (de la biblioteca incluida o ingresando tamaño del sensor, resolución y distancia focal), definir la altitud de vuelo o el GSD, ajustar la malla (solapamientos, ángulo, distancia de giro, esquina de entrada y una malla cruzada a 90°) y exportar. Las transectas, los centros de captura de fotos y las huellas de las imágenes se redibujan en el mapa con cada cambio de parámetro.</p>
+            <p>Las mismas operaciones están registradas como un Processing Provider (<code>qgc4qgis</code>), de modo que la generación de la malla y la exportación pueden encadenarse en un modelo gráfico o en un script sin pasar por el panel.</p>
+            <p>La fidelidad a QGroundControl se mantiene incluso donde QGroundControl tiene limitaciones. El plugin hereda dos restricciones del algoritmo original: los polígonos cóncavos y los polígonos con huecos se recorren por su envolvente, sin descomposición en subpolígonos convexos, y la conversión entre altitud de vuelo y GSD usa únicamente el ancho del sensor y el ancho de la imagen. Reproducir ese comportamiento es lo que garantiza que el <code>.plan</code> abierto en QGC muestre la misma malla que QGIS dibujó.</p>
+
+            <h2>Características Principales</h2>
+
+            <p><strong>Malla de levantamiento con los parámetros de QGC:</strong> solapamiento lateral y frontal, ángulo de las transectas respecto al Norte, distancia de giro para que la aeronave se estabilice fuera del polígono, la esquina donde comienza el barrido y una malla cruzada perpendicular para levantamientos que necesitan doble pasada.</p>
+
+            <p><strong>Cámara y GSD acoplados:</strong> al cambiar la altitud de vuelo se recalcula el GSD, y viceversa, preservando la óptica de la cámara elegida. La biblioteca incluye modelos listos y acepta una cámara manual definida por tamaño del sensor, resolución y distancia focal.</p>
+
+            <p><strong>Estadísticas antes del despegue:</strong> el área cubierta, la longitud total de las transectas, el número estimado de fotos y el tiempo de vuelo se calculan en QGIS, con las huellas dibujadas sobre las capas del proyecto. Aquí se descubre que la misión no cabe en una sola batería.</p>
+
+            <p><strong>Cuatro destinos de exportación:</strong> <code>.plan</code> nativo de QGroundControl, <code>.csv</code> y <code>.kml</code> para el Litchi Mission Hub clásico, y WPML en un <code>.kmz</code> para DJI Fly, que el Litchi Hub 2 también importa. Un único plan sirve a las tres plataformas.</p>
+
+            <p><strong>DEM descargado automáticamente:</strong> el plugin obtiene el Copernicus DEM GLO-30 del área de la misión desde el mismo endpoint de Auterion que consulta QGroundControl, así que las altitudes muestreadas coinciden con las que QGC recalcula. El ráster llega cargado y seleccionado en el proyecto, con un margen configurable para cubrir las curvas de giro y el punto de despegue.</p>
+
+            <p><strong>Modo terreno convertido a WPML:</strong> DJI Fly no tiene seguimiento de terreno nativo en el formato, por lo que las altitudes del modo terreno se convierten en alturas relativas al punto de despegue, y el plugin avisa cuando alguna de ellas queda en cero o por debajo.</p>
+
+            <p><strong>Avisos donde las aplicaciones callan:</strong> el límite de 99 waypoints de Litchi, el techo práctico de 200 de DJI Fly, la conversión de altitud de 0 m a 30 m y el truncamiento de altitud del hub clásico se convierten en mensajes antes de exportar, en lugar de sorpresas en campo. También se verifica el modo de disparo de la foto, ya que sin él el KML lleva solo los extremos de cada transecta.</p>
+
+            <p><strong>Siete algoritmos en la Caja de Herramientas de Procesos:</strong> generación de la malla, centros de captura de fotos, descarga del Copernicus DEM y los cuatro exportadores, todos como algoritmos comunes de QGIS.</p>
+
+            <p><strong>Qt6, QGIS 4 y sin NumPy de por medio:</strong> la versión 0.7.1 resuelve los 106 hallazgos señalados por la verificación Qt6 del repositorio oficial, con enums con alcance y tipos de campo construidos según la versión de Qt. La escritura del DEM usa los <em>bindings</em> nativos de GDAL sin tocar <code>osgeo.gdal_array</code>, lo que evita el error que produce una extensión compilada contra NumPy 1.x en entornos con NumPy 2.x.</p>
+
+            <h2>Stack Tecnológico</h2>
+            <p>
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">PyQGIS</span>
+                <span class="tech-badge">QGIS Processing Framework</span>
+                <span class="tech-badge">Qt5 / Qt6</span>
+                <span class="tech-badge">QGroundControl (.plan)</span>
+                <span class="tech-badge">WPML / DJI Fly</span>
+                <span class="tech-badge">KML / KMZ</span>
+                <span class="tech-badge">Copernicus DEM GLO-30</span>
+                <span class="tech-badge">GDAL</span>
+            </p>
+
+            <h2>Impacto</h2>
+            <p>La planificación deja de ser un dibujo rehecho en la aplicación de vuelo y sale del mismo proyecto que guarda el límite del área, el catastro y el terreno. Antes del despegue ya se conoce el número de fotos, el tiempo de vuelo estimado y si la altura calculada sobre el terreno es viable, y la misma misión pasa a QGroundControl, Litchi o DJI Fly sin replanificarse.</p>
+            <p>El plugin está en la versión 0.7.1, no es experimental, tiene licencia GPL-3.0 y es compatible con QGIS 3.34 hasta la serie 4.x, tanto en Qt5 como en Qt6. Está publicado en el repositorio oficial de plugins de QGIS, por lo que se instala directamente desde el Administrador de Complementos. La interfaz está escrita en inglés e incluye una traducción al portugués de Brasil que se aplica automáticamente en configuraciones regionales pt-BR. El uso del Copernicus DEM exige la atribución © Airbus Defence and Space GmbH.</p>
+
+            <div class="project-links">
+                <a href="https://plugins.qgis.org/plugins/qgc4qgis/" target="_blank" class="btn primary-btn"><i class="fas fa-external-link-alt"></i> Repositorio Oficial de QGIS</a>
+                <a href="https://github.com/d-camargo/qgroundcontrol-4QGIS" target="_blank" class="btn secondary-btn"><i class="fab fa-github"></i> Código Fuente (GitHub)</a>
+            </div>
+
+        </div>
+    </div>
+</section>

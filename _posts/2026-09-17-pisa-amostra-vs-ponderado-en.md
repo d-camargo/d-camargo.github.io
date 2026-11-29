@@ -2,10 +2,10 @@
 layout: post
 title: "What the PISA sampling weight does to Brazil's public school share"
 lang: en
+ref: pisa-amostra-vs-ponderado
 category: "General"
 image: /assets/images/posts/pisa-amostra-vs-ponderado.webp
 permalink: /en/2026/09/17/pisa-amostra-vs-ponderado.html
-translation: "/2026/09/17/pisa-amostra-vs-ponderado.html"
 ---
 
 The PISA 2025 school file holds 1,053 rows for Brazil. Expanded by the sampling weight, those 1,053 schools represent an estimated 51,846.5 schools. Counted row by row, the public sector is 83.57% of the Brazilian sample; expanded by the weight, it is 76.67%. Same data, same column, and the shift of -6.90 percentage points between the two figures is not a correction of anything: it comes from which of the two objects is being measured.

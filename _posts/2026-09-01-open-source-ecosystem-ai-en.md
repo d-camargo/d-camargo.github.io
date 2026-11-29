@@ -2,7 +2,7 @@
 layout: post
 title: "Nobody has time to learn one more piece of software: AI and open source"
 lang: en
-translation: "/2026/09/01/ecossistema-open-source-ia.html"
+ref: ecossistema-open-source-ia
 permalink: /en/2026/09/01/open-source-ecosystem-ai.html
 category: "General"
 image: /assets/images/posts/ecossistema-open-source-ia.webp

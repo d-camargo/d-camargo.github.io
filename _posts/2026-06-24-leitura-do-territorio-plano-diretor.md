@@ -2,7 +2,7 @@
 layout: post
 title: "Leitura do Território: como diagnosticar a cidade real com dados abertos"
 lang: pt
-translation: /en/2026/06/24/reading-the-territory-master-plan.html
+ref: leitura-do-territorio-plano-diretor
 category: "Planejamento Urbano"
 image: /assets/images/leitura_territorio.webp
 ---

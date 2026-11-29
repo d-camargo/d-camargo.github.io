@@ -2,9 +2,9 @@
 layout: post
 title: "GisBR 0.3.2: malha viária do OSM e o fim do rótulo experimental"
 lang: pt
+ref: gisbr-0-3-2-osm-fim-experimental
 category: "Geoprocessamento"
 image: /assets/images/posts/gisbr-osm-belem.webp
-translation: /en/2026/07/06/gisbr-0-3-2-osm-fim-experimental.html
 ---
 
 Há uns dois anos conversei com o professor Xuesong (Simon) Zhou, da Arizona State University, um dos autores do [osm2gmns](https://github.com/jiawlu/OSM2GMNS), uma ferramenta que transforma dados do OpenStreetMap em redes de transporte prontas para modelagem. Dois anos depois, aquela mecânica de links e nós chega ao meu plugin: a versão 0.3.2 do GisBR baixa a malha viária de qualquer município brasileiro direto do OSM. E é a primeira versão publicada sem o rótulo **experimental** no repositório oficial do QGIS.

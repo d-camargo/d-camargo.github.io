@@ -2,10 +2,10 @@
 layout: post
 title: "Sioux Falls and Frank-Wolfe: equilibrium assignment in Desire Lines"
 lang: en
+ref: desire-lines-frank-wolfe-sioux-falls
 category: "Transport Engineering"
 image: /assets/images/posts/desire-lines-frank-wolfe-sioux-falls.webp
 permalink: /en/2026/10/30/desire-lines-frank-wolfe-sioux-falls.html
-translation: "/2026/10/30/desire-lines-frank-wolfe-sioux-falls.html"
 ---
 
 Equilibrium assignment is the problem that transport planning tools solve when they take congestion into account. The 1975 paper by LeBlanc, Morlok and Pierskalla showed how to compute it on a road network, and the network it uses, Sioux Falls, became the test on which implementations are measured. Version 0.7.1 of **Desire Lines** now assigns by equilibrium with the Frank-Wolfe algorithm, and I validated the result on that same network.

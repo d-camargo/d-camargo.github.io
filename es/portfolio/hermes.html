@@ -1,0 +1,124 @@
+---
+layout: default
+title: "Hermes: Una Arquitectura de Desarrollo Multiagente Guiada por Conversación"
+lang: es
+---
+<style>
+    .project-header {
+        padding-top: 120px;
+        padding-bottom: 40px;
+        text-align: center;
+    }
+    .project-content {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+    .project-content h2 {
+        margin-top: 30px;
+        margin-bottom: 15px;
+        color: var(--accent);
+        font-family: 'Cinzel', serif;
+    }
+    .project-content p {
+        margin-bottom: 15px;
+        line-height: 1.6;
+        text-align: justify;
+    }
+    .project-content ul {
+        margin-bottom: 20px;
+        padding-left: 20px;
+    }
+    .project-content li {
+        margin-bottom: 8px;
+    }
+    .tech-badge {
+        display: inline-block;
+        background: rgba(var(--accent-rgb, 200,160,100), 0.15);
+        color: var(--accent);
+        border: 1px solid var(--accent);
+        border-radius: 6px;
+        padding: 3px 10px;
+        font-size: 0.85rem;
+        margin: 3px 3px 3px 0;
+    }
+    .timeline-item {
+        border-left: 2px solid var(--accent);
+        padding-left: 1.2rem;
+        margin-bottom: 1.2rem;
+        position: relative;
+    }
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -6px;
+        top: 5px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+    }
+    .timeline-year {
+        font-size: 0.85rem;
+        color: var(--accent);
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+</style>
+
+<section class="project-header">
+    <div class="container">
+        <h1 class="section-title">Hermes</h1>
+        <p style="color: var(--text-muted); margin-top: 10px; font-size: 1.1rem;">Un sistema multiagente que coordina distintos motores de lenguaje para construir y mantener proyectos reales a partir de una conversación.</p>
+    </div>
+</section>
+
+<section class="project-details">
+    <div class="container">
+
+        <div class="project-image" style="text-align:center; margin-bottom: 2rem;">
+            <img src="{{ '/assets/images/portfolio/hermes.webp' | relative_url }}" alt="Diagrama sobre un fondo casi negro: un único nodo dorado en la parte superior conectado por líneas finas a tres bloques oscuros más pequeños, con una línea que vuelve desde un bloque hasta el nodo" style="max-width:800px; width:100%; border-radius:12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        </div>
+
+        <div class="project-content">
+
+            <h2>El Problema</h2>
+            <p>Mantener varios proyectos activos al mismo tiempo (complementos de QGIS, un sitio multilingüe, análisis de datos) obliga a alternar todo el día entre decidir qué hacer, implementarlo, revisar el resultado y publicarlo. Los modelos de lenguaje capaces de escribir código de producción cobran por token, y esa cuenta crece con el volumen de trabajo. El cuello de botella real está en decidir, ejecutar, revisar y pagar todo eso de una forma que se sostenga durante meses, más que en escribir código.</p>
+
+            <h2>La Solución</h2>
+            <p>Hermes es un sistema multiagente derivado del Hermes Agent de Nous Research, adaptado para funcionar las 24 horas en un VPS dedicado con Ubuntu 24.04. Toda la operación ocurre por Discord, incluso desde un teléfono, sin terminal abierta ni sesión de trabajo continua. Cada canal del servidor corresponde a un proyecto, y en todos se repite el mismo ciclo: conversación, plan, implementación, revisión y publicación.</p>
+
+            <h2>Decisiones de Arquitectura</h2>
+            <p><strong>Coordinación separada de la ejecución:</strong> un orquestador liviano lee la conversación y decide qué debe ocurrir, pero la implementación siempre va a un motor externo por suscripción, como Claude Code (Opus), Antigravity (Gemini) o Codex. El orquestador nunca escribe código por sí mismo: delega.</p>
+            <p><strong>El modelo fuerte planifica, el económico ejecuta:</strong> el razonamiento costoso (entender la solicitud, redactar el plan, revisar el resultado) queda con el modelo más capaz disponible. Cada paso del plan lo implementa un ejecutor más barato, y solo avanza cuando el modelo fuerte verificó lo que volvió.</p>
+            <p><strong>Un motor de enrutamiento propio, según la dificultad:</strong> un motor en Python lee el plan y envía cada paso al ejecutor que corresponde a su complejidad, distinguiendo las tareas mecánicas de las que exigen razonamiento. Cuando un proveedor agota su cuota, el motor pasa a otro sin interrumpir el trabajo en curso.</p>
+            <p><strong>Costo dividido en dos bolsas:</strong> solo la coordinación, la parte que decide y revisa, gasta créditos facturados por token. La ejecución corre con suscripciones mensuales ya pagadas de los motores de programación, lo que deja el costo marginal de cada tarea ejecutada cerca de cero. Esa división fue una decisión financiera deliberada, y el comportamiento de cada motor (costo, cuota, calidad) se mide y se revisa con el tiempo.</p>
+            <p><strong>Aprobación humana al inicio, revisión automatizada al final:</strong> ningún plan se ejecuta sin aprobación previa, y nada se publica sin una revisión automatizada del resultado. Los dos puntos de control mantienen al sistema fuera de la decisión autónoma, tanto sobre qué hacer como sobre qué llega a producción.</p>
+
+            <h2>Operación y Confiabilidad</h2>
+            <p>Hermes corre como un servicio persistente de systemd, con un temporizador aparte que audita su propio comportamiento cada semana. Toda la operación emite registros estructurados y notificaciones, y cada línea de código del sistema está versionada en git. La publicación de este sitio, por ejemplo, la automatiza GitHub Actions desde el momento en que se envía un cambio aprobado. La evolución del sistema queda documentada: cada decisión de arquitectura se registra con su fecha, y el comportamiento de los modelos en uso (costo, cuota, calidad de las respuestas) se mide de forma empírica en lugar de suponerse.</p>
+
+            <h2>Stack Tecnológico</h2>
+            <p>
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">Arquitectura Multiagente</span>
+                <span class="tech-badge">Orquestación de LLM</span>
+                <span class="tech-badge">Ingeniería de Prompts</span>
+                <span class="tech-badge">Claude Code (Opus)</span>
+                <span class="tech-badge">Gemini</span>
+                <span class="tech-badge">Codex</span>
+                <span class="tech-badge">Discord API</span>
+                <span class="tech-badge">Linux / Ubuntu Server</span>
+                <span class="tech-badge">systemd</span>
+                <span class="tech-badge">Git</span>
+                <span class="tech-badge">GitHub Actions</span>
+                <span class="tech-badge">QGIS / PyQGIS</span>
+            </p>
+
+            <h2>Impacto</h2>
+            <p>El resultado se puede comprobar en tres frentes. Hermes desarrolla y mantiene los complementos de QGIS publicados (GisBR, Desire Lines y SIG-Bus), mantiene en funcionamiento este sitio (las entradas del blog en portugués e inglés, y esta misma página del portafolio) y ejecuta análisis de datos, todo impulsado por conversación. El arreglo muestra lo que hace falta para diseñar sistemas que coordinan varios modelos de lenguaje con el costo bajo control, roles claros entre planificación y ejecución, y supervisión humana en los puntos que importan.</p>
+
+        </div>
+    </div>
+</section>

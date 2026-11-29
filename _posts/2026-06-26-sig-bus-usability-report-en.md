@@ -2,7 +2,7 @@
 layout: post
 title: "SIG-Bus: from the interface to the PDF report"
 lang: en
-translation: "/2026/06/26/sig-bus-usabilidade-relatorio.html"
+ref: sig-bus-usabilidade-relatorio
 permalink: /en/2026/06/26/sig-bus-usability-report.html
 category: "Transport Engineering"
 image: /assets/images/posts/sigbus01/1.png

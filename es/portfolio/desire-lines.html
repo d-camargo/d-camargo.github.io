@@ -1,0 +1,103 @@
+---
+layout: default
+title: "Complemento QGIS: Desire Lines"
+lang: es
+---
+<style>
+    .project-header {
+        padding-top: 120px;
+        padding-bottom: 40px;
+        text-align: center;
+    }
+    .project-image img {
+        width: 100%;
+        max-width: 800px;
+        border-radius: 12px;
+        margin: 0 auto;
+        display: block;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .project-content {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+    .project-content h2 {
+        margin-top: 30px;
+        margin-bottom: 15px;
+        color: var(--accent);
+        font-family: 'Cinzel', serif;
+    }
+    .project-content p {
+        margin-bottom: 15px;
+        line-height: 1.6;
+    }
+    .project-content ul {
+        margin-bottom: 20px;
+        padding-left: 20px;
+    }
+    .project-content li {
+        margin-bottom: 8px;
+    }
+    .project-links {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 3rem;
+        flex-wrap: wrap;
+    }
+</style>
+
+<section class="project-header">
+    <div class="container">
+        <h1 class="section-title">Complemento QGIS: Desire Lines</h1>
+        <p style="color: var(--text-muted); margin-top: 10px; font-size: 1.1rem;">Facilitando la creación de mapas de flujo para Ingeniería de Transporte.</p>
+    </div>
+</section>
+
+<section class="project-details">
+    <div class="container">
+        <div class="project-image">
+            <img src="{{ '/assets/images/portfolio/desire_lines.webp' | relative_url }}" alt="Mapa de flujo - Desire Lines">
+        </div>
+
+        <div class="project-content">
+            <h2>El problema</h2>
+            <p>En las clases de geoprocesamiento de la carrera de Ingeniería de Transporte, había una gran dificultad para usar software SIG, ya que QGIS no es exclusivo del área de transporte. Algunas herramientas de flujo existentes simplemente no funcionaban o exigían versiones antiguas del software.</p>
+            <p>Durante un tiempo, enseñé a crear mapas de flujo programando en SQL directamente en QGIS. Sin embargo, al tratarse de una asignatura del 3.er semestre, los estudiantes enfrentaban una barrera técnica grande. Como no todos dominan el código, incluso colegas y profesionales del área terminaban pidiendo ayuda para resolver este problema analítico común (hay incluso videos sobre el enfoque con SQL en el canal de mi proyecto académico, <a href="https://www.youtube.com/@MobilizaCEFETMG" target="_blank" style="color: var(--accent);">Mobiliza CEFETMG</a>).</p>
+
+            <h2>La solución</h2>
+            <p>Ante las dificultades para aplicar el concepto de mapa de flujo en QGIS de forma nativa y accesible, decidí desarrollar una herramienta dedicada. El desarrollo fue acompañado de publicaciones en Medium para documentar el proceso y ayudar a la comunidad:</p>
+            <ul>
+                <li><strong>16 de septiembre de 2024:</strong> Publicación del primer artículo, que introduce el tema: <a href="https://medium.com/@eng.diegocamargo/voc%C3%AA-sabe-o-que-%C3%A9-uma-matriz-o-d-7b66a922018d" target="_blank" style="color: var(--accent);">¿Sabes qué es una matriz O-D?</a> (en portugués)</li>
+                <li><strong>26 de septiembre de 2024:</strong> El proyecto quedó totalmente funcional, con la publicación que detalla su uso: <a href="https://medium.com/@eng.diegocamargo/mapa-de-fluxo-no-qgis-com-desirelines-49591953c173" target="_blank" style="color: var(--accent);">Mapa de flujo en QGIS con DesireLines</a> (en portugués). Al inicio, la distribución se hacía manualmente mediante un archivo .ZIP.</li>
+                <li><strong>21 de mayo de 2026:</strong> El complemento fue aprobado oficialmente e incluido en el repositorio oficial de QGIS, lo que facilita la instalación directa desde el programa.</li>
+                <li><strong>Junio de 2026:</strong> Versión 0.2.0, con asignación de flujo de tipo Todo o Nada (AoN) sobre una red construida mediante triangulación de Delaunay entre los centroides de las zonas. Detalles en el artículo <a href="{{ '/es/2026/06/03/desire-lines-aon-delaunay-qgis.html' | relative_url }}" style="color: var(--accent);">Desire Lines 0.2.0: asignación AoN sobre redes de Delaunay</a>.</li>
+                <li><strong>Julio de 2026:</strong> Versión 0.3.2, con la interfaz traducida al portugués y compatibilidad con QGIS 4.x (Qt6), manteniendo el soporte para QGIS 3.x en el mismo paquete.</li>
+                <li><strong>Septiembre de 2026:</strong> Versiones 0.4.0 y 0.5.0, con asignación de tránsito en carreteras sobre la red oficial (DNIT/SNV y DER estatales) descargada con el complemento <a href="{{ '/es/portfolio/gisbr.html' | relative_url }}" style="color: var(--accent);">GisBR</a>. La capacidad de cada sentido se calcula con los procedimientos del HCM (6.ª edición), y la asignación puede ser Todo o Nada o por equilibrio (MSA con función BPR). En la 0.5.0, la herramienta pasó a un panel acoplable.</li>
+            </ul>
+            <p>El complemento <strong>Desire Lines</strong> se creó para automatizar y democratizar la generación de mapas de deseo (líneas rectas que conectan orígenes con destinos). Este tipo de visualización es una etapa esencial para la ingeniería de tránsito, el análisis de movilidad urbana y la planificación estratégica de redes de transporte público.</p>
+
+            <h2>Tecnologías utilizadas</h2>
+            <ul>
+                <li><strong>Python</strong> para el desarrollo de la lógica central.</li>
+                <li><strong>PyQGIS (API de QGIS)</strong> para la integración de la interfaz gráfica y el procesamiento de entidades espaciales.</li>
+                <li><strong>Metodología analítica</strong> basada en conceptos de Ingeniería de Transporte (matrices origen-destino).</li>
+                <li><strong>Metodología HCM (Highway Capacity Manual, 6.ª edición)</strong> para calcular la capacidad por sentido en carreteras de dos carriles (cap. 15) y de carriles múltiples (cap. 12), base de la asignación en carreteras.</li>
+            </ul>
+
+            <h2>Próximos pasos</h2>
+            <p>El desarrollo del complemento es continuo. Las próximas mejoras previstas son:</p>
+            <ul>
+                <li><strong>1. Crear un estilo visual integrado:</strong> Permitir que el usuario aplique y configure el estilo de las líneas (colores, grosor según la demanda) directamente desde la interfaz del complemento.</li>
+                <li><strong>2. Filtro de carga:</strong> Desarrollar una función para filtrar y resaltar automáticamente las rutas con mayores volúmenes de tránsito, lo que facilita la lectura de mapas densos.</li>
+            </ul>
+
+            <div class="project-links">
+                <a href="https://plugins.qgis.org/plugins/desire_lines/#plugin-details" target="_blank" class="btn primary-btn"><i class="fas fa-external-link-alt"></i> Repositorio oficial de QGIS</a>
+                <a href="https://github.com/d-camargo/desire_lines" target="_blank" class="btn secondary-btn"><i class="fab fa-github"></i> Código fuente (GitHub)</a>
+                <a href="https://desirelines.dcamargo.com.br/" target="_blank" class="btn secondary-btn"><i class="fas fa-book"></i> Documentación</a>
+            </div>
+        </div>
+    </div>
+</section>
