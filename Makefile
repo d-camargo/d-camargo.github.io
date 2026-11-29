@@ -10,12 +10,16 @@
 # `jekyll build` sai != 0 em erro de Liquid, frontmatter invalido ou include
 # ausente, entao ele e o gate honesto deste projeto.
 
-.PHONY: test build content serve
+.PHONY: test build content serve unit
 
-# Duas verificacoes independentes: o build pega template quebrado, o
-# check-content pega texto fora das regras da casa e frontmatter incompleto.
-# `content` roda primeiro por ser instantaneo — falha rapido antes do container.
-test: content build
+# Tres verificacoes independentes: o build pega template quebrado, o
+# check-content pega texto fora das regras da casa e frontmatter incompleto,
+# e o unit roda testes unitarios (ex: indexnow).
+# `content` e `unit` rodam primeiro por serem instantaneos — falham rapido antes do container.
+test: content unit build
+
+unit:
+	python3 -m unittest discover -s bin -p 'test_*.py'
 
 content:
 	bin/check-content.py

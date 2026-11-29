@@ -17,11 +17,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 # Build only, output to _site/
 ./serve.sh --build
 
-# Verification gate — content lint + build, via the target the Hermes engine looks for
+# Verification gate — content lint + unit tests + build, via the target the Hermes engine looks for
 make test
 
 # Content lint alone (instant, no container)
 bin/check-content.py
+
+# Test IndexNow locally (dry-run)
+bin/indexnow.py manifest --site _site --out /tmp/m.json && bin/indexnow.py submit --manifest /tmp/m.json --site _site --dry-run
 
 # Generate a post cover image (see Images below)
 bin/gen-post-image.py --slug <slug> --prompt "<subject>" [--n 3]
@@ -31,7 +34,7 @@ bin/add-post-images.py --slug <set> --from-cache <n>   # or 1=<file> 2=<file> ..
 bin/add-post-images.py --slug <set> --apply _posts/<post>.md
 ```
 
-`make test` is the project's verification gate, and it runs two independent checks:
+`make test` is the project's verification gate, and it runs three independent checks:
 
 - **`bin/check-content.py`** turns the mechanical half of the `site-content` skill into a
   real check: em dashes in body text (the rule is zero), forbidden binary structures
@@ -52,6 +55,8 @@ bin/add-post-images.py --slug <set> --apply _posts/<post>.md
   sequence. Note that post grouping across languages is checked strictly through `ref:`,
   **not** filename or slug — several pairs use translated slugs (`oficial`/`official`,
   `demanda`/`demand`), so slug identity across languages is not reliable.
+- **`unit`** (`python3 -m unittest discover -s bin -p 'test_*.py'`), which runs the unit
+  tests for `bin/indexnow.py`.
 - **`jekyll build`**, which exits non-zero on a Liquid error, invalid frontmatter or a
   missing include.
 
@@ -73,6 +78,8 @@ then browse to `http://localhost:4000`. Port 35729 carries live reload.
 `_config.yml` has an `exclude:` list keeping repo working files (`CLAUDE.md`, `GEMINI.md`, `AGENTS.md`, `Skills/`, `bin/`, `serve.sh`, `Makefile`, the Gemfiles) out of the published site — anything added at the repo root that is not site content must be added there too.
 
 Deployment is fully automatic: pushing to the `gh-pages` branch triggers the GitHub Actions workflow (`.github/workflows/deploy-pages.yml`), which builds and deploys to GitHub Pages at `dcamargo.com.br`. **A push is a publication** — there is no staging step between `gh-pages` and the live professional site. Build clean (`make test`) before pushing.
+
+**IndexNow**: The workflow includes an `indexnow` job that runs after `deploy` (`continue-on-error: true`, so an IndexNow issue never fails or breaks deployment) to immediately notify search engines supporting the IndexNow protocol (Bing, Yandex, Naver, Seznam) of newly added or modified URLs. The protocol verification key is located at the repository root (`<chave>.txt`, e.g. `de87788b09e56a1483e8a3c7bc60a76b.txt`); it is public by protocol design, not a secret, and must not be renamed or deleted. To avoid resubmitting unchanged pages, a manifest of URL hashes is persisted across workflow runs via `actions/cache` (`.indexnow/manifest.json`), saved only after a successful submission (HTTP 200 or 202). Unused caches expire after 7 days in GitHub Actions, which naturally triggers a full resubmission. A full resubmission can also be forced manually via `workflow_dispatch` with `reenvio_total: true`, or by deleting the `indexnow-manifest-*` caches in GitHub Actions. The Jekyll build was measured 100% deterministic on 2026-11-29; if any future template introduces content that varies on every build (`site.time`, etc.), it must be handled with stripping rules in `NORMALIZA` inside `bin/indexnow.py`. Note that Google does not participate in IndexNow; search indexing for Google continues via `sitemap.xml`.
 
 ## Two ways this repo gets worked on
 

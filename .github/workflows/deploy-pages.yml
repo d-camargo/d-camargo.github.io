@@ -16,6 +16,12 @@ on:
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
+    inputs:
+      reenvio_total:
+        description: "Reenviar todas as URLs ao IndexNow"
+        required: false
+        type: boolean
+        default: false
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
@@ -50,6 +56,16 @@ jobs:
         run: bundle exec jekyll build
         env:
           JEKYLL_ENV: production
+      - name: Manifesto IndexNow
+        continue-on-error: true
+        run: python3 bin/indexnow.py manifest --site _site --out "$RUNNER_TEMP/indexnow-manifest.json"
+      - name: Upload manifesto IndexNow
+        uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-manifest
+          path: ${{ runner.temp }}/indexnow-manifest.json
+          if-no-files-found: ignore
+          retention-days: 1
       - name: Upload artifact
         # Automatically uploads an artifact from the './_site' directory by default
         uses: actions/upload-pages-artifact@v3
@@ -65,3 +81,38 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # IndexNow notification job
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    continue-on-error: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Download manifesto IndexNow
+        uses: actions/download-artifact@v4
+        with:
+          name: indexnow-manifest
+          path: novo
+      - name: Restaurar cache do manifesto
+        uses: actions/cache/restore@v4
+        with:
+          path: .indexnow/manifest.json
+          key: indexnow-manifest-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-manifest-
+      - name: Envio IndexNow
+        id: envio
+        continue-on-error: true
+        run: python3 bin/indexnow.py submit --site . --manifest novo/indexnow-manifest.json --previous .indexnow/manifest.json ${{ inputs.reenvio_total && '--all' || '' }}
+      - name: Preparar manifesto para cache
+        if: steps.envio.outcome == 'success'
+        run: mkdir -p .indexnow && cp novo/indexnow-manifest.json .indexnow/manifest.json
+      - name: Salvar cache do manifesto
+        if: steps.envio.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow/manifest.json
+          key: indexnow-manifest-${{ github.run_id }}-${{ github.run_attempt }}
