@@ -1,0 +1,142 @@
+---
+layout: default
+title: "作品集"
+description: "Diego Camargo作品集：QGIS插件（Desire Lines、GisBR、Logis、QGC4QGIS）、公共交通SIG-Bus、Hermes以及EPTNM教务管理。"
+lang: zh
+---
+<style>
+    .page-header {
+        padding-top: 120px;
+        padding-bottom: 40px;
+        text-align: center;
+    }
+    
+    .portfolio-extended-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-bottom: 4rem;
+    }
+    
+    .portfolio-item {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        aspect-ratio: 4/3;
+        cursor: pointer;
+    }
+
+    .portfolio-bg {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background-size: cover;
+        background-position: center;
+        transition: transform 0.6s ease;
+    }
+
+    .portfolio-item:hover .portfolio-bg {
+        transform: scale(1.1);
+    }
+
+    .portfolio-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: 1.5rem;
+        background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+        z-index: 2;
+    }
+
+    .portfolio-content h3 {
+        font-family: 'Cinzel', serif;
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .portfolio-category {
+        font-size: 0.9rem;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+</style>
+
+<section class="page-header">
+    <div class="container">
+        <h1 class="section-title">项目作品集</h1>
+        <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">
+            以下是我在土木工程、技术与交通出行领域完成的部分项目、研究与工作。
+        </p>
+    </div>
+</section>
+
+<section class="portfolio-content-section">
+    <div class="container">
+        <div class="portfolio-extended-grid">
+            <a href="{{ '/zh/portfolio/hermes.html' | relative_url }}" style="text-decoration: none; color: inherit; display: block;">
+                <div class="portfolio-item">
+                    <div class="portfolio-bg" style="background-image: url('{{ '/assets/images/portfolio/hermes.webp' | relative_url }}');"></div>
+                    <div class="portfolio-content">
+                        <h3>Hermes</h3>
+                        <span class="portfolio-category">人工智能 / 系统架构</span>
+                    </div>
+                </div>
+            </a>
+            <a href="{{ '/zh/portfolio/desire-lines.html' | relative_url }}" style="text-decoration: none; color: inherit; display: block;">
+                <div class="portfolio-item">
+                    <div class="portfolio-bg" style="background-image: url('{{ '/assets/images/portfolio/desire_lines.webp' | relative_url }}');"></div>
+                    <div class="portfolio-content">
+                        <h3>QGIS插件：Desire Lines</h3>
+                        <span class="portfolio-category">GIS / 开发</span>
+                    </div>
+                </div>
+            </a>
+            <a href="{{ '/zh/portfolio/sig-bus.html' | relative_url }}" style="text-decoration: none; color: inherit; display: block;">
+                <div class="portfolio-item">
+                    <div class="portfolio-bg" style="background-image: url('{{ '/assets/images/portfolio/sig_bus.png' | relative_url }}');"></div>
+                    <div class="portfolio-content">
+                        <h3>SIG-Bus</h3>
+                        <span class="portfolio-category">GIS / 交通运输</span>
+                    </div>
+                </div>
+            </a>
+            <a href="{{ '/zh/portfolio/gisbr.html' | relative_url }}" style="text-decoration: none; color: inherit; display: block;">
+                <div class="portfolio-item">
+                    <div class="portfolio-bg" style="background-image: url('{{ '/assets/images/posts/gisbr-cover.webp' | relative_url }}');"></div>
+                    <div class="portfolio-content">
+                        <h3>QGIS插件：GisBR</h3>
+                        <span class="portfolio-category">GIS / 地理信息处理</span>
+                    </div>
+                </div>
+            </a>
+            <a href="{{ '/zh/portfolio/logis.html' | relative_url }}" style="text-decoration: none; color: inherit; display: block;">
+                <div class="portfolio-item">
+                    <div class="portfolio-bg" style="background-image: url('{{ '/assets/images/portfolio/logis.webp' | relative_url }}');"></div>
+                    <div class="portfolio-content">
+                        <h3>QGIS插件：Logis</h3>
+                        <span class="portfolio-category">GIS / 物流</span>
+                    </div>
+                </div>
+            </a>
+            <a href="{{ '/zh/portfolio/qgc4qgis.html' | relative_url }}" style="text-decoration: none; color: inherit; display: block;">
+                <div class="portfolio-item">
+                    <div class="portfolio-bg" style="background-image: url('{{ '/assets/images/portfolio/qgc4qgis.webp' | relative_url }}');"></div>
+                    <div class="portfolio-content">
+                        <h3>QGIS插件：QGC4QGIS</h3>
+                        <span class="portfolio-category">GIS / 摄影测量</span>
+                    </div>
+                </div>
+            </a>
+            <a href="{{ '/zh/portfolio/gestao-academica-eptnm.html' | relative_url }}" style="text-decoration: none; color: inherit; display: block;">
+                <div class="portfolio-item">
+                    <div class="portfolio-bg" style="background-image: url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?q=80&w=800&auto=format&fit=crop');"></div>
+                    <div class="portfolio-content">
+                        <h3>EPTNM教务管理</h3>
+                        <span class="portfolio-category">教育 / 开发</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>

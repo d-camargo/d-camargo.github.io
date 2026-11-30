@@ -1,6 +1,7 @@
 pt:
   html_lang: "pt-BR"
   hreflang: "pt-BR"
+  og_locale: "pt_BR"
   label: "PT"
   name: "Português"
   prefix: ""
@@ -43,6 +44,7 @@ pt:
 en:
   html_lang: "en"
   hreflang: "en"
+  og_locale: "en_US"
   label: "EN"
   name: "English"
   prefix: "/en"
@@ -85,6 +87,7 @@ en:
 es:
   html_lang: "es"
   hreflang: "es"
+  og_locale: "es_LA"
   label: "ES"
   name: "Español"
   prefix: "/es"
@@ -127,6 +130,7 @@ es:
 fr:
   html_lang: "fr"
   hreflang: "fr"
+  og_locale: "fr_FR"
   label: "FR"
   name: "Français"
   prefix: "/fr"
@@ -165,3 +169,46 @@ fr:
     - "octobre"
     - "novembre"
     - "décembre"
+
+zh:
+  html_lang: "zh-CN"
+  hreflang: "zh-CN"
+  og_locale: "zh_CN"
+  label: "中文"
+  name: "简体中文"
+  prefix: "/zh"
+  home: "/zh/"
+  blog_url: "/zh/blog/index.html"
+  nav:
+    about: "关于"
+    resume: "简历"
+    portfolio: "作品集"
+    blog: "博客"
+  footer:
+    rights: "版权所有。"
+    top: "返回顶部"
+  post:
+    back: "返回博客"
+    date_format: "%Y年%-m月%-d日"
+  blog:
+    title: "博客最新文章"
+    subtitle: "分享工程与技术方面的知识、教程与思考。"
+    all: "全部"
+    read: "阅读全文"
+    none: "博客暂无文章。"
+    none_cat: "该分类下暂无文章。"
+    default_cat: "综合"
+  date_format: "%Y年%-m月%-d日"
+  months:
+    - "1月"
+    - "2月"
+    - "3月"
+    - "4月"
+    - "5月"
+    - "6月"
+    - "7月"
+    - "8月"
+    - "9月"
+    - "10月"
+    - "11月"
+    - "12月"

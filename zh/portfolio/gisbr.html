@@ -1,0 +1,173 @@
+---
+layout: default
+title: "GisBR：巴西官方空间数据的QGIS插件"
+description: "QGIS插件，无需编写代码即可下载巴西IBGE行政边界、人口普查数据和OpenStreetMap路网，用于空间分析与市级现状诊断。"
+lang: zh
+---
+<style>
+    .project-header {
+        padding-top: 120px;
+        padding-bottom: 40px;
+        text-align: center;
+    }
+    .project-content {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+    .project-content h2 {
+        margin-top: 30px;
+        margin-bottom: 15px;
+        color: var(--accent);
+        font-family: 'Cinzel', serif;
+    }
+    .project-content p {
+        margin-bottom: 15px;
+        line-height: 1.6;
+        text-align: justify;
+    }
+    .project-content ul {
+        margin-bottom: 20px;
+        padding-left: 20px;
+    }
+    .project-content li {
+        margin-bottom: 8px;
+    }
+    .project-links {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 3rem;
+        flex-wrap: wrap;
+    }
+    .tech-badge {
+        display: inline-block;
+        background: rgba(var(--accent-rgb, 200,160,100), 0.15);
+        color: var(--accent);
+        border: 1px solid var(--accent);
+        border-radius: 6px;
+        padding: 3px 10px;
+        font-size: 0.85rem;
+        margin: 3px 3px 3px 0;
+    }
+    .timeline-item {
+        border-left: 2px solid var(--accent);
+        padding-left: 1.2rem;
+        margin-bottom: 1.2rem;
+        position: relative;
+    }
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -6px;
+        top: 5px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+    }
+    .timeline-year {
+        font-size: 0.85rem;
+        color: var(--accent);
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+</style>
+
+<section class="project-header">
+    <div class="container">
+        <h1 class="section-title">GisBR</h1>
+        <p style="color: var(--text-muted); margin-top: 10px; font-size: 1.1rem;">一款QGIS插件，将巴西官方空间数据集直接接入处理工具箱。</p>
+    </div>
+</section>
+
+<section class="project-details">
+    <div class="container">
+
+        <div class="project-image" style="text-align:center; margin-bottom: 2rem;">
+            <img src="{{ '/assets/images/posts/gisbr-cover.webp' | relative_url }}" alt="GisBR插件图标" style="max-width:400px; width:100%; border-radius:12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        </div>
+
+        <div class="project-content">
+
+            <h2>问题</h2>
+            <p>在巴西做空间分析的人都熟悉这套流程：要制作一张市级地图，得先浏览IBGE的FTP服务器，找到对应年份的边界文件，下载压缩包并解压，最后才能载入QGIS。IPEA开发的<strong>geobr</strong>包为R和Python用户出色地解决了这个问题，一次函数调用即可得到可直接使用的图层，但大多数直接使用QGIS、不写代码的GIS从业者却被排除在外。</p>
+            <p>为编制总体规划（Plano Diretor）而对一个市进行现状诊断时也是如此：收集官方的交通、卫生、人口和环境数据集，意味着要手动查询几十个不同的WFS服务器、ArcGIS REST端点和下载门户，每个来源的格式和参考系统都不一样。</p>
+
+            <h2>解决方案：项目演进</h2>
+            <div class="timeline-item">
+                <div class="timeline-year">v0.2.0：实验版本</div>
+                <p style="margin-bottom:0">通过QGIS官方插件仓库审核。geobr中的每一种地理范围都成为一个处理算法，共55个，涵盖行政边界、人口普查数据、城市与都市区、环境主题，以及卫生、教育等行业数据，另有<code>join_censo</code>算法，用于将普查区与censobr的人口统计表连接。设计决策：零外部依赖，只使用QGIS/Qt原生API和Python标准库。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">v0.3.2：OSM路网</div>
+                <p style="margin-bottom:0">通过Overpass API直接从OpenStreetMap下载任意市的路网，以链接和节点的形式组织，带有最基本的拓扑，其逻辑与亚利桑那州立大学Xuesong Zhou教授的<a href="https://github.com/jiawlu/OSM2GMNS" target="_blank" style="color: var(--accent);">osm2gmns</a>相同，只是在QGIS内部实现。同时修复了一个从未应用于Overpass请求的超时参数。这是首个不再带“实验”标签的发布版本。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">v0.4.0 / v0.4.1：兼容QGIS 4.x</div>
+                <p style="margin-bottom:0">明确支持QGIS 4.x，并修复了PyQt6枚举作用域的一个缺陷，该缺陷曾导致市级目录和Overpass路网错误检查失效。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">v0.4.3：统一的SSL证书</div>
+                <p style="margin-bottom:0">此前仅限于IPEA下载器的SSL证书支持被整合进单一模块（<code>core/ssl_support.py</code>），并扩展到插件中的所有连接器，包括WFS、ArcGIS REST、Overpass和卫星底图，解决了全新安装的Windows/OSGeo4W在查询SICAR、ANA/SNIRH、INDE、SGB和IBAMA等来源时出现的证书链失败问题。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">v0.5.0 / v0.6.0：新增联邦数据源</div>
+                <p style="margin-bottom:0">诊断功能的数据源目录新增了六个公共数据集：地质灾害风险区（SGB/CPRM）、采矿权（SIGMINE）、地下水井（SIAGAS）、IBGE的BC250和城市化区域图层，以及BDIA土壤、地质与植被数据集（v0.5.0）。随后的版本新增了SIGEF连接器，从手动下载的文件中读取经认证的土地地块，因为INCRA的导出服务需要登录gov.br（v0.6.0）。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">v0.7.0 / v0.8.0：OSM兴趣点与普查数据</div>
+                <p style="margin-bottom:0">v0.7.0新增OpenStreetMap兴趣点引擎，为城市轴线下载建筑、商业和站点类点位，并新增面向需求模型的GMNS导出算法。v0.8.0让诊断功能能够通过censobr将普查表直接附加到普查区图层上。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">v0.10.0：农业与畜牧业</div>
+                <p style="margin-bottom:0">诊断的第九个轴线“农业与畜牧业”，包含MapBiomas土地覆盖与土地利用数据，以及IBGE的农业数据（PAM和2017年农业普查）。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">v0.11.0 / v0.12.0：具备真实拓扑的路网</div>
+                <p style="margin-bottom:0">路网依据OpenStreetMap的真实拓扑重建：道路在共享节点处被拆分为弧段，车行路网与步行路网分别生成。新增一个图层，收集按严重程度分类的连通性问题（孤岛、断头路、单行陷阱），取代了v0.3.2中会丢失道路中段交叉口的最简拓扑。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">v1.0.0：都市区</div>
+                <p style="margin-bottom:0">首个1.0版本：诊断功能新增都市区模式，可对一个都市区内的所有市运行，而不再局限于单个市，覆盖IBGE目录中的84个都市区。</p>
+            </div>
+
+            <h2>主要功能</h2>
+
+            <p><strong>57个处理算法：</strong>每一种官方地理范围（国家、州、市、普查区、生物群系、保护区、原住民土地、贫民区、投票点等）都成为一个算法，可按年份、州/IBGE代码筛选，并可选简化几何。</p>
+
+            <p><strong>总体规划诊断：</strong>将按9个轴线组织的54个官方数据源，按市界裁剪后汇集到同一个GeoPackage中。</p>
+
+            <p><strong>都市区模式：</strong>对一个都市区内的每个市运行同样的诊断，覆盖IBGE目录中的84个都市区。</p>
+
+            <p><strong>OpenStreetMap路网：</strong>通过Overpass下载任意市的道路，依据OSM的真实拓扑构建，道路在共享节点处拆分为弧段。车行路网与步行路网分别生成，另有专门图层收集带严重程度的连通性问题（孤岛、断头路、单行陷阱），坐标系为SIRGAS 2000（EPSG:4674）。</p>
+
+            <p><strong>本地缓存与GitHub镜像：</strong>下载内容缓存在本地磁盘；如果IPEA的服务器宕机，插件会从GitHub镜像获取相同文件，不会打断工作流程。</p>
+
+            <p><strong>内置SSL证书：</strong>可识别IPEA、SICAR、ANA/SNIRH、INDE、SGB、IBAMA、Overpass和卫星底图的信任链，在不放宽任何安全检查的前提下，解决全新安装的Windows上出现的失败问题。</p>
+
+            <p><strong>零外部依赖：</strong>只依赖QGIS/Qt原生API和Python标准库，不使用geopandas、pandas或requests，避免与其他插件冲突，也降低了技术门槛较低的用户的安装障碍。</p>
+
+            <h2>技术栈</h2>
+            <p>
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">PyQGIS</span>
+                <span class="tech-badge">QGIS Processing Framework</span>
+                <span class="tech-badge">Overpass API</span>
+                <span class="tech-badge">GeoPackage / SQLite</span>
+                <span class="tech-badge">Parquet / GDAL</span>
+            </p>
+
+            <h2>影响</h2>
+            <p>GisBR为所有使用QGIS的人省去了手动搜索、下载和转换的步骤，涵盖数十种行政、普查、环境和行业地理范围，以及OpenStreetMap路网，而且无需任何编程知识。该插件还能为总体规划的编制与修订运行市级诊断，既可针对单个市，也可针对整个都市区，并将已按区域边界裁剪的官方数据集汇集到同一个GeoPackage中。</p>
+
+            <div class="project-links">
+                <a href="https://plugins.qgis.org/plugins/gisbr/" target="_blank" class="btn primary-btn"><i class="fas fa-external-link-alt"></i> QGIS官方仓库</a>
+                <a href="https://github.com/d-camargo/gisbr" target="_blank" class="btn secondary-btn"><i class="fab fa-github"></i>源代码（GitHub）</a>
+                <a href="https://gisbr.dcamargo.com.br/" target="_blank" class="btn secondary-btn"><i class="fas fa-book"></i>文档</a>
+            </div>
+
+        </div>
+    </div>
+</section>

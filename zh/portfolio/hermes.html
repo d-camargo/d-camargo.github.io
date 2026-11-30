@@ -1,0 +1,125 @@
+---
+layout: default
+title: "Hermes：由对话驱动的多智能体开发架构"
+description: "基于Discord的多智能体系统，由一个强模型统筹各订阅制编码引擎，负责软件项目的规划、实现、评审与发布。"
+lang: zh
+---
+<style>
+    .project-header {
+        padding-top: 120px;
+        padding-bottom: 40px;
+        text-align: center;
+    }
+    .project-content {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+    .project-content h2 {
+        margin-top: 30px;
+        margin-bottom: 15px;
+        color: var(--accent);
+        font-family: 'Cinzel', serif;
+    }
+    .project-content p {
+        margin-bottom: 15px;
+        line-height: 1.6;
+        text-align: justify;
+    }
+    .project-content ul {
+        margin-bottom: 20px;
+        padding-left: 20px;
+    }
+    .project-content li {
+        margin-bottom: 8px;
+    }
+    .tech-badge {
+        display: inline-block;
+        background: rgba(var(--accent-rgb, 200,160,100), 0.15);
+        color: var(--accent);
+        border: 1px solid var(--accent);
+        border-radius: 6px;
+        padding: 3px 10px;
+        font-size: 0.85rem;
+        margin: 3px 3px 3px 0;
+    }
+    .timeline-item {
+        border-left: 2px solid var(--accent);
+        padding-left: 1.2rem;
+        margin-bottom: 1.2rem;
+        position: relative;
+    }
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -6px;
+        top: 5px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+    }
+    .timeline-year {
+        font-size: 0.85rem;
+        color: var(--accent);
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+</style>
+
+<section class="project-header">
+    <div class="container">
+        <h1 class="section-title">Hermes</h1>
+        <p style="color: var(--text-muted); margin-top: 10px; font-size: 1.1rem;">一个多智能体系统，协调不同的语言引擎，通过对话构建并维护真实项目。</p>
+    </div>
+</section>
+
+<section class="project-details">
+    <div class="container">
+
+        <div class="project-image" style="text-align:center; margin-bottom: 2rem;">
+            <img src="{{ '/assets/images/portfolio/hermes.webp' | relative_url }}" alt="近乎纯黑背景上的示意图：顶部一个金色节点，通过细线连接到三个较小的深色方块，其中一条线从一个方块返回上方的节点" style="max-width:800px; width:100%; border-radius:12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        </div>
+
+        <div class="project-content">
+
+            <h2>问题</h2>
+            <p>同时维护多个项目（QGIS插件、双语网站、数据分析），意味着一整天都在决定做什么、实现、检查结果和发布之间来回切换。足以编写生产级代码的语言模型按token计费，账单随工作量增长。真正的瓶颈不是写代码，而是如何以经得起数月考验的方式，完成决策、执行、检查并为这一切付费。</p>
+
+            <h2>解决方案</h2>
+            <p>Hermes是一个源自Nous Research的Hermes Agent的多智能体系统，经改造后在一台专用的Ubuntu 24.04 VPS上全天候运行。整个操作都通过Discord进行，用手机也可以，无需打开终端，也不需要持续的工作会话。服务器上的每个频道对应一个项目，每个频道里重复同一个循环：对话、计划、实现、评审与发布。</p>
+
+            <h2>架构决策</h2>
+            <p><strong>协调与执行分离：</strong>一个轻量的编排器读取对话并决定需要做什么，但实现工作始终交给外部的订阅制引擎，例如Claude Code（Opus）、Antigravity（Gemini）或Codex。编排器自己从不写代码，只负责委派。</p>
+            <p><strong>强模型负责规划，廉价模型负责执行：</strong>代价高昂的推理（理解需求、起草计划、评审结果）交给当前最强的模型。计划中的每一步由成本更低的执行者实现，只有在强模型检查过返回的内容之后，才会继续往下走。</p>
+            <p><strong>按难度路由的自研引擎：</strong>一个Python引擎读取计划，并把每一步发送给与其复杂度相匹配的执行者，区分机械性任务与需要推理的任务。当某个服务商的额度用尽时，引擎会切换到另一个，不会打断正在进行的工作。</p>
+            <p><strong>成本分为两个部分：</strong>只有协调部分，即负责决策与评审的环节，才消耗按token计费的额度。执行则运行在已为编码引擎支付的月度订阅上，使每个已执行任务的边际成本接近于零。这种划分是经过深思熟虑的财务决策，每个引擎的表现（成本、额度、质量）都会被测量，并随时间重新评估。</p>
+            <p><strong>开头由人工批准，结尾由自动评审：</strong>任何计划未经批准都不会运行，任何结果未经自动评审都不会发布。这两个检查点使系统无法自主决定做什么，也无法自主决定什么内容进入生产环境。</p>
+
+            <h2>运维与可靠性</h2>
+            <p>Hermes作为常驻的systemd服务运行，另有一个独立的定时器每周审计其自身行为。整个运行过程会输出结构化日志和通知，系统的每一行代码都在git中做版本管理。例如，本网站的发布在已批准的更改被推送之后，由GitHub Actions自动完成。系统的演进始终有文档记录：每个架构决策都标注日期，所用模型的表现（成本、额度、回答质量）以实测为准，而不是凭假设。</p>
+
+            <h2>技术栈</h2>
+            <p>
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">Multi-Agent Architecture</span>
+                <span class="tech-badge">LLM Orchestration</span>
+                <span class="tech-badge">Prompt Engineering</span>
+                <span class="tech-badge">Claude Code (Opus)</span>
+                <span class="tech-badge">Gemini</span>
+                <span class="tech-badge">Codex</span>
+                <span class="tech-badge">Discord API</span>
+                <span class="tech-badge">Linux / Ubuntu Server</span>
+                <span class="tech-badge">systemd</span>
+                <span class="tech-badge">Git</span>
+                <span class="tech-badge">GitHub Actions</span>
+                <span class="tech-badge">QGIS / PyQGIS</span>
+            </p>
+
+            <h2>影响</h2>
+            <p>成果可以从三个方面检验。Hermes开发并维护已发布的QGIS插件（GisBR、Desire Lines和SIG-Bus），保持本网站的运转（葡萄牙语、英语、西班牙语和法语的博客文章，以及这个作品集页面本身），并执行数据分析，这一切都由对话驱动。这套安排展示了设计协调多个语言模型的系统所需要的要素：成本可控、规划与执行的角色分明，并在关键环节保留人工监督。</p>
+
+        </div>
+    </div>
+</section>

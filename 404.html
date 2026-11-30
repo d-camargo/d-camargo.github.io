@@ -30,7 +30,7 @@ sitemap: false
     }
     .error-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
         gap: 1.5rem;
         margin-top: 1rem;
     }
@@ -109,6 +109,14 @@ sitemap: false
                     <a href="{{ '/fr/' | relative_url }}" class="error-link">Accueil</a>
                     <span class="link-sep">/</span>
                     <a href="{{ '/fr/blog/' | relative_url }}" class="error-link">Blog</a>
+                </div>
+            </div>
+            <div class="error-lang-block">
+                <p class="error-message">页面未找到。</p>
+                <div class="error-links">
+                    <a href="{{ '/zh/' | relative_url }}" class="error-link">首页</a>
+                    <span class="link-sep">/</span>
+                    <a href="{{ '/zh/blog/' | relative_url }}" class="error-link">博客</a>
                 </div>
             </div>
         </div>

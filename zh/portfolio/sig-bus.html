@@ -1,0 +1,172 @@
+---
+layout: default
+title: "SIG-Bus：用于公共交通分析的QGIS插件"
+description: "读取GTFS数据、关联乘客需求，并为公共交通工程师生成分线路报告和区块图的QGIS插件，适用于Belo Horizonte公交网络的运营分析。"
+lang: zh
+---
+<style>
+    .project-header {
+        padding-top: 120px;
+        padding-bottom: 40px;
+        text-align: center;
+    }
+    .project-content {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+    .project-content h2 {
+        margin-top: 30px;
+        margin-bottom: 15px;
+        color: var(--accent);
+        font-family: 'Cinzel', serif;
+    }
+    .project-content p {
+        margin-bottom: 15px;
+        line-height: 1.6;
+        text-align: justify;
+    }
+    .project-content ul {
+        margin-bottom: 20px;
+        padding-left: 20px;
+    }
+    .project-content li {
+        margin-bottom: 8px;
+    }
+    .project-links {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 3rem;
+        flex-wrap: wrap;
+    }
+    .tech-badge {
+        display: inline-block;
+        background: rgba(var(--accent-rgb, 200,160,100), 0.15);
+        color: var(--accent);
+        border: 1px solid var(--accent);
+        border-radius: 6px;
+        padding: 3px 10px;
+        font-size: 0.85rem;
+        margin: 3px 3px 3px 0;
+    }
+    .timeline-item {
+        border-left: 2px solid var(--accent);
+        padding-left: 1.2rem;
+        margin-bottom: 1.2rem;
+        position: relative;
+    }
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -6px;
+        top: 5px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+    }
+    .timeline-year {
+        font-size: 0.85rem;
+        color: var(--accent);
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+</style>
+
+<section class="project-header">
+    <div class="container">
+        <h1 class="section-title">SIG-Bus</h1>
+        <p style="color: var(--text-muted); margin-top: 10px; font-size: 1.1rem;">用于读取GTFS、整合乘客需求并生成分线路报告的QGIS插件。</p>
+        <p style="color: var(--accent); margin-top: 6px; font-size: 0.95rem;">版本0.8.4（实验版本）</p>
+    </div>
+</section>
+
+<section class="project-details">
+    <div class="container">
+
+        <div class="project-image" style="text-align:center; margin-bottom: 2rem;">
+            <img src="{{ '/assets/images/portfolio/sig_bus.png' | relative_url }}" alt="SIG-Bus：QGIS中按线路区段显示的乘客负荷图" style="max-width:800px; width:100%; border-radius:12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        </div>
+
+        <div class="project-content">
+
+            <h2>问题</h2>
+            <p>除了加载基本几何数据外，QGIS并不原生支持GTFS。交通工程师分析Belo Horizonte的公交网络时，需要结合线路几何、时刻表和乘客需求，而整个流程完全靠手工：导入多个独立文件、建立表连接，并协调票务系统与GTFS数据中线路标识不一致的问题。</p>
+            <p>需求数据由BH市政府发布在<a href="https://dados.pbh.gov.br/dataset/estimativa-de-embarque-nos-pontos-de-parada" target="_blank" style="color: var(--accent);">开放数据门户</a>上，以CSV文件形式提供，使用自己的坐标系和线路编码。没有专用工具时，把这些数据与GTFS结合需要较高的GIS和编程能力，对只想做线路运营分析的人来说门槛很高。</p>
+
+            <h2>解决方案：项目演进</h2>
+            <div class="timeline-item">
+                <div class="timeline-year">2020年：PIBIC启动</div>
+                <p style="margin-bottom:0">研究始于CEFET-MG的本科科研项目（PIBIC，2019年提交申请），目标是利用开放数据构建公共交通分析工具。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2022年：插件开发</div>
+                <p style="margin-bottom:0">代码被组织为带有Qt Designer界面的PyQGIS插件。实现了原生GTFS读取器（改编自CTU GeoForAll Lab，遵循GPL v2+），除QGIS本身外无需任何外部依赖。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2025年：CEFET-MG科学技术周</div>
+                <p style="margin-bottom:0">项目在CEFET-MG科学技术周上展示，演示了GTFS与需求的整合以及分线路负荷图的生成。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">v0.2：PDF报告与聚类</div>
+                <p style="margin-bottom:0">v0.2巩固了插件的基础（将GTFS读入GeoPackage、导入需求、在区段上分配），并新增PDF报告：每个方向一页A4，在线路几何上叠加两张地图，分别是分级负荷图和区段的K-means聚类图。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">v0.3 / v0.4：区块图</div>
+                <p style="margin-bottom:0">一种时间与车道的图表，每个条形代表一个车次，提供车次模式（每条线路每个方向一条车道）和区块模式。区块模式通过最小车队贪心启发式算法，在考虑停站时间的前提下把同一车辆的车次串联起来，从而推断车辆分配。之所以需要这样做，是因为BHTrans的GTFS不含`block_id`。图中同时显示车次间隔。v0.4优化了该图，并把界面重组为多个标签页。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">v0.5：构建GTFS与地理编码</div>
+                <p style="margin-bottom:0">“构建GTFS”向导可从零创建一条线路（站点、按发车频率生成的时刻表），并在保存前于区块图中逐车次微调。站点地址的地理编码依次尝试Google（可选，密钥保存在QGIS用户设置中，而非项目内）、Nominatim和Photon，并配有Overpass（OSM）街道名称校正器，用于纠正拼写错误的街道名。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">v0.7 / v0.8：GTFS编辑</div>
+                <p style="margin-bottom:0">直接在已加载的数据上调整线路时刻表，用一个编辑器同时呈现区块图和时刻表矩阵，并提供校验和导出回GTFS数据的功能。详见<a href="{{ '/2026/08/15/sig-bus-edicao-gtfs-ajustar-horarios.html' | relative_url }}" style="color: var(--accent);">关于时刻表编辑的文章</a>（葡萄牙语）。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">v0.8.4：文档</div>
+                <p style="margin-bottom:0">没有功能变化：文档改为网站sigbus.dcamargo.com.br，QGIS插件管理器现已链接到该网站。</p>
+            </div>
+
+            <h2>主要功能</h2>
+
+            <p><strong>GTFS导入与校验：</strong>插件直接从ZIP文件读取GTFS数据，校验数据完整性，并在数据缺少`calendar.txt`文件时生成合成日历。数据被转换为GeoPackage，空间图层带有索引，便于高效查询。</p>
+
+            <p><strong>按站点整合需求：</strong>加载BHTrans的上车人数CSV，把需求点与GTFS站点进行空间关联，并限定在每条线路的主要运营模式内，以避免与附近平行线路发生错误匹配。</p>
+
+            <p><strong>按站点的发车时刻表（horarios_paradas）：</strong>筛选某条线路时，插件会自动生成一个点图层，包含所选线路全部车次的计划时间，每个站点有`arrival_time`、`departure_time`、`stop_sequence`、`trip_id`、`shape_id`和`direction_id`。该图层由GeoPackage数据库中的直接连接构建，可用于查看全天的服务分布。</p>
+
+            <p><strong>区段需求分配（tramos_demanda）：</strong>生成线图层，包含所选时段内每个区段的累计乘客负荷和车次数。负荷按流量守恒计算，得到的是实际占用率的上限，适合用于区段之间和时段之间的相对比较。</p>
+
+            <p><strong>分时分析：</strong>分析可限定在某一小时（0时至23时），也可对全天运行。当一条线路有多种几何变体时，会自动选择主要线路形状。</p>
+
+            <p><strong>带聚类的PDF报告：</strong>自v0.2起，插件生成包含两张地图（累计负荷和基于聚类的区段分组）的报告，处理结束时自动应用分级样式。</p>
+
+            <p><strong>区块图：</strong>一种时间与车道的图表，每个条形代表一个车次，提供车次模式（每条线路每个方向一条车道）和区块模式。区块模式通过最小车队贪心启发式算法，在考虑停站时间的前提下把同一车辆的车次串联起来，从而推断车辆分配。图中显示车次间隔，并支持缩放、平移以及PNG或SVG导出。</p>
+
+            <p><strong>GTFS编辑：</strong>直接在数据中调整所选线路的车次，无需解压.zip或手动编辑`stop_times.txt`。时间偏移可应用于整个车次，也可只应用于发车时间或到达时间，中间站点按比例重新分配。导出前会校验数据。详见<a href="{{ '/2026/08/15/sig-bus-edicao-gtfs-ajustar-horarios.html' | relative_url }}" style="color: var(--accent);">关于时刻表编辑的文章</a>（葡萄牙语）。</p>
+
+            <p><strong>构建GTFS与地理编码：</strong>用于从零创建线路（站点、按发车频率生成的时刻表）的向导，并在保存前于区块图中逐车次微调。站点地址的地理编码依次尝试Google（可选，密钥保存在QGIS用户设置中，而非项目内）、Nominatim和Photon，并配有Overpass（OSM）街道名称校正器。Nominatim和Photon限制为每秒1次请求，因此对整条线路做地理编码需要几分钟。</p>
+
+            <h2>使用的技术</h2>
+            <p>
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">PyQGIS</span>
+                <span class="tech-badge">GDAL</span>
+                <span class="tech-badge">GeoPackage / SQLite</span>
+                <span class="tech-badge">Qt Designer</span>
+            </p>
+
+            <h2>影响</h2>
+            <p>该插件省去了路网数据（GTFS）与需求数据（票务系统）之间的手工整合步骤，让交通工程师和研究人员可以直接进入运营分析。应用于Belo Horizonte的公交网络时，SIG-Bus可用于分线路的负荷研究、识别关键区段以及分析各小时的乘客分布，全部在QGIS内完成，无需外部依赖。</p>
+
+            <div class="project-links">
+                <a href="https://github.com/d-camargo/sig-bus" target="_blank" class="btn secondary-btn"><i class="fab fa-github"></i> 源代码（GitHub）</a>
+                <a href="https://sigbus.dcamargo.com.br/" target="_blank" class="btn secondary-btn"><i class="fas fa-book"></i> 文档</a>
+            </div>
+
+        </div>
+    </div>
+</section>

@@ -1,0 +1,151 @@
+---
+layout: default
+title: "Logis：巴西物流领域的QGIS插件"
+description: "QGIS插件，提供弧路由、固体废弃物收集分区和车队规模测算功能，面向从事巴西物流工作的市政人员与咨询机构。"
+lang: zh
+---
+<style>
+    .project-header {
+        padding-top: 120px;
+        padding-bottom: 40px;
+        text-align: center;
+    }
+    .project-content {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+    .project-content h2 {
+        margin-top: 30px;
+        margin-bottom: 15px;
+        color: var(--accent);
+        font-family: 'Cinzel', serif;
+    }
+    .project-content p {
+        margin-bottom: 15px;
+        line-height: 1.6;
+        text-align: justify;
+    }
+    .project-content ul {
+        margin-bottom: 20px;
+        padding-left: 20px;
+    }
+    .project-content li {
+        margin-bottom: 8px;
+    }
+    .project-links {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 3rem;
+        flex-wrap: wrap;
+    }
+    .tech-badge {
+        display: inline-block;
+        background: rgba(var(--accent-rgb, 200,160,100), 0.15);
+        color: var(--accent);
+        border: 1px solid var(--accent);
+        border-radius: 6px;
+        padding: 3px 10px;
+        font-size: 0.85rem;
+        margin: 3px 3px 3px 0;
+    }
+    .timeline-item {
+        border-left: 2px solid var(--accent);
+        padding-left: 1.2rem;
+        margin-bottom: 1.2rem;
+        position: relative;
+    }
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -6px;
+        top: 5px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+    }
+    .timeline-year {
+        font-size: 0.85rem;
+        color: var(--accent);
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+</style>
+
+<section class="project-header">
+    <div class="container">
+        <h1 class="section-title">Logis</h1>
+        <p style="color: var(--text-muted); margin-top: 10px; font-size: 1.1rem;">一款QGIS插件，为巴西的物流项目提供路径规划、分区设计和设施选址功能。</p>
+        <p style="color: var(--accent); margin-top: 6px; font-size: 0.95rem;">版本0.7.0（实验版本）</p>
+    </div>
+</section>
+
+<section class="project-details">
+    <div class="container">
+
+        <div class="project-image" style="text-align:center; margin-bottom: 2rem;">
+            <img src="{{ '/assets/images/portfolio/logis.webp' | relative_url }}" alt="城市街道网络，收集与配送路线在路网上突出显示" style="max-width:800px; width:100%; border-radius:12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        </div>
+
+        <div class="project-content">
+
+            <h2>问题</h2>
+            <p>收集车应当覆盖哪些街道、运营实际需要多少辆车、配送中心应当设在何处，这些都是城市管理中的日常问题，却几乎从不经过计算。这些方法在运筹学文献中已有数十年历史，但到达从业者手中只有两条途径：价格超出小型市政预算的专有路径规划软件，或是研究人员编写的脚本，而脚本要求具备可用的Python环境和编程能力。使用QGIS的人（大多数市政厅和咨询机构都安装了这款工具）无从下手。</p>
+            <p>固体废弃物收集是最典型的例子。划定收集分区，并确定收集车行驶街道的顺序，属于<strong>弧路由</strong>问题：需要覆盖的是街道的长度，而不是一组停靠点。这改变了问题的建模方式，也使其超出了以点位访问为优化对象的常见路径规划工具的能力范围。结果众所周知：分区凭肉眼划定，行程相互重叠，无效里程无人测算。</p>
+
+            <h2>解决方案</h2>
+            <p><strong>Logis</strong>是一款QGIS插件，将这些计算放进从业者已在使用的软件中。它分为三个模块，各自建立在独立的基础路网之上，三个模块都提供同样的三层能力：指标、路径规划和设施选址。</p>
+            <p><strong>城市物流：</strong>基于OpenStreetMap的市级街道网络，由源自GisBR的流程处理。涵盖城市尺度的路网与需求指标，包括到吸引点的重力可达性，以及到最近仓库的平均配送距离。</p>
+            <p><strong>区域物流：</strong>基于国家公路数据库（DNIT/SNV和geobr）以及米纳斯吉拉斯州IDE-Sisema等州级数据库。这是州和国家尺度：路网密度、铺装道路占比，以及关键路段的识别，即移除后会使路网一分为二的路段。</p>
+            <p><strong>专项物流：</strong>汇集以弧为基础进行路径规划的城市服务，首先是固体废弃物收集。包含分区设计、三种经典的遍历模型（CPP、RPP和CARP）、车队规模测算，以及用于判断设计结果是否成立的指标。</p>
+
+            <h2>主要功能</h2>
+
+            <p><strong>处理工具箱中的29个算法：</strong>该插件注册为处理提供程序（<code>logis</code>），因此每项分析都是普通的QGIS算法，可在图形建模器中串联，也可通过脚本调用，无需学习专门的界面。</p>
+
+            <p><strong>弧路由：</strong>废弃物收集所需的三种模型，均在街道网络上实现：覆盖每条街道的最小成本欧拉遍历（CPP）、仅限于有收集任务的子集的遍历（RPP），以及面向车队的带容量约束弧路由（CARP）。</p>
+
+            <p><strong>分区设计与车队规模测算：</strong>采用<em>最远优先</em>播种、区域生长和边界路段交换，将路网划分为连续且负荷均衡的收集分区。根据估算的收集量、班次和额定容量，车队算法返回所需的车辆数量。</p>
+
+            <p><strong>用于审核路线的指标：</strong><em>空驶</em>比例（无效里程与有效里程之比，按路线和整体分别计算）、各分区之间负荷和长度的均衡程度、各分区的收集覆盖率，以及到填埋场或目的地的距离。正是这些指标使一条行程变得可以验证。</p>
+
+            <p><strong>设施选址：</strong>通过Teitz-Bart启发式算法求解p-中位问题，使按需求加权的总出行成本最小；在设施数量固定的情况下求解最大覆盖选址问题（MCLP）；以及集合覆盖问题（LSCP），寻找能够满足全部需求的最少设施数量。</p>
+
+            <p><strong>城市与区域路网指标：</strong>街道密度、通过α、β和γ指数衡量的连通性、平均迂回系数、采用抽样并可选随机种子以便复现结果的边介数中心性、货运通行限制指数，以及区域尺度上基于SNV的密度、铺装情况和关键路段。</p>
+
+            <p><strong>分页面板：</strong>城市、区域和收集模块各有独立的停靠面板，按主题组织，结果窗格固定在底部；<strong>道路网络</strong>面板可从州→市的列表中下载市级OpenStreetMap路网或州级SNV/DNIT路网，无需记忆IBGE代码。下载内容缓存在本地，若已安装GisBR 0.11或更高版本，市级路网由其提供。对于平时不打开处理工具箱的用户，这是入门的途径。</p>
+
+            <p><strong>旅行商问题与多仓库CVRP：</strong>路径规划面板设有TSP和CVRP两个标签页。距离可以按直线或沿路网计算，计算通过QGIS任务管理器在后台运行，显示各阶段进度并提供取消按钮，结果图层写入路网的GeoPackage。在CVRP中，仓库图层可以包含多个点：每笔需求分配给字段中指定的仓库，未指定时分配给最近的仓库，生成的路线带有<code>depot_id</code>标记。</p>
+
+            <p><strong>普查区与街道关联：</strong>在估算废弃物产生量时，如果街道图层尚无普查区字段，插件会自行与普查区进行空间连接，为每个路段保留重叠面积最大的普查区。</p>
+
+            <p><strong>无必需的外部依赖：</strong>所有图和最短路径计算都使用QGIS原生类（<code>QgsGraph</code>、<code>QgsGraphBuilder</code>、<code>QgsGraphAnalyzer</code>），以及用纯Python编写的经典启发式算法（Clarke-Wright节约法、扫描法、2-opt、Teitz-Bart、欧拉匹配）。OR-Tools作为可选后端，延迟导入，未安装时回退到启发式算法，从而避免与其他插件冲突，也消除了不自行管理计算机的用户的安装障碍。需要OR-Tools的用户，可通过依赖管理器一键将该库安装到QGIS自带的Python中，无需终端，也无需外部进程。</p>
+
+            <h2>技术栈</h2>
+            <p>
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">PyQGIS</span>
+                <span class="tech-badge">QGIS Processing Framework</span>
+                <span class="tech-badge">QgsGraph / QgsGraphAnalyzer</span>
+                <span class="tech-badge">OR-Tools (optional)</span>
+                <span class="tech-badge">OpenStreetMap / Overpass API</span>
+                <span class="tech-badge">DNIT SNV</span>
+                <span class="tech-badge">GeoPackage / SQLite</span>
+            </p>
+
+            <h2>影响</h2>
+            <p>过去依赖专有路径规划软件的分析，如今可以在从业者已安装的QGIS中完成，输入和输出采用SIRGAS 2000（EPSG:4674），仅在中间的距离和时间计算中使用米制坐标系。对市政厅而言，这意味着可以在签订运营合同之前，而不是之后，测试一套分区设计并衡量其产生的无效里程。</p>
+            <p>该插件版本为0.7.0，标注为实验版本，采用GPL-3.0许可。它已通过QGIS官方插件仓库审核，可直接从插件管理器安装，并由作者在Ubuntu上运行的QGIS 4.2中验证。代码在GitHub上公开。不要求外部依赖这一决策使插件能在受限的计算机上安装，同时也使结果可审计：启发式算法以可读的Python公开呈现，而不是藏在黑箱之后。</p>
+
+            <div class="project-links">
+                <a href="https://plugins.qgis.org/plugins/logis/" target="_blank" class="btn primary-btn"><i class="fas fa-external-link-alt"></i> QGIS官方仓库</a>
+                <a href="https://github.com/d-camargo/logis" target="_blank" class="btn secondary-btn"><i class="fab fa-github"></i>源代码（GitHub）</a>
+                <a href="https://logis.dcamargo.com.br/" target="_blank" class="btn secondary-btn"><i class="fas fa-book"></i>文档</a>
+            </div>
+
+        </div>
+    </div>
+</section>

@@ -23,6 +23,11 @@
     --section-spacing: 120px;
 }
 
+html:lang(zh) {
+    --font-display: 'Cinzel', 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+    --font-sans: 'Montserrat', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+}
+
 * {
     margin: 0;
     padding: 0;

@@ -1,0 +1,148 @@
+---
+layout: default
+title: "QGC4QGIS：在QGIS中规划QGroundControl飞行任务"
+description: "QGIS插件，生成QGroundControl摄影测量航线网格，并导出为QGC、Litchi和DJI Fly格式，适用于规划无人机测绘任务的用户。"
+lang: zh
+---
+<style>
+    .project-header {
+        padding-top: 120px;
+        padding-bottom: 40px;
+        text-align: center;
+    }
+    .project-content {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+    .project-content h2 {
+        margin-top: 30px;
+        margin-bottom: 15px;
+        color: var(--accent);
+        font-family: 'Cinzel', serif;
+    }
+    .project-content p {
+        margin-bottom: 15px;
+        line-height: 1.6;
+        text-align: justify;
+    }
+    .project-content ul {
+        margin-bottom: 20px;
+        padding-left: 20px;
+    }
+    .project-content li {
+        margin-bottom: 8px;
+    }
+    .project-links {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 3rem;
+        flex-wrap: wrap;
+    }
+    .tech-badge {
+        display: inline-block;
+        background: rgba(var(--accent-rgb, 200,160,100), 0.15);
+        color: var(--accent);
+        border: 1px solid var(--accent);
+        border-radius: 6px;
+        padding: 3px 10px;
+        font-size: 0.85rem;
+        margin: 3px 3px 3px 0;
+    }
+    .timeline-item {
+        border-left: 2px solid var(--accent);
+        padding-left: 1.2rem;
+        margin-bottom: 1.2rem;
+        position: relative;
+    }
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -6px;
+        top: 5px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+    }
+    .timeline-year {
+        font-size: 0.85rem;
+        color: var(--accent);
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+</style>
+
+<section class="project-header">
+    <div class="container">
+        <h1 class="section-title">QGC4QGIS</h1>
+        <p style="color: var(--text-muted); margin-top: 10px; font-size: 1.1rem;">一款QGIS插件，将QGroundControl的摄影测量任务规划带入GIS环境。</p>
+    </div>
+</section>
+
+<section class="project-details">
+    <div class="container">
+
+        <div class="project-image" style="text-align:center; margin-bottom: 2rem;">
+            <img src="{{ '/assets/images/portfolio/qgc4qgis.webp' | relative_url }}" alt="深色背景上的绿色层叠图层图标，即QGC4QGIS插件标志" style="max-width:800px; width:100%; border-radius:12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        </div>
+
+        <div class="project-content">
+
+            <h2>问题</h2>
+            <p>规划无人机测绘任务意味着同时在两个地方工作。目标区域、地籍边界、道路网络和地形都在QGIS中，而测绘航线网格却在QGroundControl里，绘制在通用卫星底图上，看不到上述任何图层。多边形最终要在飞行应用中手工重绘，设计与实际飞行之间的偏差，要到影像处理阶段才会暴露，而此时飞行已经消耗了电池和差旅时间。</p>
+            <p>第二个障碍是文件格式。QGroundControl写出<code>.plan</code>，Litchi经典版Hub读取<code>.csv</code>和<code>.kml</code>，Hub 2读取<code>.kmz</code>，而DJI Fly使用封装在<code>.kmz</code>中的WPML，文件以任务GUID重命名。每个目标平台都有各自的航点上限和高度处理方式，任务超出限制时没有一个会发出警告：Litchi经典版Hub会把0 m的高度转换为30 m，并在不提示的情况下截断-200至500 m范围之外的数值。</p>
+
+            <h2>解决方案</h2>
+            <p><strong>QGC4QGIS</strong>在QGIS中重新实现了QGroundControl的测绘网格生成器（<code>SurveyComplexItem</code>类），在项目图层之上实时绘制预览，并导出为飞行应用实际接受的格式。项目中已有的多边形无需离开软件即可成为航线网格。</p>
+            <p>可停靠面板将规划分为五个步骤：选择覆盖多边形，选择相机（来自内置库，或手动输入传感器尺寸、分辨率和焦距），设置飞行高度或GSD，调整网格（重叠率、角度、转弯距离、起始角点和90°交叉网格），然后导出。每次参数变化时，航线、拍照中心点和影像足迹都会在地图上重新绘制。</p>
+            <p>同样的操作也注册为处理提供程序（<code>qgc4qgis</code>），因此网格生成和导出可以在图形模型或脚本中串联，无需经过面板。</p>
+            <p>即使在QGroundControl本身存在局限之处，插件也保持与其一致。插件继承了原算法的两项限制：凹多边形和带孔多边形按其外包络扫描，不分解为凸子多边形；飞行高度与GSD之间的换算仅使用传感器宽度和影像宽度。复现这一行为，才能保证在QGC中打开的<code>.plan</code>显示的网格与QGIS绘制的一致。</p>
+
+            <h2>主要功能</h2>
+
+            <p><strong>带有QGC参数的测绘网格：</strong>旁向和航向重叠率、航线相对于正北的角度、使飞行器在多边形外稳定下来的转弯距离、扫描起始的角点，以及用于需要双向飞行的测绘任务的垂直交叉网格。</p>
+
+            <p><strong>相机与GSD联动：</strong>修改飞行高度会重新计算GSD，反之亦然，并保持所选相机的光学参数。内置库提供现成的型号，也接受由传感器尺寸、分辨率和焦距定义的手动相机。</p>
+
+            <p><strong>起飞前的统计数据：</strong>覆盖面积、航线总长度、预计照片数量和飞行时间都在QGIS中计算，影像足迹绘制在项目图层之上。任务无法用一块电池完成，正是在这里发现的。</p>
+
+            <p><strong>四种导出目标：</strong>原生QGroundControl <code>.plan</code>，面向Litchi经典版Mission Hub的<code>.csv</code>和<code>.kml</code>，以及面向DJI Fly的<code>.kmz</code>封装WPML，Litchi Hub 2同样可以导入。一份计划可用于三个平台。</p>
+
+            <p><strong>自动下载DEM：</strong>插件从QGroundControl所查询的同一个Auterion端点获取任务区域的Copernicus DEM GLO-30，因此采样高度与QGC重新计算的高度一致。栅格下载后自动载入并在项目中选中，边距可配置，以覆盖转弯曲线和起飞点。</p>
+
+            <p><strong>将地形模式转换为WPML：</strong>DJI Fly的格式不支持原生地形跟随，因此地形模式下的高度被转换为相对于起飞点的高度，当其中任何一个等于或低于零时，插件会发出警告。</p>
+
+            <p><strong>在各应用保持沉默之处发出警告：</strong>Litchi的99个航点上限、DJI Fly实际使用的200个上限、0 m到30 m的高度转换，以及经典版Hub的高度截断，都会在导出前变成提示信息，而不是外场作业中的意外。拍照触发模式同样会被检查，因为缺少它时，KML只包含每条航线的端点。</p>
+
+            <p><strong>处理工具箱中的七个算法：</strong>网格生成、拍照中心点、Copernicus DEM下载和四个导出器，均为普通的QGIS算法。</p>
+
+            <p><strong>Qt6、QGIS 4，且不受NumPy干扰：</strong>0.7.1版本清除了官方仓库Qt6检查提出的106项问题，使用带作用域的枚举，并根据Qt版本构建字段类型。DEM写入使用GDAL原生绑定，不接触<code>osgeo.gdal_array</code>，避免了在运行NumPy 2.x的环境中，针对NumPy 1.x编译的扩展所引发的错误。</p>
+
+            <h2>技术栈</h2>
+            <p>
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">PyQGIS</span>
+                <span class="tech-badge">QGIS Processing Framework</span>
+                <span class="tech-badge">Qt5 / Qt6</span>
+                <span class="tech-badge">QGroundControl (.plan)</span>
+                <span class="tech-badge">WPML / DJI Fly</span>
+                <span class="tech-badge">KML / KMZ</span>
+                <span class="tech-badge">Copernicus DEM GLO-30</span>
+                <span class="tech-badge">GDAL</span>
+            </p>
+
+            <h2>影响</h2>
+            <p>规划不再是在飞行应用中重做一遍的绘图，而是出自同一个项目，该项目同时保存着区域边界、地籍和地形。起飞前就能知道照片数量、预计飞行时间，以及计算得出的离地高度是否可行，同一个任务无需重新规划，即可交给QGroundControl、Litchi或DJI Fly。</p>
+            <p>该插件版本为0.7.1，不属于实验版本，采用GPL-3.0许可，兼容QGIS 3.34至4.x系列，同时支持Qt5和Qt6。它已发布在QGIS官方插件仓库，可直接从插件管理器安装。界面以英文编写，并附带巴西葡萄牙语翻译，在pt-BR语言环境中自动应用。使用Copernicus DEM需要标注© Airbus Defence and Space GmbH。</p>
+
+            <div class="project-links">
+                <a href="https://plugins.qgis.org/plugins/qgc4qgis/" target="_blank" class="btn primary-btn"><i class="fas fa-external-link-alt"></i> QGIS官方仓库</a>
+                <a href="https://github.com/d-camargo/qgroundcontrol-4QGIS" target="_blank" class="btn secondary-btn"><i class="fab fa-github"></i>源代码（GitHub）</a>
+            </div>
+
+        </div>
+    </div>
+</section>

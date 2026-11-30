@@ -32,6 +32,7 @@ CATEGORIAS = {
     "en": {"Transport Engineering", "Geoprocessing", "Urban Planning", "General"},
     "es": {"Ingeniería de Transporte", "Geoprocesamiento", "Planificación Urbana", "General"},
     "fr": {"Ingénierie des transports", "Géomatique", "Urbanisme", "Général"},
+    "zh": {"交通运输工程", "地理信息处理", "城市规划", "综合"},
 }
 
 # Prints de tela numerados: /assets/images/posts/<conjunto>/<n>.<ext>, gravados
@@ -66,6 +67,10 @@ TELLS_IDIOMA = {
         (re.compile(r"\b(puissante?s?|robustes?|intuiti(?:f|ve)s?|r[eé]volutionnaires?|innovante?s?)\b", re.I),
          "adjetivo batido sem prova concreta (FR)"),
     ],
+    "zh": [
+        (re.compile(r"强大|革命性|颠覆性|划时代|稳健|直观易用|赋能"),
+         "adjetivo batido sem prova concreta (ZH)"),
+    ],
 }
 TELLS = TELLS_COMUM + [t for ts in TELLS_IDIOMA.values() for t in ts]
 
@@ -89,6 +94,10 @@ BINARIOS_POR_IDIOMA = {
     "fr": [
         (re.compile(r"\b(?:ce n['’]est pas seulement|il ne s['’]agit pas de|pas seulement\b[^.!?\n]*?\bmais)\b", re.I),
          "estrutura binaria 'ce n\'est pas seulement / pas seulement ... mais' (proibida)"),
+    ],
+    "zh": [
+        (re.compile(r"不(?:仅仅|仅|只|单单)是|并非(?:仅仅|只是)|不是关于|无关乎"),
+         "estrutura binaria '不仅仅是 X' (proibida)"),
     ],
 }
 BINARIOS = [b for bs in BINARIOS_POR_IDIOMA.values() for b in bs]
@@ -119,6 +128,10 @@ CASOS_BINARIO = [
     ("fr", "Pas seulement pour les experts, mais aussi pour tous", True),
     ("fr", "Ce n'est pas vrai", False),
     ("fr", "Il s'agit de cela", False),
+    ("zh", "这不仅仅是一个工具", True),
+    ("zh", "不只是这样", True),
+    ("zh", "这不是真的", False),
+    ("zh", "不仅如此", False),
 ]
 
 for _lang, _caso, _esperado in CASOS_BINARIO:
@@ -184,8 +197,8 @@ def checar():
             err(1, "campo `ref:` vazio")
 
         lang = fm.get("lang")
-        if lang and lang not in ("pt", "en", "es", "fr"):
-            err(1, f"lang invalido: {lang!r} (use pt, en, es ou fr)")
+        if lang and lang not in ("pt", "en", "es", "fr", "zh"):
+            err(1, f"lang invalido: {lang!r} (use pt, en, es, fr ou zh)")
 
         cat = fm.get("category")
         if cat and lang in CATEGORIAS and cat not in CATEGORIAS[lang]:
@@ -202,10 +215,14 @@ def checar():
             err(1, "arquivo de post ES deve terminar com '-es.md'")
         if lang == "fr" and not f.name.endswith("-fr.md"):
             err(1, "arquivo de post FR deve terminar com '-fr.md'")
+        if lang == "zh" and not f.name.endswith("-zh.md"):
+            err(1, "arquivo de post ZH deve terminar com '-zh.md'")
         if f.name.endswith("-es.md") and lang and lang != "es":
             err(1, f"arquivo com sufixo '-es.md' mas lang={lang!r}")
         if f.name.endswith("-fr.md") and lang and lang != "fr":
             err(1, f"arquivo com sufixo '-fr.md' mas lang={lang!r}")
+        if f.name.endswith("-zh.md") and lang and lang != "zh":
+            err(1, f"arquivo com sufixo '-zh.md' mas lang={lang!r}")
 
         # --- description ---
         desc = fm.get("description", "").strip()
@@ -260,7 +277,7 @@ def checar():
             for m in rx.finditer(corpo):
                 linha = off + corpo[: m.start()].count("\n")
                 trecho = corpo[max(0, m.start() - 30): m.start() + 40].replace("\n", " ").strip()
-                if lang in ("es", "fr") or data_post >= CORTE_BINARIO:
+                if lang in ("es", "fr", "zh") or data_post >= CORTE_BINARIO:
                     err(linha, f"{msg} → ...{trecho}...")
                 else:
                     avisos.append((rel, linha, f"{msg} → ...{trecho}..."))

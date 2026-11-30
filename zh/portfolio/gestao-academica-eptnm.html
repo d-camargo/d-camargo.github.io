@@ -1,0 +1,165 @@
+---
+layout: default
+title: "EPTNM教务管理"
+description: "基于Streamlit的网页应用，将SIGAA班级记录转换为成绩与缺勤的PDF报告，供CEFET-MG中等技术教育课程的协调员使用。"
+lang: zh
+---
+<style>
+    .project-header {
+        padding-top: 120px;
+        padding-bottom: 40px;
+        text-align: center;
+    }
+    .project-image img {
+        width: 100%;
+        max-width: 800px;
+        border-radius: 12px;
+        margin: 0 auto;
+        display: block;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .project-content {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+    .project-content h2 {
+        margin-top: 30px;
+        margin-bottom: 15px;
+        color: var(--accent);
+        font-family: 'Cinzel', serif;
+    }
+    .project-content p {
+        margin-bottom: 15px;
+        line-height: 1.6;
+        text-align: justify;
+    }
+    .project-content ul {
+        margin-bottom: 20px;
+        padding-left: 20px;
+    }
+    .project-content li {
+        margin-bottom: 8px;
+    }
+    .project-links {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 3rem;
+        flex-wrap: wrap;
+    }
+    .tech-badge {
+        display: inline-block;
+        background: rgba(var(--accent-rgb, 200,160,100), 0.15);
+        color: var(--accent);
+        border: 1px solid var(--accent);
+        border-radius: 6px;
+        padding: 3px 10px;
+        font-size: 0.85rem;
+        margin: 3px 3px 3px 0;
+    }
+    .timeline-item {
+        border-left: 2px solid var(--accent);
+        padding-left: 1.2rem;
+        margin-bottom: 1.2rem;
+        position: relative;
+    }
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -6px;
+        top: 5px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+    }
+    .timeline-year {
+        font-size: 0.85rem;
+        color: var(--accent);
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+</style>
+
+
+<section class="project-header">
+    <div class="container">
+        <h1 class="section-title">EPTNM教务管理</h1>
+        <p style="color: var(--text-muted); margin-top: 10px; font-size: 1.1rem;">使用Python和Streamlit实现CEFET-MG技术课程班级跟踪的自动化。</p>
+    </div>
+</section>
+
+<section class="project-details">
+    <div class="container">
+        <div class="project-image" style="text-align:center; margin-bottom: 2rem;">
+            <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?q=80&w=800&auto=format&fit=crop" alt="EPTNM教务管理" style="max-width:800px; width:100%; border-radius:12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        </div>
+
+        <div class="project-content">
+
+            <h2>问题</h2>
+            <p>SIGAA是CEFET-MG（米纳斯吉拉斯联邦技术教育中心）的校级教务系统，但不为中等技术教育课程（EPTNM）生成汇总的管理报告。协调员要了解学生的表现，必须下载包含全部科目的班级表，再手工交叉核对数据。这个过程重复且容易出错，每个学期阶段（巴西称bimestre，约两个月）都要花上数小时。</p>
+            <p>交通运营（Trânsito）与道路施工（Estradas）两个课程的情况更为复杂。从二年级起，两个课程的技术科目不同，但普通高中科目仍然相同。因此，二、三年级学生的技术科目分别对应各自课程的XLS表格，而普通高中核心科目则放在同一份共用表格中。</p>
+
+            <h2>解决方案：项目演进</h2>
+            <div class="timeline-item">
+                <div class="timeline-year">2022</div>
+                <p style="margin-bottom:0">第一版在<strong>Google Colab</strong>中开发。脚本已能读取从SIGAA导出的<code>MapaTurma.xls</code>文件并自动生成报告，省去了手工汇总数据的工作。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2025年：重新启用</div>
+                <p style="margin-bottom:0">重新担任课程协调员后，代码被重新启用并扩展：可自动生成版式专业的<strong>PDF报告</strong>（含图表、箱线图和动态目录），并将<strong>OpenAI API</strong>作为可选功能接入，根据处理后的数据生成分析性段落。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2026年：通用化与Streamlit</div>
+                <p style="margin-bottom:0">借助人工智能加快开发，代码被通用化，可适用于任何EPTNM课程，而不再局限于交通课程。随后，这些脚本被打包为<strong>Streamlit网页应用</strong>，任何协调员都可以上传自己的表格，并直接在机构邮箱中收到PDF报告，无需安装任何软件。</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2026年：2.0版本，支持多个学期阶段</div>
+                <p style="margin-bottom:0">7月，应用开始支持一次上传最多四份班级表（每个学期阶段一份），并新增<strong>多阶段分析</strong>。8月，报告被重新设计：为数学、物理和化学设置专门章节，增加成绩与缺勤的象限图，并以可审计的<strong>不及格概率</strong>模型取代原有的启发式风险估计。当前版本为2.0.1。</p>
+            </div>
+
+            <h2>主要功能</h2>
+
+            <p><strong>班级表智能处理：</strong>系统会从SIGAA导出的XLS表头中自动提取课程名称、班级和学期阶段。协调员一次最多可上传四份表格，每个阶段一份。每个文件只能对应一个学期阶段：混合了多个阶段的表格会被拒绝并给出提示，以保证统计的准确性。</p>
+
+            <p><strong>动态及格线：</strong>CEFET-MG各阶段的分值分配不同：第1和第3阶段满分20分，第2和第4阶段满分30分。系统会识别当前阶段并自动调整及格线（60%），无需任何手动配置即可得到准确的及格率。</p>
+
+            <p><strong>缺勤统计分析：</strong>出勤情况通过统计指标（平均值、中位数、P90、标准差）分析，而不是按固定学时计算。这样可以识别异常：缺勤超过P90或超出<em>平均值 + 2σ</em>的学生，并生成该阶段缺勤最多的十名学生排名。</p>
+
+            <p><strong>STEM科目：</strong>数学、物理和化学是EPTNM中不及格率最高的科目，报告为它们设置了专门章节，包含汇总表和四张图：成绩箱线图、得分区间、在其中一科、两科或三科同时低于及格线的学生人数，以及与班级总体平均分的对比。</p>
+
+            <p><strong>成绩与缺勤象限图：</strong>散点图按平均成绩和缺勤总数标出每名学生，并以及格线和班级平均缺勤数划分为四个象限：正常、出勤风险、成绩风险和双重风险。处于双重风险的学生按严重程度编号。</p>
+
+            <p><strong>多阶段分析：</strong>上传两个或更多阶段后，报告会增加一个章节，估算每名学生的全年平均分，计算IDA（学生表现指数，综合各阶段累计的成绩与缺勤），指出成绩下滑最大的情况，并估算不及格概率。只上传一个阶段时，该章节不会出现。</p>
+
+            <p><strong>可审计的不及格概率：</strong>确定性步骤先区分两类学生：已凭成绩确定及格的，以及在常规阶段成绩中已无法达到60分的。对其余学生，带统计收缩的正态模型根据学生自身的得分表现，估算无法补足所缺分数的概率，取值始终在1% 至99% 之间。报告会展示每名学生的计算过程。75% 的最低出勤率要求和补考不在模型范围内。</p>
+
+            <p><strong>专业的PDF报告：</strong>文档使用ReportLab生成，包含动态目录、缺勤分布直方图、各科目箱线图、表现图表、重点关注的学生和科目清单，以及可选的AI生成分析段落。</p>
+
+            <p><strong>交通运营与道路施工的特殊情形（二、三年级）：</strong>从二年级起，两个课程各有自己的技术科目，分别位于不同的XLS表格，而普通高中核心科目仍在同一份共用表格中。启用该模式后，协调员上传两份技术科目表格，系统从道路施工课程的表格中提取普通高中科目成绩，并入交通运营课程的数据，然后生成<strong>两份独立的PDF</strong>（每个课程一份），并在同一封邮件中一并发送。</p>
+
+            <p><strong>隐私优先的设计：</strong>报告只能发送到<code>@cefetmg.br</code>域名的邮箱。表格和PDF仅在内存（RAM，<code>BytesIO</code>）中处理，任何学生数据都不会写入磁盘，也不会提供网站下载。应用可以选择性地将使用元数据（日期和时间、课程、学期阶段以及协调员的邮箱）记录到表格中，其中不含任何学生成绩或姓名。</p>
+
+            <h2>技术栈</h2>
+            <p>
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">Streamlit</span>
+                <span class="tech-badge">Pandas</span>
+                <span class="tech-badge">ReportLab</span>
+                <span class="tech-badge">smtplib</span>
+                <span class="tech-badge">OpenAI API</span>
+            </p>
+
+            <h2>成效</h2>
+            <p>该系统用一个易于访问的集中式网页界面，取代了原本完全依赖人工、每个学期阶段都要花数小时汇总数据的流程。如今，CEFET-MG的任何EPTNM协调员都能在几分钟内，在机构邮箱中收到完整的管理报告，数据和图表一应俱全，有助于更快、更有依据地开展教学干预。</p>
+
+            <div class="project-links">
+                <a href="https://gestaotec.streamlit.app/" target="_blank" class="btn primary-btn"><i class="fas fa-external-link-alt"></i>打开应用</a>
+            </div>
+
+        </div>
+    </div>
+</section>

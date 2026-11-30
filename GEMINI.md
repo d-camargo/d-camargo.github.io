@@ -39,16 +39,18 @@ bin/add-post-images.py --slug <set> --apply _posts/<post>.md
 - **`bin/check-content.py`** turns the mechanical half of the `site-content` skill into a
   real check: em dashes in body text (the rule is zero), forbidden binary structures
   ("Não é apenas X", "não se trata de X", "not just/about", "no es solo/no se trata de",
-  "ce n'est pas seulement / pas seulement ... mais / il ne s'agit pas de" — error on ES and FR,
-  and on PT/EN from 2026-09-27 onwards; warning on earlier posts), unproven adjectives
-  per language (poderoso/robusto/intuitivo, game-changer/cutting-edge, etc.), advertising
+  "ce n'est pas seulement / pas seulement ... mais / il ne s'agit pas de",
+  "不仅仅是 X" / "不只是" / "不是关于" / "无关乎" — error on ES, FR, and ZH,
+  and on PT/EN from 2026-09-27 onwards; warning on earlier posts; ZH patterns match without `\b`
+  word boundaries due to unspaced text), unproven adjectives per language (poderoso/robusto/intuitivo,
+  game-changer/cutting-edge, 强大/颠覆性/赋能 without `\b`, etc.), advertising
   tone, `#` H1 in the body, incomplete frontmatter (`layout`, `title`, `lang`, `ref`,
   `category`, `image`; empty `ref:` is an error), missing `description:` or length outside 50
   to 160 characters (warning on posts from 2026-11-29 onwards), em dashes in `description:`
-  (error on any post), invalid `lang` (must be `pt`, `en`, `es`,
-  or `fr`), a category that does not exist for the post's language, a non-PT post without
+  (error on any post), invalid `lang` (must be `pt`, `en`, `es`, `fr`,
+  or `zh`), a category that does not exist for the post's language, a non-PT post without
   `permalink:` or with one not starting with `/<lang>/`, filename convention violations for
-  ES (`*-es.md`) and FR (`*-fr.md`), `ref:` grouping rules (at most one post per language in
+  ES (`*-es.md`), FR (`*-fr.md`), and ZH (`*-zh.md`), `ref:` grouping rules (at most one post per language in
   a group, every group must contain a PT post, and warning if a group lacks a version for any
   language active in `languages:` in `_config.yml`), images referenced but absent from disk,
   an unresolved `[[print N: ...]]` marker, and a numbered screenshot set used out of
@@ -108,28 +110,29 @@ Jekyll 4.4 static site. No collections — content is either `_posts/` (Markdown
 - `default.html` — shared shell: navbar, ambient glow effects, footer, GTM/GA scripts. Localized via `_data/i18n.yml`: navigation links, footer texts, and the language switcher (which loops over `site.languages` and links to counterparts via `_includes/lang-urls.html`). Includes `_includes/hreflang.html` for SEO alternate tags.
 - `post.html` — wraps `default`, adds post header with localized date formatting and a back-to-blog button via `_data/i18n.yml`.
 
-**Multilingual structure**: The site supports four languages: Portuguese (`pt`), English (`en`), Spanish (`es`), and French (`fr`).
+**Multilingual structure**: The site supports five languages: Portuguese (`pt`), English (`en`), Spanish (`es`), French (`fr`), and Chinese (`zh`).
 
-| Page / Section | PT (root) | EN (`/en/`) | ES (`/es/`) | FR (`/fr/`) |
-|---|---|---|---|---|
-| Home | `/` | `/en/` | `/es/` | `/fr/` |
-| Blog index | `/blog/` (`/blog/index.html`) | `/en/blog/` (`/en/blog/index.html`) | `/es/blog/` (`/es/blog/index.html`) | `/fr/blog/` (`/fr/blog/index.html`) |
-| Portfolio | `/portfolio/` | `/en/portfolio/` | `/es/portfolio/` | `/fr/portfolio/` |
-| Currículo / Resume / CV | `/curriculo/curriculo.html` | `/en/curriculo/curriculo.html` | `/es/curriculo/curriculo.html` | `/fr/curriculo/curriculo.html` |
+| Page / Section | PT (root) | EN (`/en/`) | ES (`/es/`) | FR (`/fr/`) | ZH (`/zh/`) |
+|---|---|---|---|---|---|
+| Home | `/` | `/en/` | `/es/` | `/fr/` | `/zh/` |
+| Blog index | `/blog/` (`/blog/index.html`) | `/en/blog/` (`/en/blog/index.html`) | `/es/blog/` (`/es/blog/index.html`) | `/fr/blog/` (`/fr/blog/index.html`) | `/zh/blog/` (`/zh/blog/index.html`) |
+| Portfolio | `/portfolio/` | `/en/portfolio/` | `/es/portfolio/` | `/fr/portfolio/` | `/zh/portfolio/` |
+| Currículo / Resume / CV | `/curriculo/curriculo.html` | `/en/curriculo/curriculo.html` | `/es/curriculo/curriculo.html` | `/fr/curriculo/curriculo.html` | `/zh/curriculo/curriculo.html` |
 
-Blog listings include `_includes/blog-index.html`, which filters posts by language (`site.posts | where: "lang", lang`).
+Blog listings include `_includes/blog-index.html`, which filters posts by language (`site.posts | where: "lang", lang`). Card summaries use `truncatewords: 20` for alphabetic languages, but switch to character-based `truncate: 60` for Chinese (`lang == 'zh'`) because Chinese text has no spaces separating words.
 
 **Role of `_data/i18n.yml` and `languages:`**:
-- `_data/i18n.yml` is the central dictionary for UI strings, navigation labels, footer texts, blog headings/messages, date formatting patterns (`date_format`), and month names (`months`), as well as language metadata (`html_lang`, `hreflang`, `label`, `name`, `prefix`, `home`, `blog_url`).
-- `languages:` in `_config.yml` (e.g. `languages: [pt, en]`) declares which languages are currently active on the site. The navbar language switcher only displays active languages; `hreflang.html` only outputs links for active languages with existing translations; and `bin/check-content.py` issues a warning when a `ref:` group is missing a translation in any active language. This allows drafting content in new languages (such as ES or FR) before activating them site-wide.
-- **Language fallback meta descriptions (`defaults:` in `_config.yml`)**: `site.description` remains Portuguese (`Engenheiro Civil e Professor`). To prevent non-Portuguese pages without an explicit `description:` in frontmatter from inheriting Portuguese metadata via `jekyll-seo-tag`, `_config.yml` defines `defaults:` scoped by folder path (`en`, `es`, `fr`) with `type: pages`. Posts reside in `_posts/` and fall back to their own localized excerpt instead. This serves as a language-matched safety net for static pages.
+- `_data/i18n.yml` is the central dictionary for UI strings, navigation labels, footer texts, blog headings/messages, date formatting patterns (`date_format`), and month names (`months`), as well as language metadata (`html_lang`, `hreflang`, `og_locale`, `label`, `name`, `prefix`, `home`, `blog_url`).
+- `languages:` in `_config.yml` (e.g. `languages: [pt, en]`) declares which languages are currently active on the site. The navbar language switcher only displays active languages; `hreflang.html` only outputs links for active languages with existing translations; and `bin/check-content.py` issues a warning when a `ref:` group is missing a translation in any active language. This allows drafting content in new languages (such as ES, FR, or ZH) before activating them site-wide.
+- **Language fallback meta descriptions (`defaults:` in `_config.yml`)**: `site.description` remains Portuguese (`Engenheiro Civil e Professor`). To prevent non-Portuguese pages without an explicit `description:` in frontmatter from inheriting Portuguese metadata via `jekyll-seo-tag`, `_config.yml` defines `defaults:` scoped by folder path (`en`, `es`, `fr`, `zh`) with `type: pages`. Posts reside in `_posts/` and fall back to their own localized excerpt instead. This serves as a language-matched safety net for static pages.
+- **Open Graph locale (`og:locale` and `og:locale:alternate`)**: Configured jointly between `_config.yml` and `_data/i18n.yml`. In `_config.yml`, `defaults:` sets `locale:` per language for both static pages (scoped by `path:` `en`, `es`, `fr`, `zh`) and posts (scoped by `path:` `_posts/*-<lang>.md`), while PT defaults to `pt_BR`; `jekyll-seo-tag` consumes this to emit the canonical `og:locale`. In lockstep, `_data/i18n.yml` defines `og_locale` (`pt_BR`, `en_US`, `es_LA`, `fr_FR`, `zh_CN`) for each language — the two settings work together. `_includes/hreflang.html` pairs with this to emit `<meta property="og:locale:alternate">` tags for every active language in `site.languages` with an available version, excluding the current page's own locale.
 
 **Post frontmatter**:
 ```yaml
 ---
 layout: post
 title: "Post Title"
-lang: pt                    # 'pt', 'en', 'es', or 'fr'
+lang: pt                    # 'pt', 'en', 'es', 'fr', or 'zh'
 ref: slug-identifier        # shared identifier linking all translations of this post
 category: "Geoprocessamento"  # singular field, one category per post
 permalink: /en/YYYY/MM/DD/slug.html   # required for non-PT posts (must start with /<lang>/)
@@ -140,14 +143,14 @@ math: true                  # opcional; carrega MathJax naquela pagina. Sintaxe 
 Translations across languages are grouped by `ref:` (which replaces the old `translation:` field). All language versions of an article declare the exact same `ref:` string. The language switcher and hreflang include (`_includes/lang-urls.html`) dynamically resolve the translation in each target language using `site.posts | where: "ref", page.ref | where: "lang", target`, falling back to that language's blog index if an article has not yet been translated.
 Note that post grouping across languages is checked strictly through `ref:`, **not** filename or slug — several pairs use translated slugs (`oficial`/`official`, `demanda`/`demand`), so slug identity across languages is not reliable.
 
-**Categories**: Each post declares a single `category` (singular field — the blog listings read `post.category`; do not use a plural `categories` list). The blog index builds an interactive filter bar from the distinct categories and shows a gold badge on each card. Posts with no `category` fall back to the language's default category in `_data/i18n.yml` (`Geral` / `General` / `Général`). Categories must be language-matched to the post:
+**Categories**: Each post declares a single `category` (singular field — the blog listings read `post.category`; do not use a plural `categories` list). The blog index builds an interactive filter bar from the distinct categories and shows a gold badge on each card. Posts with no `category` fall back to the language's default category in `_data/i18n.yml` (`Geral` / `General` / `Général` / `综合`). Categories must be language-matched to the post:
 
-| PT | EN | ES | FR |
-|---|---|---|---|
-| Engenharia de Transportes | Transport Engineering | Ingeniería de Transporte | Ingénierie des transports |
-| Geoprocessamento | Geoprocessing | Geoprocesamiento | Géomatique |
-| Planejamento Urbano | Urban Planning | Planificación Urbana | Urbanisme |
-| Geral | General | General | Général |
+| PT | EN | ES | FR | ZH |
+|---|---|---|---|---|
+| Engenharia de Transportes | Transport Engineering | Ingeniería de Transporte | Ingénierie des transports | 交通运输工程 |
+| Geoprocessamento | Geoprocessing | Geoprocesamiento | Géomatique | 地理信息处理 |
+| Planejamento Urbano | Urban Planning | Planificación Urbana | Urbanisme | 城市规划 |
+| Geral | General | General | Général | 综合 |
 
 Note: `category` no longer appears in post URLs. `_config.yml` sets `permalink: /:year/:month/:day/:title.html`, so PT posts resolve to `/2026/06/24/slug.html` (non-PT posts keep their explicit `/<lang>/...` permalink). This replaced the Jekyll default `/:categories/...`, which put the category in the path — a single-word category like `geoprocessamento` was then being rewritten into a subdomain (`geoprocessamento.dcamargo.com.br`) by the domain's URL forwarding, 404ing the page. Links are generated via `post.url`, so listings and nav follow automatically. Old URLs indexed under previous permalinks or categories (e.g. `"/engenharia de transportes/2026/05/21/plugin-desire-lines-oficial-qgis.html"`) are redirected using `jekyll-redirect-from` via `redirect_from:` in the target post's frontmatter. The plugin generates redirect stubs pointing to the canonical URL, and `jekyll-sitemap` excludes these redirect pages automatically from `sitemap.xml`.
 
@@ -156,8 +159,9 @@ Note: `category` no longer appears in post URLs. `_config.yml` sets `permalink: 
 - English: `YYYY-MM-DD-slug-en.md` with explicit `permalink: /en/YYYY/MM/DD/slug.html`.
 - Spanish: `YYYY-MM-DD-slug-es.md` with explicit `permalink: /es/YYYY/MM/DD/slug.html`.
 - French: `YYYY-MM-DD-slug-fr.md` with explicit `permalink: /fr/YYYY/MM/DD/slug.html`.
+- Chinese: `YYYY-MM-DD-slug-zh.md` with explicit `permalink: /zh/YYYY/MM/DD/slug.html` (slug matches the English slug).
 
-Every version of a post shares the same date and the same `ref:` in frontmatter. The gate enforces the `-es.md` and `-fr.md` filename suffixes, the matching `lang:`, and the `/<lang>/` prefix in permalinks.
+Every version of a post shares the same date and the same `ref:` in frontmatter. The gate enforces the `-es.md`, `-fr.md`, and `-zh.md` filename suffixes, the matching `lang:`, and the `/<lang>/` prefix in permalinks.
 
 **Design system** (all in `assets/css/style.css`):
 - Dark theme: `--bg-main: #0a0a0c`, `--accent: #d4af37` (metallic gold)

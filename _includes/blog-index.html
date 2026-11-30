@@ -159,7 +159,7 @@
                 <span class="blog-date">{{ post.date | date: card_date_fmt }}</span>
                 {% if post.category %}<span class="blog-category">{{ post.category }}</span>{% endif %}
                 <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-                <p>{{ post.excerpt | strip_html | truncatewords: 20 }}</p>
+                {% if lang == 'zh' %}<p>{{ post.excerpt | strip_html | truncate: 60 }}</p>{% else %}<p>{{ post.excerpt | strip_html | truncatewords: 20 }}</p>{% endif %}
                 <a href="{{ post.url | relative_url }}" class="read-more">{{ i18n.blog.read }} <i class="fas fa-arrow-right"></i></a>
             </article>
             {% else %}

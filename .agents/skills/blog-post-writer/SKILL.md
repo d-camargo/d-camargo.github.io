@@ -70,9 +70,22 @@ Take a deep breath and think step by step about how to best accomplish this goal
     permalink: /fr/YYYY/MM/DD/slug.html
     ---
     ```
-- `description:` must be 120 to 155 characters, written in the language of the post, answering search intent, with no em dashes (`—`), one per language version.
-- Ensure `category` is a single string (singular field) matching the language of the post per the PT/EN/ES/FR table in `CLAUDE.md`.
-- `ref:` links the language versions of a post: PT, EN, ES and FR all declare the exact same `ref:` string, and the nav language switcher and hreflang tags resolve the counterpart through it. Do not use the old `translation:` field. Category never appears in the path: PT posts resolve to `/YYYY/MM/DD/slug.html`; EN, ES and FR posts carry an explicit `permalink:` starting with `/en/`, `/es/` or `/fr/`. ES and FR filenames end in `-es.md` and `-fr.md`.
+  - For Chinese posts (`lang: zh`, file `YYYY-MM-DD-slug-zh.md`, slug = the EN post's slug):
+    ```yaml
+    ---
+    layout: post
+    title: "[A compelling and clear title based on the topic, in Simplified Chinese]"
+    description: "[50 to 80 Chinese characters answering search intent, in Simplified Chinese, no em dash and no ——]"
+    lang: zh
+    ref: slug-identifier
+    category: "[Category in ZH: 交通运输工程 | 地理信息处理 | 城市规划 | 综合]"
+    image: /assets/images/posts/slug.webp
+    permalink: /zh/YYYY/MM/DD/slug.html
+    ---
+    ```
+- `description:` must be 120 to 155 characters (exception: ZH uses 50 to 80 Chinese characters, see the ZH template above), written in the language of the post, answering search intent, with no em dashes (`—`), one per language version.
+- Ensure `category` is a single string (singular field) matching the language of the post per the PT/EN/ES/FR/ZH table in `CLAUDE.md`.
+- `ref:` links the language versions of a post: PT, EN, ES, FR and ZH all declare the exact same `ref:` string, and the nav language switcher and hreflang tags resolve the counterpart through it. Do not use the old `translation:` field. Category never appears in the path: PT posts resolve to `/YYYY/MM/DD/slug.html`; EN, ES, FR and ZH posts carry an explicit `permalink:` starting with `/en/`, `/es/`, `/fr/` or `/zh/`. ES, FR and ZH filenames end in `-es.md`, `-fr.md` and `-zh.md`; the ZH slug is the EN post's slug (ASCII, no pinyin or Chinese characters in the URL).
 - Do not use `H1` (`#`) in the body text (the title already serves as the main heading). Use `H2` (`##`) and `H3` (`###`) for subheadings.
 - Keep paragraphs relatively short to ensure readability on the web.
 - **Cover image**: generate one with `bin/gen-post-image.py`, which calls the Gemini image API and writes an optimised WebP to `assets/images/posts/`:
@@ -120,6 +133,7 @@ Take a deep breath and think step by step about how to best accomplish this goal
 - File naming convention:
   - Portuguese: `YYYY-MM-DD-slug.md` (e.g., `2026-05-21-georreferenciamento-pratico.md`)
   - English: `YYYY-MM-DD-slug-en.md` (e.g., `2026-05-21-georreferenciamento-pratico-en.md`)
+  - Chinese: `YYYY-MM-DD-<en-slug>-zh.md` (e.g., `2026-05-21-practical-georeferencing-zh.md`), with `permalink: /zh/YYYY/MM/DD/<en-slug>.html`
 
 # WRITING STYLE AND TONE
 

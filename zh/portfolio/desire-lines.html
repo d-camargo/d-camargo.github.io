@@ -1,0 +1,105 @@
+---
+layout: default
+title: "QGIS插件：Desire Lines"
+description: "QGIS插件，可根据起讫点（OD）矩阵绘制期望线地图，并将交通流量分配到路网上，适合交通工程专业的学生与从业者使用。"
+lang: zh
+---
+<style>
+    .project-header {
+        padding-top: 120px;
+        padding-bottom: 40px;
+        text-align: center;
+    }
+    .project-image img {
+        width: 100%;
+        max-width: 800px;
+        border-radius: 12px;
+        margin: 0 auto;
+        display: block;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .project-content {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+    .project-content h2 {
+        margin-top: 30px;
+        margin-bottom: 15px;
+        color: var(--accent);
+        font-family: 'Cinzel', serif;
+    }
+    .project-content p {
+        margin-bottom: 15px;
+        line-height: 1.6;
+    }
+    .project-content ul {
+        margin-bottom: 20px;
+        padding-left: 20px;
+    }
+    .project-content li {
+        margin-bottom: 8px;
+    }
+    .project-links {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 3rem;
+        flex-wrap: wrap;
+    }
+</style>
+
+
+<section class="project-header">
+    <div class="container">
+        <h1 class="section-title">QGIS插件：Desire Lines</h1>
+        <p style="color: var(--text-muted); margin-top: 10px; font-size: 1.1rem;">为交通工程简化流量图的制作。</p>
+    </div>
+</section>
+
+<section class="project-details">
+    <div class="container">
+        <div class="project-image">
+            <img src="{{ '/assets/images/portfolio/desire_lines.webp' | relative_url }}" alt="流量图 - Desire Lines">
+        </div>
+
+        <div class="project-content">
+            <h2>问题</h2>
+            <p>在交通工程专业的地理信息处理课程中，学生使用GIS软件时困难很大，因为QGIS并不是交通领域专用的软件。现有的一些流量工具要么无法运行，要么要求使用旧版本的软件。</p>
+            <p>有一段时间，我教学生直接在QGIS中用SQL编程来制作流量图。但这门课开设在第3学期，学生面临很高的技术门槛。并不是每个人都掌握编程，甚至同事和业内人士也常来求助，希望解决这个常见的分析问题（我的学术项目<a href="https://www.youtube.com/@MobilizaCEFETMG" target="_blank" style="color: var(--accent);">Mobiliza CEFETMG</a>的频道上还有介绍SQL方法的视频）。</p>
+
+            <h2>解决方案</h2>
+            <p>由于在QGIS中以原生且易于上手的方式应用流量图概念存在困难，我决定开发一个专用工具。开发过程中，我在Medium上发表文章，记录过程并帮助社区：</p>
+            <ul>
+                <li><strong>2024年9月16日：</strong>发表第一篇文章，介绍相关主题：<a href="https://medium.com/@eng.diegocamargo/voc%C3%AA-sabe-o-que-%C3%A9-uma-matriz-o-d-7b66a922018d" target="_blank" style="color: var(--accent);">你知道什么是OD矩阵吗？</a>（葡萄牙语）</li>
+                <li><strong>2024年9月26日：</strong>项目功能完整，并发表文章详细说明用法：<a href="https://medium.com/@eng.diegocamargo/mapa-de-fluxo-no-qgis-com-desirelines-49591953c173" target="_blank" style="color: var(--accent);">使用DesireLines在QGIS中制作流量图</a>（葡萄牙语）。当时通过.ZIP文件手动分发。</li>
+                <li><strong>2026年5月21日：</strong>插件正式通过审核，并收录进QGIS官方插件仓库，用户可直接在软件中安装。</li>
+                <li><strong>2026年6月：</strong>0.2.0版本，在以区域形心经Delaunay三角剖分构建的路网上实现全有全无（AoN）流量分配。详情见文章<a href="{{ '/2026/06/03/desire-lines-aon-delaunay-qgis.html' | relative_url }}" style="color: var(--accent);">Desire Lines 0.2.0：Delaunay路网上的AoN分配</a>（葡萄牙语）。</li>
+                <li><strong>2026年7月：</strong>0.3.2版本，界面翻译为葡萄牙语，并兼容QGIS 4.x（Qt6），同一安装包仍支持QGIS 3.x。</li>
+                <li><strong>2026年9月：</strong>0.4.0与0.5.0版本，在由<a href="{{ '/zh/portfolio/gisbr.html' | relative_url }}" style="color: var(--accent);">GisBR</a>插件下载的官方路网（DNIT/SNV与各州DER，分别为巴西国家交通基础设施部、国家公路系统和州公路局）上进行公路交通分配。各方向通行能力按HCM（第6版）的方法计算，分配方式可选全有全无或均衡分配（带BPR函数的MSA）。0.5.0版本中，该工具改为可停靠面板。</li>
+            </ul>
+            <p><strong>Desire Lines</strong>的目标是将期望线图（用直线连接起点与终点）的生成过程自动化并加以普及。这类可视化是交通工程、城市交通分析以及公共交通网络战略规划中必不可少的一步。</p>
+
+            <h2>使用的技术</h2>
+            <ul>
+                <li><strong>Python</strong>：用于开发核心逻辑。</li>
+                <li><strong>PyQGIS（QGIS API）</strong>：用于集成图形界面并处理空间要素。</li>
+                <li><strong>分析方法</strong>：基于交通工程概念（起讫点矩阵，即OD矩阵）。</li>
+                <li><strong>HCM方法（Highway Capacity Manual，第6版）</strong>：用于计算双车道公路（第15章）和多车道公路（第12章）的分方向通行能力，是公路流量分配的基础。</li>
+            </ul>
+
+            <h2>下一步计划</h2>
+            <p>插件仍在持续开发中。已规划的后续改进如下：</p>
+            <ul>
+                <li><strong>1.集成可视化样式：</strong>让用户直接在插件界面中设置线条样式（颜色、按需求量决定的线宽）。</li>
+                <li><strong>2.流量加载筛选：</strong>开发自动筛选并突出显示交通量最大路线的功能，使密集的地图更易阅读。</li>
+            </ul>
+
+            <div class="project-links">
+                <a href="https://plugins.qgis.org/plugins/desire_lines/#plugin-details" target="_blank" class="btn primary-btn"><i class="fas fa-external-link-alt"></i> QGIS官方仓库</a>
+                <a href="https://github.com/d-camargo/desire_lines" target="_blank" class="btn secondary-btn"><i class="fab fa-github"></i>源代码（GitHub）</a>
+                <a href="https://desirelines.dcamargo.com.br/" target="_blank" class="btn secondary-btn"><i class="fas fa-book"></i>文档</a>
+            </div>
+        </div>
+    </div>
+</section>
